@@ -1,0 +1,102 @@
+{
+  "configuration": {
+    "automatic_group_threshold": 0.95,
+    "candidate_threshold": 0.9,
+    "metric": "cosine",
+    "similarity_rounding_decimals": 6,
+    "vectorizer": "TfidfVectorizer analyzer=char_wb, ngram_range=(3,5), min_df=2, max_features=60000, sublinear_tf=True, dtype=float32"
+  },
+  "critical": {
+    "different_target": 0,
+    "same_normalized_subject": 56,
+    "same_normalized_template": 0,
+    "similarity_distribution": {
+      "0.90_to_below_0.92": 90,
+      "0.92_to_below_0.95": 36,
+      "0.95_to_1.00": 16
+    },
+    "unique_groups_involved": 97
+  },
+  "discrepancies": [
+    {
+      "detail": "El hash byte a byte difiere por CRLF; al normalizar a LF coincide con el manifiesto.",
+      "file": "notebooks/data/processed/spaphish_v5/spaphish_v5_corpus.csv",
+      "lf_normalized_sha256": "3e18a2e818536b0e07810822642736b6f0ae42e722a3a40057239bc3741596f5",
+      "manifest_sha256": "3e18a2e818536b0e07810822642736b6f0ae42e722a3a40057239bc3741596f5",
+      "raw_sha256": "0144c3427bc85dd983e70bb7d76fde63f0528ed7ccbab728217cfb7d5a0df094",
+      "type": "line_ending_hash_mismatch"
+    },
+    {
+      "detail": "El hash byte a byte difiere por CRLF; al normalizar a LF coincide con el manifiesto.",
+      "file": "notebooks/data/processed/spaphish_v5/near_duplicate_candidates.csv",
+      "lf_normalized_sha256": "9bbe2fe53f57f1a6d4a77cce4fe70fc7a2f67b5aceb8af698ab23e27f5af21a3",
+      "manifest_sha256": "9bbe2fe53f57f1a6d4a77cce4fe70fc7a2f67b5aceb8af698ab23e27f5af21a3",
+      "raw_sha256": "59adb94d382267eb48279e9c77ebe288d815d0759fad257a3584e1f6d95501e5",
+      "type": "line_ending_hash_mismatch"
+    },
+    {
+      "detail": "El hash byte a byte difiere por CRLF; al normalizar a LF coincide con el manifiesto.",
+      "file": "notebooks/data/processed/spaphish_v5/group_review.csv",
+      "lf_normalized_sha256": "0e5016660c19429fde075d9f2d9e1a577e6c513fff73c37626cc3c4974ddf3f2",
+      "manifest_sha256": "0e5016660c19429fde075d9f2d9e1a577e6c513fff73c37626cc3c4974ddf3f2",
+      "raw_sha256": "11d27f1709ac10b5604ec644122b99a95fdfae057bebe478d5de883d183a4d9a",
+      "type": "line_ending_hash_mismatch"
+    },
+    {
+      "detail": "El hash byte a byte difiere por CRLF; al normalizar a LF coincide con el manifiesto.",
+      "file": "notebooks/preparacion-datos/prepare_spaphish_v5.py",
+      "lf_normalized_sha256": "940ba9706999a7bc1253f9f0303241529dbae8b81e39babf4f01d3766353b12e",
+      "manifest_sha256": "940ba9706999a7bc1253f9f0303241529dbae8b81e39babf4f01d3766353b12e",
+      "raw_sha256": "7ef34341ea34d84179e26a962aabfdb0467fb22d9438ecaf6b02dbb0b218093a",
+      "type": "line_ending_hash_mismatch"
+    }
+  ],
+  "inputs": {
+    "candidates_lf_normalized_sha256": "9bbe2fe53f57f1a6d4a77cce4fe70fc7a2f67b5aceb8af698ab23e27f5af21a3",
+    "candidates_sha256": "59adb94d382267eb48279e9c77ebe288d815d0759fad257a3584e1f6d95501e5",
+    "corpus_lf_normalized_sha256": "3e18a2e818536b0e07810822642736b6f0ae42e722a3a40057239bc3741596f5",
+    "corpus_sha256": "0144c3427bc85dd983e70bb7d76fde63f0528ed7ccbab728217cfb7d5a0df094",
+    "preparation_script_lf_normalized_sha256": "940ba9706999a7bc1253f9f0303241529dbae8b81e39babf4f01d3766353b12e",
+    "preparation_script_sha256": "7ef34341ea34d84179e26a962aabfdb0467fb22d9438ecaf6b02dbb0b218093a",
+    "source_sha256": "656b2245d58da72d640680e5c2a168673a130b38607f2a427c773bbb167e995e"
+  },
+  "integrity_result": "passed",
+  "noncritical": {
+    "different_target": 0,
+    "pairs": 183,
+    "same_normalized_subject": 96,
+    "same_normalized_template": 0,
+    "similarity_distribution": {
+      "0.90_to_below_0.92": 110,
+      "0.92_to_below_0.95": 63,
+      "0.95_to_1.00": 10
+    },
+    "similarity_max": 0.9959,
+    "similarity_median": 0.915205,
+    "similarity_min": 0.90027,
+    "unique_group_pairs": 100,
+    "unique_groups_involved": 117
+  },
+  "review_file": {
+    "allowed_decisions": [
+      "group",
+      "pending",
+      "separate"
+    ],
+    "path": "notebooks/data/review/spaphish_v5_similarity/critical_cross_split_pairs.csv",
+    "pending": 142,
+    "rows": 142,
+    "sha256": "46345a59f71eae8d1ea80815273ee8f1881d46f355f107442e03edcd3487a2e9"
+  },
+  "verified_counts": {
+    "all_candidate_pairs": 486,
+    "already_grouped_pairs": 161,
+    "corpus_records": 1395,
+    "critical_cross_split_pairs": 142,
+    "duplicate_unordered_pairs": 0,
+    "max_recalculated_similarity_difference": 0.0,
+    "missing_record_references": 0,
+    "noncritical_same_split_pairs": 183,
+    "pending_pairs": 325
+  }
+}
