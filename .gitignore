@@ -1,2 +1,9 @@
-/instrucciones
-instrucciones
+/instrucciones/
+/documentacion-avance/
+/entregables-tutor/
+
+# Material local de revisión humana de similitud (no publicar)
+/notebooks/data/processed/spaphish_v5/group_review.csv
+/notebooks/data/review/spaphish_v5_similarity/
+/notebooks/preparacion-datos/similarity-review/
+/notebooks/reports/spaphish_v5_similarity_audit.md
