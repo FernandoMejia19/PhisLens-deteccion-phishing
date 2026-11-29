@@ -1,0 +1,1590 @@
+{
+  "items": [
+    {
+      "id": "07aa71aab91ce7117b3c",
+      "title": "Estafas en las compras: cómo detectarlas y ahorrar dinero | Blog oficial de Kaspersky",
+      "summary": "Cómo engañan los estafadores a los compradores en el Black Friday: descuentos falsos, sitios de phishing, productos generados por IA, códigos de descuento y otras estafas, además de consejos para comprar de forma segura.",
+      "url": "https://latam.kaspersky.com/blog/black-friday-phishing-and-scam/29657/",
+      "image_url": null,
+      "published_at": "2026-11-27T15:34:14+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_latam",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 1.5
+    },
+    {
+      "id": "636abb4fba14b122457b",
+      "title": "The risks of device code authentication for AI coding agents",
+      "summary": "Lab research shows how device code phishing, a technique that applies to any device-flow client, can extend to AI coding agents, using GitHub Copilot CLI as an illustrative example. The post The risks of device code authentication for AI coding agents appeared first on Microsoft Security Blog .",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/the-risks-of-device-code-authentication-for-ai-coding-agents/",
+      "image_url": null,
+      "published_at": "2026-11-17T15:00:00+00:00",
+      "source": "Microsoft Security Blog",
+      "source_key": "microsoft_security",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.microsoft.com/en-us/security/blog/",
+      "language": "en",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 1.5
+    },
+    {
+      "id": "a08614c0debc4239027a",
+      "title": "High volume phishing campaign uses Microsoft 365 outage lures to target multiple industry sectors",
+      "summary": "Microsoft Threat Intelligence observed a high-volume phishing campaign using Microsoft 365 outage-themed lures to target organizations across multiple sectors worldwide. The post High volume phishing campaign uses Microsoft 365 outage lures to target multiple industry sectors appeared first on Microsoft Security Blog .",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/16/high-volume-phishing-campaign-uses-microsoft-365-outage-lures-target-multiple-industry-sectors-2/",
+      "image_url": null,
+      "published_at": "2026-11-17T00:08:41+00:00",
+      "source": "Microsoft Security Blog",
+      "source_key": "microsoft_security",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.microsoft.com/en-us/security/blog/",
+      "language": "en",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "42dccc485f1f6ef51f3f",
+      "title": "Email threat landscape: Q3 2026 trends and insights",
+      "summary": "Microsoft Threat Intelligence observed a sharp rise in email-based phishing activity at the end of Q3 2026 (July – September), even as QR code phishing declined, CAPTCHA-gated phishing recovered, and malicious messages spoofing familiar business-service sender domains exposed risks associated with security overrides. The post Email threat landscape: Q3 2026 trends and insights appeared first on Microsoft Security…",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/email-threat-landscape-q3-2026-trends-and-insights/",
+      "image_url": null,
+      "published_at": "2026-11-05T16:00:00+00:00",
+      "source": "Microsoft Security Blog",
+      "source_key": "microsoft_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.microsoft.com/en-us/security/blog/tag/phishing/",
+      "language": "en",
+      "categories": [
+        "phishing",
+        "quishing",
+        "suplantacion"
+      ],
+      "methods": [
+        "email_phishing",
+        "quishing"
+      ],
+      "relevance_score": 4.5
+    },
+    {
+      "id": "85c3424e6647e1f56adf",
+      "title": "¿Qué es el spoofing de email? Cómo funciona y cómo evitarlo",
+      "summary": "El spoofing de email falsifica la identidad del remitente para que un mensaje parezca provenir de tu propia empresa. Descubre cómo funciona y cómo SPF, DKIM y DMARC ayudan a detectar y bloquear correos falsificados.",
+      "url": "https://www.welivesecurity.com/es/seguridad-corporativa/spoofing-email/",
+      "image_url": null,
+      "published_at": "2026-11-05T13:10:00+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [
+        "suplantacion"
+      ],
+      "methods": [
+        "email_phishing"
+      ],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "2b702582f3729feba6ac",
+      "title": "Quishing: cómo funcionan las estafas con códigos QR y cómo protegerte",
+      "summary": "Los códigos QR ya aparecen en una proporción significativa de las campañas de phishing detectadas por ESET. Analizamos cómo funciona esta técnica, por qué gana terreno y qué medidas pueden ayudarte a reducir el riesgo.",
+      "url": "https://www.welivesecurity.com/es/seguridad-moviles/quishing-estafas-codigos-qr-como-protegerte/",
+      "image_url": null,
+      "published_at": "2026-10-29T19:25:38+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [
+        "phishing",
+        "quishing"
+      ],
+      "methods": [
+        "quishing"
+      ],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "d88e90fd82c805ab4f49",
+      "title": "Un falso concurso de baile permite a los ciberdelincuentes utilizar tu cuenta de WhatsApp",
+      "summary": "Un falso concurso de baile permite a los ciberdelincuentes utilizar tu cuenta de WhatsApp Mié, 21/10/2026 - 17:02 Aviso Recursos Afectados Personas que hayan recibido un mensaje de WhatsApp solicitando su voto en un supuesto concurso de baile y hayan seguido las instrucciones para vincular un dispositivo a su cuenta. Descripción Desde INCIBE hemos recibido consultas sobre un nuevo fraude. Mensajes de WhatsApp que…",
+      "url": "https://www.incibe.es/ciudadania/avisos/un-falso-concurso-de-baile-permite-los-ciberdelincuentes-utilizar-tu-cuenta-de",
+      "image_url": null,
+      "published_at": "2026-10-21T15:02:18+00:00",
+      "source": "INCIBE Avisos",
+      "source_key": "incibe_avisos",
+      "source_type": "agencia_gubernamental",
+      "source_website": "https://www.incibe.es/ciudadania/avisos",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "c06f589c9cb09cf5cbc2",
+      "title": "Los ciberdelincuentes están utilizando cuentas de WhatsApp en iPhone sin actualizar para pedir dinero a sus contactos",
+      "summary": "Los ciberdelincuentes están utilizando cuentas de WhatsApp en iPhone sin actualizar para pedir dinero a sus contactos Mié, 14/10/2026 - 13:07 Aviso Recursos Afectados Personas que utilizan WhatsApp en un iPhone y cuyos contactos reciben mensajes enviados desde su cuenta que ellas no han escrito. En las consultas atendidas por INCIBE sobre este incidente predominan los dispositivos con versiones anteriores a iOS 18.…",
+      "url": "https://www.incibe.es/ciudadania/avisos/los-ciberdelincuentes-estan-utilizando-cuentas-de-whatsapp-en-iphone-sin",
+      "image_url": null,
+      "published_at": "2026-10-14T11:07:54+00:00",
+      "source": "INCIBE Avisos",
+      "source_key": "incibe_avisos",
+      "source_type": "agencia_gubernamental",
+      "source_website": "https://www.incibe.es/ciudadania/avisos",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "2d6e616b719b7c73dd0f",
+      "title": "Amatera: qué es y cómo funciona el infostealer que lidera las detecciones en América Latina",
+      "summary": "Analizamos cómo funciona Amatera, el infostealer que roba credenciales, cookies y activos digitales y se propaga mediante campañas de ingeniería social como ClickFix.",
+      "url": "https://www.welivesecurity.com/es/malware/amatera-infostealer-en-aumento-america-latina/",
+      "image_url": null,
+      "published_at": "2026-10-07T18:26:21+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [
+        "ingenieria_social"
+      ],
+      "methods": [],
+      "relevance_score": 1.5
+    },
+    {
+      "id": "96d6bcb912363d39dabf",
+      "title": "Correos y SMS suplantan a la DGT para robar tus datos con falsas multas",
+      "summary": "Correos y SMS suplantan a la DGT para robar tus datos con falsas multas Lun, 28/09/2026 - 12:09 Aviso Recursos Afectados Personas que hayan recibido estas comunicaciones, especialmente quienes hayan accedido al enlace y facilitado información personal o bancaria. Descripción Se han identificado correos electrónicos y mensajes de texto que se hacen pasar por la Dirección General de Tráfico (DGT). Utilizan una…",
+      "url": "https://www.incibe.es/ciudadania/avisos/correos-y-sms-suplantan-la-dgt-para-robar-tus-datos-con-falsas-multas",
+      "image_url": null,
+      "published_at": "2026-09-28T10:09:11+00:00",
+      "source": "INCIBE Avisos",
+      "source_key": "incibe_avisos",
+      "source_type": "agencia_gubernamental",
+      "source_website": "https://www.incibe.es/ciudadania/avisos",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "14bcdf3bfa0e617fc554",
+      "title": "Ataques de phishing selectivos contra empresas de manufactura | Blog oficial de Kaspersky",
+      "summary": "Mediante ataques de phishing selectivos de varias etapas, los ciberdelincuentes buscan hacerse con credenciales de empresas de manufactura.",
+      "url": "https://latam.kaspersky.com/blog/manufacturing-phishing-2026/29391/",
+      "image_url": null,
+      "published_at": "2026-08-07T22:26:13+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/phishing/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [
+        "spear_phishing"
+      ],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "98f3a356bca73b1b4257",
+      "title": "UK and partners expose Russian state-supported actors for new ‘zero-click’ phishing campaign targeting Western organisations",
+      "summary": "GCHQ’s National Cyber Security Centre and international partners issue warning as ‘LAUNDRY BEAR’ cyber threat group exposed for targeted phishing campaign",
+      "url": "https://www.ncsc.gov.uk/news/uk-and-partners-expose-russian-state-supported-actors-for-new-zero-click-phishing-campaign",
+      "image_url": null,
+      "published_at": "2026-07-23T12:00:00+00:00",
+      "source": "NCSC UK",
+      "source_key": "ncsc_uk",
+      "source_type": "agencia_gubernamental",
+      "source_website": "https://www.ncsc.gov.uk/",
+      "language": "en",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [
+        "spear_phishing"
+      ],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "155d747b754d84e3e8df",
+      "title": "Ingeniería social: cómo los estafadores manipulan a sus víctimas | Blog oficial de Kaspersky",
+      "summary": "Cómo los estafadores juegan con tus emociones y qué significa realmente la ingeniería social: desglosamos los juegos mentales de los ciberdelincuentes y cómo detectarlos antes que sea demasiado tarde.",
+      "url": "https://latam.kaspersky.com/blog/how-to-recognize-social-engineering/29344/",
+      "image_url": null,
+      "published_at": "2026-07-11T14:00:09+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/phishing/",
+      "language": "es",
+      "categories": [
+        "ingenieria_social"
+      ],
+      "methods": [
+        "vishing"
+      ],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "4d94c46c911894e36000",
+      "title": "How to spot fake FTC websites and FTC impersonators",
+      "summary": "By BCP Staff Last year, the Federal Trade Commission got more than 1 million reports about imposter scams, with reported losses of $3.5 billion. Many people report scammers pretending to be the FTC, including fake FTC websites. Learn more about how to spot an FTC imposter website and what the FTC is doing to take them down. Read more >",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-spot-fake-ftc-websites-and-ftc-impersonators",
+      "image_url": null,
+      "published_at": null,
+      "source": "FTC Consumer Advice",
+      "source_key": "ftc",
+      "source_type": "agencia_gubernamental",
+      "source_website": "https://consumer.ftc.gov/consumer-alerts",
+      "language": "en",
+      "categories": [
+        "suplantacion"
+      ],
+      "methods": [],
+      "relevance_score": 5.0
+    },
+    {
+      "id": "468230a0d2ff1b8f1bf4",
+      "title": "Buy from small businesses — not scammers — this Saturday",
+      "summary": "By BCP Staff Small Business Saturday is a day to support and celebrate small shops around the country. Maybe also while picking up gifts ahead of the holiday season. Some scammers will be trying to take part in the day, too, by impersonating these hardworking businesses to line their own pockets. Here’s how to spot and avoid small business impersonators while you shop online. Read more >",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/buy-small-businesses-not-scammers-saturday",
+      "image_url": null,
+      "published_at": null,
+      "source": "FTC Consumer Advice",
+      "source_key": "ftc",
+      "source_type": "agencia_gubernamental",
+      "source_website": "https://consumer.ftc.gov/consumer-alerts",
+      "language": "en",
+      "categories": [
+        "suplantacion"
+      ],
+      "methods": [],
+      "relevance_score": 3.0
+    },
+    {
+      "id": "2133158b65435a391135",
+      "title": "The hidden network: Inside the phishing infrastructure ecosystem powering global cybercrime",
+      "summary": "Microsoft uncovered a Chinese-language cybercriminal ecosystem, an interconnected network of phishing kit operators (tracked as Storm-2990), and an illicit marketplace (tracked as Storm-3119) selling tools and infrastructure for large-scale phishing. In collaboration with law enforcement agencies and other partners worldwide, Microsoft’s Digital Crimes Unit (DCU) facilitated a disruption of the ecosystem. The post…",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/10/14/the-hidden-network-inside-the-phishing-infrastructure-ecosystem-powering-global-cybercrime/",
+      "image_url": null,
+      "published_at": "2026-10-14T13:00:00+00:00",
+      "source": "Microsoft Security Blog",
+      "source_key": "microsoft_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.microsoft.com/en-us/security/blog/tag/phishing/",
+      "language": "en",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "5ad3951eb7004bc0abdd",
+      "title": "El phishing sigue llegando por correo, pero ya no se ve igual",
+      "summary": "El phishing ya no siempre muestra señales evidentes. Detectar y contener el ataque con rapidez es clave para reducir los daños.",
+      "url": "https://www.welivesecurity.com/es/seguridad-digital/phishing-correo-electronico-ya-no-se-ve-igual/",
+      "image_url": null,
+      "published_at": "2026-09-30T19:08:01+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [
+        "email_phishing"
+      ],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "53cae53f1f7d952d74ba",
+      "title": "Phishing Abuses RMM Tools for Persistent Access",
+      "summary": "Microsoft observed phishing campaigns that abused MSP360 RMM to deploy ScreenConnect, creating redundant remote-access channels for follow-on activity The post Phishing Abuses RMM Tools for Persistent Access appeared first on Microsoft Security Blog .",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/09/29/phishing-abuses-rmm-tools-persistent-access/",
+      "image_url": null,
+      "published_at": "2026-09-29T21:39:27+00:00",
+      "source": "Microsoft Security Blog",
+      "source_key": "microsoft_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.microsoft.com/en-us/security/blog/tag/phishing/",
+      "language": "en",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "371dd0afb5e635308a4e",
+      "title": "PDF malicioso: uno de los principales formatos utilizados en amenazas por correo electrónico en América Latina",
+      "summary": "Los PDF son uno de los formatos más utilizados por los ciberdelincuentes para distribuir phishing y malware por correo electrónico en América Latina.",
+      "url": "https://www.welivesecurity.com/es/cibercrimen/pdf-malicioso-amenazas-correo-electronico-america-latina/",
+      "image_url": null,
+      "published_at": "2026-09-29T16:20:09+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [
+        "email_phishing"
+      ],
+      "relevance_score": 1.5
+    },
+    {
+      "id": "a7f2937ee4aa66bd48ab",
+      "title": "Star Blizzard refines phishing and malware delivery with the RedFlick technique",
+      "summary": "Since January 2026, Microsoft has observed Russian state threat actor Star Blizzard evolve their detection evasion capabilities through large-scale phishing campaigns, the use of accounts on compromised websites, and a novel malware delivery technique, tracked by Microsoft as “RedFlick”. The post Star Blizzard refines phishing and malware delivery with the RedFlick technique appeared first on Microsoft Security…",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/09/29/star-blizzard-refines-phishing-and-malware-delivery-with-the-redflick-technique/",
+      "image_url": null,
+      "published_at": "2026-09-29T15:00:00+00:00",
+      "source": "Microsoft Security Blog",
+      "source_key": "microsoft_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.microsoft.com/en-us/security/blog/tag/phishing/",
+      "language": "en",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "6072e1b4b7e2ba7cf3a6",
+      "title": "Unmasking EvilTokens: Getting to the root of device code phishing",
+      "summary": "EvilTokens has quickly become one of the top PhaaS platforms, enabling device code phishing attacks through AI-assisted lures, automated infrastructure, and token theft. In collaboration with partners, Microsoft Digital Crimes Unit (DCU) facilitated a disruption of EvilTokens infrastructure and operations. The post Unmasking EvilTokens: Getting to the root of device code phishing appeared first on Microsoft…",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/09/22/unmasking-eviltokens-getting-to-the-root-of-device-code-phishing/",
+      "image_url": null,
+      "published_at": "2026-09-22T15:00:00+00:00",
+      "source": "Microsoft Security Blog",
+      "source_key": "microsoft_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.microsoft.com/en-us/security/blog/tag/phishing/",
+      "language": "en",
+      "categories": [
+        "phishing",
+        "ingenieria_social"
+      ],
+      "methods": [],
+      "relevance_score": 8.0
+    },
+    {
+      "id": "ced992e367193b561b52",
+      "title": "Panorama de amenazas digitales en México: qué cambió en el primer semestre de 2026",
+      "summary": "Un análisis de la telemetría revela la consolidación de México como el epicentro del QRishing en la región, en un período marcado por la paridad entre phishing y downloaders maliciosos, la persistencia de vulnerabilidades no parcheadas y los ataques dirigidos de ransomware.",
+      "url": "https://www.welivesecurity.com/es/informes/ciberamenazas-mexico-primer-semestre-2026/",
+      "image_url": null,
+      "published_at": "2026-09-17T22:09:00+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 1.5
+    },
+    {
+      "id": "a60156beb3f521d95182",
+      "title": "ASCII smuggling crosses over from AI prompt injection to phishing evasion",
+      "summary": "Invisible Unicode characters popularized for hiding instructions from AI models are now being used to obfuscate words before email filters parse them. The post ASCII smuggling crosses over from AI prompt injection to phishing evasion appeared first on Microsoft Security Blog .",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/09/03/ascii-smuggling-crosses-over-from-ai-prompt-injection-to-phishing-evasion/",
+      "image_url": null,
+      "published_at": "2026-09-03T16:00:00+00:00",
+      "source": "Microsoft Security Blog",
+      "source_key": "microsoft_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.microsoft.com/en-us/security/blog/tag/phishing/",
+      "language": "en",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "1ac1ff0455804abbb263",
+      "title": "Campaña de smishing suplantando a la Seguridad Social",
+      "summary": "Campaña de smishing suplantando a la Seguridad Social Mié, 19/08/2026 - 09:58 Aviso Recursos Afectados Aquellas personas que hayan recibido un mensaje de texto una actualización pendiente de la Tesorería General de la Seguridad Social (TGSS) y que hayan accedido al enlace que contiene dicho mensaje. Descripción Se ha identificado una campaña de mensajes fraudulentos enviados utilizando la técnica de smishing , que…",
+      "url": "https://www.incibe.es/ciudadania/avisos/campana-de-smishing-suplantando-la-seguridad-social",
+      "image_url": null,
+      "published_at": "2026-08-19T07:58:49+00:00",
+      "source": "INCIBE Avisos",
+      "source_key": "incibe_avisos",
+      "source_type": "agencia_gubernamental",
+      "source_website": "https://www.incibe.es/ciudadania/avisos",
+      "language": "es",
+      "categories": [
+        "smishing"
+      ],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "252fbc39b312c789b22a",
+      "title": "Quishing: cómo los códigos QR pueden eludir la seguridad corporativa",
+      "summary": "El quishing se ha convertido en una alternativa popular al phishing tradicional. Así es como las empresas pueden cerrar esa brecha.",
+      "url": "https://www.welivesecurity.com/es/seguridad-corporativa/quishing-codigos-qr-seguridad-corporativa/",
+      "image_url": null,
+      "published_at": "2026-08-18T16:29:23+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [
+        "phishing",
+        "quishing"
+      ],
+      "methods": [
+        "quishing"
+      ],
+      "relevance_score": 8.0
+    },
+    {
+      "id": "f049a9b57a2ee0cc755b",
+      "title": "Suplantan a hoteles a través de WhatsApp y otros medios para solicitar la confirmación de reservas mediante enlaces fraudulentos",
+      "summary": "Suplantan a hoteles a través de WhatsApp y otros medios para solicitar la confirmación de reservas mediante enlaces fraudulentos Vie, 31/07/2026 - 13:32 Aviso Recursos Afectados Aquellos usuarios que hayan recibido el mensaje de WhatsApp u otras vías de comunicación de las características descritas en este aviso y hayan continuado con las instrucciones facilitadas. Descripción Se ha identificado una campaña de…",
+      "url": "https://www.incibe.es/ciudadania/avisos/suplantan-hoteles-traves-de-whatsapp-y-otros-medios-para-solicitar-la",
+      "image_url": null,
+      "published_at": "2026-07-31T11:32:23+00:00",
+      "source": "INCIBE Avisos",
+      "source_key": "incibe_avisos",
+      "source_type": "agencia_gubernamental",
+      "source_website": "https://www.incibe.es/ciudadania/avisos",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "72197f1f5f7acf28d345",
+      "title": "Por qué el phishing sigue funcionando: el 73% de las empresas en América Latina lo confirma",
+      "summary": "Los ciberdelincuentes siguen apostando por el error humano: el phishing mantiene altos niveles de impacto regional.",
+      "url": "https://www.welivesecurity.com/es/seguridad-corporativa/phishing-empresas-latinoamerica-capacitacion-ciberseguridad/",
+      "image_url": null,
+      "published_at": "2026-07-30T18:50:00+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "90ed2eac0bde6e4a5c97",
+      "title": "Email threat landscape: Q2 2026 trends and insights",
+      "summary": "In the second quarter of 2026, the continuing effects of Microsoft’s disruption of the Tycoon2FA phishing platform contributed to sustained declines in several major phishing techniques, while threat actors expanded into Teams-based social engineering and employed increasingly automated and multi-stage attack chains. The post Email threat landscape: Q2 2026 trends and insights appeared first on Microsoft Security…",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/07/23/email-threat-landscape-q2-2026-trends-and-insights/",
+      "image_url": null,
+      "published_at": "2026-07-23T15:00:00+00:00",
+      "source": "Microsoft Security Blog",
+      "source_key": "microsoft_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.microsoft.com/en-us/security/blog/tag/phishing/",
+      "language": "en",
+      "categories": [
+        "phishing",
+        "ingenieria_social"
+      ],
+      "methods": [
+        "email_phishing"
+      ],
+      "relevance_score": 3.0
+    },
+    {
+      "id": "f1c93bd2b307ef398cd1",
+      "title": "Suplantan a la Policía Nacional, a la Guardia Civil y a INCIBE a través de notificaciones falsas por consumir contenido pornográfico",
+      "summary": "Suplantan a la Policía Nacional, a la Guardia Civil y a INCIBE a través de notificaciones falsas por consumir contenido pornográfico Vie, 10/07/2026 - 11:11 Aviso Recursos Afectados Aquellos usuarios que hayan recibido el correo descrito en este aviso y hayan respondido. Descripción Se han identificado varias campañas de correos electrónicos fraudulentos ( phishing ) suplantando a la Policía Nacional, la Guardia…",
+      "url": "https://www.incibe.es/ciudadania/avisos/suplantan-la-policia-nacional-la-guardia-civil-y-incibe-traves-de-notificaciones",
+      "image_url": null,
+      "published_at": "2026-07-10T09:11:41+00:00",
+      "source": "INCIBE Avisos",
+      "source_key": "incibe_avisos",
+      "source_type": "agencia_gubernamental",
+      "source_website": "https://www.incibe.es/ciudadania/avisos",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 1.5
+    },
+    {
+      "id": "fe0bb0aa703404e08ee9",
+      "title": "Por qué tu cuenta de correo electrónico es un objetivo clave para los ciberdelincuentes",
+      "summary": "Tu bandeja de entrada es un sistema de identidad en sí misma: quien acceda puede ir mucho más allá.",
+      "url": "https://www.welivesecurity.com/es/seguridad-digital/por-que-ciberdelincuentes-quieren-acceder-cuenta-correo-electronico/",
+      "image_url": null,
+      "published_at": "2026-06-30T13:12:10+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "email_phishing"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "711faad84cad8309bdfb",
+      "title": "XChat de Elon Musk: ¿qué tan segura es la nueva aplicación de mensajería? | Blog oficial de Kaspersky",
+      "summary": "Desglosamos XChat de Elon Musk: cómo funciona su cifrado de extremo a extremo, por qué los expertos criticaron duramente su sistema de PIN y cómo se compara el nuevo servicio con Signal, WhatsApp y Telegram.",
+      "url": "https://latam.kaspersky.com/blog/xchat-privacy-security-risks/29296/",
+      "image_url": null,
+      "published_at": "2026-06-27T14:48:55+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_whatsapp",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/whatsapp/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "57a73c6fcdf447163b73",
+      "title": "Ofertas laborales falsas suplantan grandes empresas para robar credenciales en LATAM",
+      "summary": "Los delincuentes utilizan correos electrónicos con falsas ofertas laborales de Coca-Cola, Red Bull, L’Oréal y Adidas para robar datos personales y credenciales mediante phishing.",
+      "url": "https://www.welivesecurity.com/es/estafas-enganos/ofertas-laborales-falsas-phishing-suplantan-grandes-marcas/",
+      "image_url": null,
+      "published_at": "2026-06-08T16:41:25+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 1.5
+    },
+    {
+      "id": "e38cbfa753fd8f56c86d",
+      "title": "La explotación de vulnerabilidades lidera el acceso inicial en ciberataques",
+      "summary": "Según un informe, la explotación de vulnerabilidades se consolida como principal vector de ataque, superando al robo de credenciales, mientras la IA gana protagonismo.",
+      "url": "https://www.welivesecurity.com/es/cibercrimen/explotacion-vulnerabilidades-principal-vector-acceso-ciberataques/",
+      "image_url": null,
+      "published_at": "2026-06-03T17:40:23+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 1.5
+    },
+    {
+      "id": "c1cddf4c27f7d3672638",
+      "title": "La Agencia Tributaria NO ha emitido ninguna comunicación dirigida a usted",
+      "summary": "La Agencia Tributaria NO ha emitido ninguna comunicación dirigida a usted Mar, 26/05/2026 - 12:51 Aviso Recursos Afectados Aquellos usuarios que hayan accedido a la página web fraudulenta descrita en este aviso y facilitado sus datos. Descripción Desde INCIBE se ha detectado una campaña de suplantación a la Agencia Estatal de Administración Tributaria (AEAT) a través mensajes de texto (SMS), con el objetivo de…",
+      "url": "https://www.incibe.es/ciudadania/avisos/la-agencia-tributaria-no-ha-emitido-ninguna-comunicacion-dirigida-usted",
+      "image_url": null,
+      "published_at": "2026-05-26T10:51:53+00:00",
+      "source": "INCIBE Avisos",
+      "source_key": "incibe_avisos",
+      "source_type": "agencia_gubernamental",
+      "source_website": "https://www.incibe.es/ciudadania/avisos",
+      "language": "es",
+      "categories": [
+        "suplantacion"
+      ],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 1.5
+    },
+    {
+      "id": "1cff79238d2d77d18068",
+      "title": "EvilTokens: la campaña de phishing obtiene accesos abusando de un mecanismo legítimo",
+      "summary": "¿Qué sucede cuando un ataque utiliza infraestructura oficial en vez de falsificarla? EvilTokens marca una evolución en el phishing: ya no captura credenciales, sino que induce a las víctimas a autorizar sesiones legítimas.",
+      "url": "https://www.welivesecurity.com/es/cibercrimen/eviltokens-phishing-roba-accesos-legitimo-microsoft/",
+      "image_url": null,
+      "published_at": "2026-05-19T18:32:29+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "dfcc4818b20bf2800589",
+      "title": "CallPhantom: estafa con apps de Google Play que prometían acceso al historial de llamadas de cualquier número",
+      "summary": "ESET identificó aplicaciones en Google Play que prometían acceso a historiales de llamadas, SMS y registros de WhatsApp de “cualquier número”, en un esquema fraudulento utilizado para estafar a usuarios.",
+      "url": "https://www.welivesecurity.com/es/investigaciones/callphantom-estafa-apps-google-play/",
+      "image_url": null,
+      "published_at": "2026-05-08T14:38:59+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "c4712bd0e8b08613ba71",
+      "title": "Datos de usuarios de Booking.com expuestos: qué ocurrió y cómo protegerse",
+      "summary": "Un incidente de seguridad enciende las alertas sobre estafas de ingeniería social y refuerza la necesidad de mayor vigilancia en plataformas de viajes.",
+      "url": "https://www.welivesecurity.com/es/privacidad/compromiso-datos-booking-que-ocurrio-como-protegerse/",
+      "image_url": null,
+      "published_at": "2026-04-14T18:50:36+00:00",
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://www.welivesecurity.com/es/",
+      "language": "es",
+      "categories": [
+        "ingenieria_social"
+      ],
+      "methods": [],
+      "relevance_score": 1.5
+    },
+    {
+      "id": "2704737837d85e4747ce",
+      "title": "Desconfía de supuestas notificaciones de la Guardia Civil y Europol sobre la \"Operación Endgame\"",
+      "summary": "Desconfía de supuestas notificaciones de la Guardia Civil y Europol sobre la \"Operación Endgame\" Mié, 18/03/2026 - 09:24 Aviso Recursos Afectados Cualquier usuario que reciba el correo electrónico con el asunto \"CONVOCATORIA\", o similar, con el archivo adjunto denominado \"NOTIFICACION_EXP_217-124 (1).pdf\" y se haya puesto en contacto con el buzón indicado en el PDF. Descripción Se ha detectado una campaña de…",
+      "url": "https://www.incibe.es/ciudadania/avisos/desconfia-de-supuestas-notificaciones-de-la-guardia-civil-y-europol-sobre-la",
+      "image_url": null,
+      "published_at": "2026-03-18T08:24:19+00:00",
+      "source": "INCIBE Avisos",
+      "source_key": "incibe_avisos",
+      "source_type": "agencia_gubernamental",
+      "source_website": "https://www.incibe.es/ciudadania/avisos",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "email_phishing"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "370642b1f396deeda14b",
+      "title": "Chantajes de sextorsión a través de correos electrónicos",
+      "summary": "Chantajes de sextorsión a través de correos electrónicos Mar, 10/03/2026 - 09:35 Aviso Recursos Afectados Cualquier usuario que haya recibido un correo electrónico y haya seguido las instrucciones que indica el ciberdelincuente en el correo. Descripción Se ha detectado una campaña masiva de correos electrónicos de sextorsión que amenaza con difundir supuestos vídeos íntimos a los contactos del destinatario. Los…",
+      "url": "https://www.incibe.es/ciudadania/avisos/chantajes-de-sextorsion-traves-de-correos-electronicos",
+      "image_url": null,
+      "published_at": "2026-03-10T08:35:59+00:00",
+      "source": "INCIBE Avisos",
+      "source_key": "incibe_avisos",
+      "source_type": "agencia_gubernamental",
+      "source_website": "https://www.incibe.es/ciudadania/avisos",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "email_phishing"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "e3104d1ae49a735bdb2e",
+      "title": "Resumen rápido del informe “Spam y phishing en 2025” de Kaspersky | Blog oficial de Kaspersky",
+      "summary": "Analizamos las tendencias principales en phishing y estafas, y presentamos los planes más creativos que han descubierto nuestros expertos de Kaspersky en 2025.",
+      "url": "https://latam.kaspersky.com/blog/spam-and-phishing-2025/28977/",
+      "image_url": null,
+      "published_at": "2026-02-22T16:50:17+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_vishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/vishing/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [
+        "vishing"
+      ],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "c27d5dc5b7f3623a89b0",
+      "title": "Clasificaciones de privacidad de aplicaciones de mensajería populares en 2025 | Blog oficial de Kaspersky",
+      "summary": "Comparación de WhatsApp, Discord, Snapchat, Facebook Messenger y Telegram, según su configuración de privacidad y la cantidad de datos que recopilan.",
+      "url": "https://latam.kaspersky.com/blog/messengers-privacy-rating-2025/28688/",
+      "image_url": null,
+      "published_at": "2025-11-03T00:39:09+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_whatsapp",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/whatsapp/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "287b8cd1aaf409e980e9",
+      "title": "Cómo protegerte de las estafas de phishing de “votaciones” y evitar perder tu cuenta de WhatsApp | Blog oficial de Kaspersky",
+      "summary": "Examinamos una nueva ola de ataques de phishing dirigidos a usuarios de WhatsApp y explicamos cómo evitar ser víctimas de piratería.",
+      "url": "https://latam.kaspersky.com/blog/whatsapp-phishing-vote/28626/",
+      "image_url": null,
+      "published_at": "2025-10-10T05:30:16+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_whatsapp",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/whatsapp/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [
+        "smishing_whatsapp",
+        "spear_phishing"
+      ],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "190ac784a8e90c60d361",
+      "title": "Cómo configurar la seguridad anti-phishing en Kaspersky para Android | Blog oficial de Kaspersky",
+      "summary": "Te mostramos cómo configurar las tres capas de la protección anti-phishing actualizada en Kaspersky para Android.",
+      "url": "https://latam.kaspersky.com/blog/notification-listener-in-kaspersky-for-android/28509/",
+      "image_url": null,
+      "published_at": "2025-09-29T18:19:47+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_whatsapp",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/whatsapp/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "062453de94d944ca5446",
+      "title": "Cómo los usuarios están perdiendo dinero por culpa de los anuncios deepfake en Instagram | Blog oficial de Kaspersky",
+      "summary": "Los estafadores utilizan anuncios de vídeo deepfake en Instagram para atraer a los usuarios a planes de inversión y desviar dinero a través de chats privados de WhatsApp.",
+      "url": "https://latam.kaspersky.com/blog/scam-with-deepfakes-in-instagram-facebook-whatsapp/28402/",
+      "image_url": null,
+      "published_at": "2025-08-15T19:49:22+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_whatsapp",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/whatsapp/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "e19dd83def3f7ca096d7",
+      "title": "Correo electrónico de phishing de directrices de RR. HH. | Blog oficial de Kaspersky",
+      "summary": "Un actor malicioso que emplea técnicas de spear-phishing para enviar por correo masivo pautas falsas de RR. HH.",
+      "url": "https://latam.kaspersky.com/blog/employee-handbook-phishing-scheme/28334/",
+      "image_url": null,
+      "published_at": "2025-08-03T05:20:38+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_spear_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/spear-phishing/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [
+        "email_phishing",
+        "spear_phishing"
+      ],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "de8fa9f7862b0221164d",
+      "title": "Triada: un troyano preinstalado en teléfonos inteligentes Android nuevos | Blog oficial de Kaspersky",
+      "summary": "Una versión actualizada del troyano móvil Triada se integra en el firmware de los teléfonos inteligentes que ofrecen las tiendas en línea. Roba todo lo que puede: desde criptomonedas hasta Telegram, WhatsApp y otras cuentas de redes sociales.",
+      "url": "https://latam.kaspersky.com/blog/trojan-in-fake-smartphones/28073/",
+      "image_url": null,
+      "published_at": "2025-05-07T05:58:51+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_whatsapp",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/whatsapp/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp",
+        "social_media"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "198261f261fd963bffe4",
+      "title": "Doce consejos sobre cómo usar WhatsApp, Telegram, Signal, Viber, WeChat y otras aplicaciones de mensajería de forma segura | Blog oficial de Kaspersky",
+      "summary": "Consejos sencillos para usuarios de cualquier aplicación de mensajería sobre cómo chatear de forma segura y evitar el pirateo de cuentas",
+      "url": "https://latam.kaspersky.com/blog/messengers-101-safety-and-privacy-advice/28044/",
+      "image_url": null,
+      "published_at": "2025-04-22T17:44:55+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_whatsapp",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/whatsapp/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "8a9c7643febbb20a2211",
+      "title": "Cómo proteger las cuentas de WhatsApp y Telegram de la piratería y los secuestros en 2025 | Blog oficial de Kaspersky",
+      "summary": "Analizaremos los métodos de secuestro de cuentas de WhatsApp y Telegram, además de las formas de protegerse contra ellos.",
+      "url": "https://latam.kaspersky.com/blog/how-to-prevent-whatsapp-telegram-account-hijacking-and-quishing/27963/",
+      "image_url": null,
+      "published_at": "2025-02-27T16:55:00+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_qr",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/qr/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp",
+        "quishing"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "bfc1a73935a7f730deb4",
+      "title": "¿Cómo darse cuenta si lo que parece ser un mensaje de tu jefe es en realidad el comienzo de una estafa? | Blog oficial de Kaspersky",
+      "summary": "Señales clave de los esquemas de estafa de jefes y formas de protegerse contra ellos.",
+      "url": "https://latam.kaspersky.com/blog/how-to-spot-and-prevent-boss-scams/27130/",
+      "image_url": null,
+      "published_at": "2024-04-03T19:02:15+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_bec",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/bec/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "bec"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "6eec642cc13784406d30",
+      "title": "El phishing en los cuestionarios de autoevaluación | Blog oficial de Kaspersky",
+      "summary": "Los atacantes se hacen pasar por Recursos Humanos y envían autoevaluaciones para robar credenciales corporativas.",
+      "url": "https://latam.kaspersky.com/blog/hr-self-evaluation-scheme/26675/",
+      "image_url": null,
+      "published_at": "2023-09-24T04:42:07+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_spear_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/spear-phishing/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [
+        "spear_phishing"
+      ],
+      "relevance_score": 5.0
+    },
+    {
+      "id": "d93850236a40c382d4f6",
+      "title": "Ataques similares en phising y BEC | Blog oficial de Kaspersky",
+      "summary": "Tipos de ataques similares y protección contra dominios doppelganger en ataques dirigidos",
+      "url": "https://latam.kaspersky.com/blog/lookalike-domains-in-bec/26555/",
+      "image_url": null,
+      "published_at": "2023-08-02T17:37:20+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_bec",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/bec/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "bec"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "4dc5aba2e70b524858ee",
+      "title": "Los trucos de ingeniería social más habituales | Blog oficial de Kaspersky",
+      "summary": "Las estrategias de ingeniería social favoritas de los ciberdelincuentes: las llamadas del soporte técnico, el compromiso del e-mail corporativo, el secuestro de conversaciones y las solicitudes de datos falsos.",
+      "url": "https://latam.kaspersky.com/blog/social-engineering-tricks/26490/",
+      "image_url": null,
+      "published_at": "2023-07-07T04:35:30+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_bec",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/bec/",
+      "language": "es",
+      "categories": [
+        "ingenieria_social"
+      ],
+      "methods": [
+        "bec"
+      ],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "85d308ea43503e138d2b",
+      "title": "¿Qué es el secuestro de conversaciones? | Blog oficial de Kaspersky",
+      "summary": "Qué es el secuestro de conversaciones y cómo puedes proteger a tus empleados de él.",
+      "url": "https://latam.kaspersky.com/blog/what-is-conversation-hijacking/26246/",
+      "image_url": null,
+      "published_at": "2023-04-28T05:46:50+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_bec",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/bec/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "bec"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "247f3770718c89fcbec0",
+      "title": "On the Line, una película sobre la ciberdelincuencia | Blog oficial de Kaspersky",
+      "summary": "Una descripción detallada de los delitos informáticos: vishing, suplantación de identidad, lavado de dinero, malware.",
+      "url": "https://latam.kaspersky.com/blog/on-the-line-korean-movie/26023/",
+      "image_url": null,
+      "published_at": "2023-03-01T21:27:16+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_vishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/vishing/",
+      "language": "es",
+      "categories": [
+        "suplantacion",
+        "ingenieria_social"
+      ],
+      "methods": [
+        "vishing"
+      ],
+      "relevance_score": 3.0
+    },
+    {
+      "id": "d91c1b21aea72f3be025",
+      "title": "El correo electrónico y sus amenazas en 2022 | Blog oficial de Kaspersky",
+      "summary": "El malware en los mensajes, la ingeniería social, los correos electrónicos de aparentes agencias gubernamentales y más tendencias de amenazas en el correo electrónico durante 2022.",
+      "url": "https://latam.kaspersky.com/blog/email-threats-in-2022/26033/",
+      "image_url": null,
+      "published_at": "2022-12-21T01:21:47+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_bec",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/bec/",
+      "language": "es",
+      "categories": [
+        "ingenieria_social"
+      ],
+      "methods": [
+        "email_phishing",
+        "bec"
+      ],
+      "relevance_score": 1.5
+    },
+    {
+      "id": "6d6e159fc2fc967d45b7",
+      "title": "El malware y el phishing en activo durante el conflicto geopolítico | Blog oficial de Kaspersky",
+      "summary": "El conflicto geopolítico en Ucrania es el ejemplo más reciente de cómo los actores maliciosos intentan sacar provecho de las víctimas desprevenidas.",
+      "url": "https://latam.kaspersky.com/blog/geopolitics-opportunistic-malware-phishing/24069/",
+      "image_url": null,
+      "published_at": "2022-03-17T19:30:37+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_spear_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/spear-phishing/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [
+        "spear_phishing"
+      ],
+      "relevance_score": 5.0
+    },
+    {
+      "id": "d891abd5aee64799f746",
+      "title": "Notificaciones falsas sobre la seguridad del sistema | Blog oficial de Kaspersky",
+      "summary": "Lo que deben saber los empleados de la empresa sobre las notificaciones falsas sobre la seguridad de sus cuentas.",
+      "url": "https://latam.kaspersky.com/blog/reset-notification-scam/23952/",
+      "image_url": null,
+      "published_at": "2022-02-24T18:35:38+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_bec",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/bec/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "bec"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "6ac84955e394be48db01",
+      "title": "Encuesta: Las huellas digitales y su relación con las personas y las empresas | Blog oficial de Kaspersky",
+      "summary": "Para profundizar en el debate y la comprensión de cómo las empresas y los individuos tratan las huellas digitales, Kaspersky realizó una encuesta en colaboración con la firma de análisis de mercado CORPA.",
+      "url": "https://latam.kaspersky.com/blog/encuesta-huellas-digitales/25403/",
+      "image_url": null,
+      "published_at": "2022-02-22T18:38:27+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_smishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/smishing/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "532698926f67a6a4f201",
+      "title": "No guardes esto en tu e-mail | Blog oficial de Kaspersky",
+      "summary": "Si un atacante compromete tu correo electrónico, tendrán acceso a todos tus mensajes. Esto es lo que no debes guardar en tu casilla de correo.",
+      "url": "https://latam.kaspersky.com/blog/sensitive-information-in-inbox/23502/",
+      "image_url": null,
+      "published_at": "2021-12-01T17:10:51+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_bec",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/bec/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "email_phishing",
+        "bec"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "3f71276e8d72036b61de",
+      "title": "Usuarios de redes sociales crean relaciones ‘unilaterales’ durante el confinamiento | Blog oficial de Kaspersky",
+      "summary": "Las relaciones “parasociales” con influencers florecen en todo el mundo durante la pandemia, lo que puede traer consecuencias negativas.",
+      "url": "https://latam.kaspersky.com/blog/usuarios-de-redes-sociales-crean-relaciones-unilaterales-durante-el-confinamiento/23126/",
+      "image_url": null,
+      "published_at": "2021-10-19T20:07:15+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_social_media",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/social-media/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "social_media"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "33cc055ac2532318f3fe",
+      "title": "No es seguro utilizar el correo de trabajo para asuntos personales | Blog oficial de Kaspersky",
+      "summary": "Cinco razones por las que utilizar correo de trabajo para asuntos personales puede ser inseguro.",
+      "url": "https://latam.kaspersky.com/blog/5-reasons-not-to-use-corp-e-mail/22556/",
+      "image_url": null,
+      "published_at": "2021-08-11T16:42:58+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_spear_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/spear-phishing/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "spear_phishing"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "9f42c851edfe4f5a7ab1",
+      "title": "Correo spam con números telefónicos de estafadores | Blog oficial de Kaspersky",
+      "summary": "Descubrimos varias oleadas de correos electrónicos de confirmación de compra falsos que instan al destinatario a realizar una llamada telefónica a los estafadores.",
+      "url": "https://latam.kaspersky.com/blog/spam-with-vishing-phone-numbers/22519/",
+      "image_url": null,
+      "published_at": "2021-08-06T18:31:10+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_vishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/vishing/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "vishing"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "dda6232b7690f353f608",
+      "title": "¿Llamada o mensaje “del banco”? Verifica para no ser víctima de fraude | Blog oficial de Kaspersky",
+      "summary": "El Smishing y el Vishing son estafas telefónicas que siguen vigentes",
+      "url": "https://latam.kaspersky.com/blog/llamada-o-mensaje-del-banco-verifica-para-no-ser-victima-de-fraude/22261/",
+      "image_url": null,
+      "published_at": "2021-07-06T17:28:54+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_vishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/vishing/",
+      "language": "es",
+      "categories": [
+        "smishing",
+        "ingenieria_social"
+      ],
+      "methods": [
+        "smishing_whatsapp",
+        "vishing"
+      ],
+      "relevance_score": 3.0
+    },
+    {
+      "id": "157b1b6d36a8e0b3278e",
+      "title": "Qué es vishing y cómo protegerte de éste | Blog oficial de Kaspersky",
+      "summary": "Vishing es phishing con llamadas de voz. Explicamos por qué el vishing se ha convertido en el tipo más común de fraude y cómo puedes protegerte.",
+      "url": "https://latam.kaspersky.com/blog/how-to-protect-from-vishing/22224/",
+      "image_url": null,
+      "published_at": "2021-07-01T21:02:50+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_vishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/vishing/",
+      "language": "es",
+      "categories": [
+        "phishing",
+        "ingenieria_social"
+      ],
+      "methods": [
+        "vishing"
+      ],
+      "relevance_score": 8.0
+    },
+    {
+      "id": "f53b431dd666c32bea3d",
+      "title": "Qué es smishing y cómo protegerte de éste | Blog oficial de Kaspersky",
+      "summary": "Smishing es phishing mediante mensajes de texto (SMS) Por qué el smishing es más peligrosos que el phishing típico por correo electrónico y cómo puedes protegerte.",
+      "url": "https://latam.kaspersky.com/blog/how-to-protect-from-smishing/21733/",
+      "image_url": null,
+      "published_at": "2021-04-23T17:25:54+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_smishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/smishing/",
+      "language": "es",
+      "categories": [
+        "phishing",
+        "smishing"
+      ],
+      "methods": [
+        "email_phishing",
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 8.0
+    },
+    {
+      "id": "dcd7730c233765d4841b",
+      "title": "Ciberamenazas contra RH | Blog oficial de Kaspersky",
+      "summary": "Los empleados de recursos humanos son de especial interés para los cibercriminales. Te explicamos cómo protegerte tu departamento de RH.",
+      "url": "https://latam.kaspersky.com/blog/hr-related-threats/20944/",
+      "image_url": null,
+      "published_at": "2021-01-29T20:54:00+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_bec",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/bec/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "bec"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "75d9d2aa313c80842f88",
+      "title": "De qué modo los criminales recopilan datos para los ataques BEC | Blog oficial de Kaspersky",
+      "summary": "El pixel de seguimiento es una herramienta a la que los hackers pueden dar mal uso para recopilar datos para sus ataques BEC",
+      "url": "https://latam.kaspersky.com/blog/tracking-pixel-bec/20070/",
+      "image_url": null,
+      "published_at": "2020-09-08T22:42:57+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_bec",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/bec/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "bec"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "153e8075d3bd4cfc3119",
+      "title": "DeathStalker como amenaza para las empresas financieras | Blog oficial de Kaspersky",
+      "summary": "Nuestros expertos han descubierto un grupo de cibercriminales que apuntan a empresas de la industria Fintech, bufetes de abogados y asesores financieros.",
+      "url": "https://latam.kaspersky.com/blog/deathstalker-powersing/19972/",
+      "image_url": null,
+      "published_at": "2020-08-27T15:18:22+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_spear_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/spear-phishing/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "spear_phishing"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "1a2b5ea8094da0fd8c1b",
+      "title": "Cómo roban los atacantes cuentas en Office 365 | Blog oficial de Kaspersky",
+      "summary": "Te contamos algunos trucos comunes utilizados para tomar el control de las cuentas de usuario de MS Office 365.",
+      "url": "https://latam.kaspersky.com/blog/office-365-credentials-hunt/19577/",
+      "image_url": null,
+      "published_at": "2020-07-06T16:39:31+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_bec",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/bec/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "bec"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "e9ea59ad6d9ddde8648a",
+      "title": "Cuáles son los fallos de seguridad del correo electrónico y cómo protegerte | Blog oficial de Kaspersky",
+      "summary": "Cómo protegerte de los fallos en los protocolos de seguridad del correo electrónico permiten ataques de phishing y tipo BEC (Business E-mail Compromise)",
+      "url": "https://latam.kaspersky.com/blog/36c3-fake-emails/17055/",
+      "image_url": null,
+      "published_at": "2020-02-11T18:01:10+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_spear_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/spear-phishing/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [
+        "email_phishing",
+        "spear_phishing"
+      ],
+      "relevance_score": 1.5
+    },
+    {
+      "id": "5290754ed9ecb7946599",
+      "title": "La psicología del phishing | Blog oficial de Kaspersky",
+      "summary": "La paradoja de la prevalencia podría explicar el éxito del phishing, un método de ciberataque con mensajes de correo maliciosos y archivos adjuntos con malware",
+      "url": "https://latam.kaspersky.com/blog/phishing-prevalence-effect/16732/",
+      "image_url": null,
+      "published_at": "2019-12-02T17:03:59+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_spear_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/spear-phishing/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [
+        "spear_phishing"
+      ],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "b05172c77aace18141f7",
+      "title": "Ciberdelincuentes secuestran cuentas de Instagram con correos phishing | Blog oficial de Kaspersky",
+      "summary": "Los ciberdelincuentes utilizan correos phishing con notificación de falsa violación de derechos de autor para robar cuentas en Instagram.",
+      "url": "https://latam.kaspersky.com/blog/instagram-hijack-new-wave/14200/",
+      "image_url": null,
+      "published_at": "2019-03-20T02:48:43+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_social_media",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/social-media/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 6.5
+    },
+    {
+      "id": "3441b580f5e57ebf9f8e",
+      "title": "¿Qué es el spear phishing? | Blog oficial de Kaspersky",
+      "summary": "Qué es el spear phishing y cómo protegerte tú y tu compañía de él.",
+      "url": "https://latam.kaspersky.com/blog/que-es-el-spear-phishing/12177/",
+      "image_url": null,
+      "published_at": "2017-12-07T08:50:24+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_spear_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/spear-phishing/",
+      "language": "es",
+      "categories": [
+        "phishing",
+        "ingenieria_social"
+      ],
+      "methods": [
+        "spear_phishing"
+      ],
+      "relevance_score": 13.0
+    },
+    {
+      "id": "846ebbfc67e38209742c",
+      "title": "Pegasus: El último spyware para iOS y Android | Blog oficial de Kaspersky",
+      "summary": "El malware Pegasus/Chrysaor espía casi todos los aspectos de la vida de su víctima.",
+      "url": "https://latam.kaspersky.com/blog/pegasus-spyware/9077/",
+      "image_url": null,
+      "published_at": "2017-04-11T02:43:28+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_spear_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/spear-phishing/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "spear_phishing"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "d785e9ff63242c221496",
+      "title": "Los peligros potenciales de la nueva Pantalla azul de la muerte de Windows con QR | Blog oficial de Kaspersky",
+      "summary": "La nueva Pantalla azul de la muerte del Windows 10 de Microsoft es más informativa, gracias al código QR, sin embargo, también es más peligrosa.",
+      "url": "https://latam.kaspersky.com/blog/news-windows-bsod/7008/",
+      "image_url": null,
+      "published_at": "2016-04-20T16:36:24+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_qr",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/qr/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "quishing"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "b40f39c25f8320819a37",
+      "title": "¿Eres un objetivo de ataque? | Blog oficial de Kaspersky",
+      "summary": "Los perfiles de redes sociales pueden ser utilizados como objetivos de las compañías. ¿Tus acciones te convierten en un riesgo?",
+      "url": "https://latam.kaspersky.com/blog/tu-perfil-en-redes-sociales-es-objetivo-de-ataque/6778/",
+      "image_url": null,
+      "published_at": "2016-03-04T10:08:25+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_social_media",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/social-media/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "social_media"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "8192e5b566603e4507c5",
+      "title": "El grupo APT Naikon ataca a países del sudeste asiático | Blog oficial de Kaspersky",
+      "summary": "Según el equipo GReAT de Kaspersky Lab, Naikon atacó organizaciones de Filipinas, Malasia, Camboya, Indonesia, Vietnam, Birmania, Singapur y Nepal.",
+      "url": "https://latam.kaspersky.com/blog/el-grupo-apt-naikon-ataca-a-paises-del-sudeste-asiatico/5503/",
+      "image_url": null,
+      "published_at": "2015-05-19T19:35:15+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_spear_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/spear-phishing/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "spear_phishing"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "dfa8e31fa05fcd3ea98f",
+      "title": "Encuesta: ¿Utilizas Los Códigos QR Que Te Encuentras? | Blog oficial de Kaspersky",
+      "summary": "Encuesta sobre el uso de los códigos QR. ¡Cuéntanos qué tanto los utilizas!",
+      "url": "https://latam.kaspersky.com/blog/encuesta-utilizas-los-codigos-qr-que-te-encuentras/2447/",
+      "image_url": null,
+      "published_at": "2014-02-28T18:55:49+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_qr",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/qr/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "quishing"
+      ],
+      "relevance_score": 0.0
+    }
+  ],
+  "count": 78,
+  "generated_at": "2026-12-02T00:38:03.324529+00:00",
+  "cache_status": "refreshed",
+  "stale": false,
+  "sources": [
+    {
+      "source": "CISA",
+      "source_key": "cisa",
+      "ok": true,
+      "items_read": 30
+    },
+    {
+      "source": "NCSC UK",
+      "source_key": "ncsc_uk",
+      "ok": true,
+      "items_read": 20
+    },
+    {
+      "source": "FTC Consumer Advice",
+      "source_key": "ftc",
+      "ok": true,
+      "items_read": 10
+    },
+    {
+      "source": "Microsoft Security Blog",
+      "source_key": "microsoft_security",
+      "ok": true,
+      "items_read": 10
+    },
+    {
+      "source": "Microsoft Security Blog",
+      "source_key": "microsoft_phishing",
+      "ok": true,
+      "items_read": 10
+    },
+    {
+      "source": "INCIBE Avisos",
+      "source_key": "incibe_avisos",
+      "ok": true,
+      "items_read": 10
+    },
+    {
+      "source": "INCIBE Empresas",
+      "source_key": "incibe_empresas",
+      "ok": false,
+      "items_read": 0,
+      "error": "HTTPSConnectionPool(host='www.incibe.es', port=443): Read timed out. (read timeout=12.0)"
+    },
+    {
+      "source": "WeLiveSecurity en Español",
+      "source_key": "welivesecurity_es",
+      "ok": true,
+      "items_read": 100
+    },
+    {
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_latam",
+      "ok": true,
+      "items_read": 10
+    },
+    {
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_phishing",
+      "ok": true,
+      "items_read": 10
+    },
+    {
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_vishing",
+      "ok": true,
+      "items_read": 6
+    },
+    {
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_smishing",
+      "ok": true,
+      "items_read": 2
+    },
+    {
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_spear_phishing",
+      "ok": true,
+      "items_read": 10
+    },
+    {
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_bec",
+      "ok": true,
+      "items_read": 10
+    },
+    {
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_whatsapp",
+      "ok": true,
+      "items_read": 10
+    },
+    {
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_qr",
+      "ok": true,
+      "items_read": 3
+    },
+    {
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_social_media",
+      "ok": true,
+      "items_read": 7
+    }
+  ]
+}
