@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "analyses": [
+    {
+      "schema_version": "1.0",
+      "source_image": "C:\\Users\\HP VICTUS\\Desktop\\UPS\\7moCiclo\\tesis\\PhisLens\\ocr-phishing\\data\\ejcorreo.png",
+      "document_type": "email",
+      "classification_confidence": 0.923,
+      "classification_scores": {
+        "email": 12,
+        "whatsapp": 1
+      },
+      "raw_text": "Welcome to Email Tracking\n7\n9\nVia web form\nAgent\nInternal\nminute ago\nAssign\nEmail reading has been tracked by Email Tracking app\nEmail was read\nseconds after it was sent\nSent on 13.05.49 9 January 2024 Europe/Kyiv\nRead on 13.05.56 9 January 2024 Europe/Kyiv\nEmail body:\nWelcome to Email Tracking!\nIf you have any questions or need any assistance; please do not hesitate to contact\nour customer\nsupport team at contact@growthdot.com. We are here to help you",
+      "ocr": {
+        "engine": "EasyOCR",
+        "languages": [
+          "es",
+          "en"
+        ],
+        "region_count": 18,
+        "mean_confidence": 0.8768
+      },
+      "entities": {
+        "emails": [
+          "contact@growthdot.com"
+        ],
+        "phones": [],
+        "urls": []
+      },
+      "subtype": "email_message",
+      "email": {
+        "subject": "Welcome to Email Tracking",
+        "sender": {
+          "display_name": "Agent",
+          "email": null,
+          "inferred": true
+        },
+        "recipients": [],
+        "sent_at_visible": "13.05.49 9 January 2024 Europe/Kyiv",
+        "body": "Welcome to Email Tracking! If you have any questions or need any assistance; please do not hesitate to contact our customer support team at contact@growthdot.com. We are here to help you",
+        "emails_mentioned": [
+          "contact@growthdot.com"
+        ],
+        "urls": []
+      },
+      "warnings": [
+        "El nombre del emisor fue inferido de la interfaz y puede ser un agente, no el remitente SMTP real.",
+        "La captura no muestra de forma verificable el correo del emisor."
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "source_image": "C:\\Users\\HP VICTUS\\Desktop\\UPS\\7moCiclo\\tesis\\PhisLens\\ocr-phishing\\data\\ejwpp.jpg",
+      "document_type": "whatsapp",
+      "classification_confidence": 1.0,
+      "classification_scores": {
+        "email": 0,
+        "whatsapp": 7
+      },
+      "raw_text": "Abuela\nen línea\n22 DE AGOSTO DE 2014\nElias cual es mi contraseña de facebook\n23:10\nAbuela no tienes facebook  23:10\nOk  23.10",
+      "ocr": {
+        "engine": "EasyOCR",
+        "languages": [
+          "es",
+          "en"
+        ],
+        "region_count": 7,
+        "mean_confidence": 0.7591
+      },
+      "entities": {
+        "emails": [],
+        "phones": [],
+        "urls": []
+      },
+      "subtype": "conversation",
+      "whatsapp": {
+        "chat_name": "Abuela",
+        "phone_raw": null,
+        "phone_e164": null,
+        "status_visible": "en línea",
+        "date_separator": "22 DE AGOSTO DE 2014",
+        "messages": [
+          {
+            "text": "Elias cual es mi contraseña de facebook",
+            "time": "23:10",
+            "direction": "incoming",
+            "ocr_confidence": 0.6206,
+            "urls": [],
+            "emails": []
+          },
+          {
+            "text": "Abuela no tienes facebook",
+            "time": "23:10",
+            "direction": "outgoing",
+            "ocr_confidence": 0.7546,
+            "urls": [],
+            "emails": []
+          },
+          {
+            "text": "Ok",
+            "time": "23:10",
+            "direction": "incoming",
+            "ocr_confidence": 0.7339,
+            "urls": [],
+            "emails": []
+          }
+        ]
+      },
+      "warnings": [
+        "La conversación muestra un nombre de contacto, pero no un número verificable."
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "source_image": "C:\\Users\\HP VICTUS\\Desktop\\UPS\\7moCiclo\\tesis\\PhisLens\\ocr-phishing\\data\\ejnumeros.png",
+      "document_type": "whatsapp",
+      "classification_confidence": 1.0,
+      "classification_scores": {
+        "email": 0,
+        "whatsapp": 16
+      },
+      "raw_text": "Chats\n13\nUpdates\nCalls\n+1 (707) 744-5834\n15.44\nwww.sdfsf656.io dkai lingqu\n1000.\n+1 (239) 748-8974\n15.43\nwww.sdfsf656.io dkai lingqu\n1000.\n+1 (402) 994-6670\n15.42\nwww.sdfsf656.io dkai lingqu\n1000.\n+1 (413) 479-0101\n15.39\nwww.sdfsf656.io dkai lingqu\n1000.\n+1 (308) 378-0416\n15.37\nwww.sdfsf656.i0 dkai lingqu\n1000.\n+1 (334) 602-1259\n15.35\nwww.sdfsf656.io dkai lingqu\n1000.\n+1 (213) 898-1533\n15.35\nwww.sdfsf656.io dkai lingqu\n1000.\n+1 (938) 837-1909\n15.33\nwww.sdfsf656.i0 dkai lingqu\n1000.\n+1 (608) 730-1716\n15.33\nwww.sdfsf656.io dkai lingqu\n1000.\n+1 (636) 630-0357\nIVA/LA/\ncdfcfg56io dkai linaa",
+      "ocr": {
+        "engine": "EasyOCR",
+        "languages": [
+          "es",
+          "en"
+        ],
+        "region_count": 43,
+        "mean_confidence": 0.829
+      },
+      "entities": {
+        "emails": [],
+        "phones": [
+          "+1 (707) 744-5834",
+          "+1 (239) 748-8974",
+          "+1 (402) 994-6670",
+          "+1 (413) 479-0101",
+          "+1 (308) 378-0416",
+          "+1 (334) 602-1259",
+          "+1 (213) 898-1533",
+          "+1 (938) 837-1909",
+          "+1 (608) 730-1716",
+          "+1 (636) 630-0357"
+        ],
+        "urls": [
+          "www.sdfsf656.io",
+          "www.sdfsf656.i0"
+        ]
+      },
+      "subtype": "chat_list",
+      "whatsapp": {
+        "chats": [
+          {
+            "chat_name": null,
+            "phone_raw": "+1 (707) 744-5834",
+            "phone_e164": "+17077445834",
+            "message_preview": "www.sdfsf656.io dkai lingqu 1000.",
+            "time": "15:44",
+            "urls": [
+              "www.sdfsf656.io"
+            ],
+            "ocr_confidence": 0.8827
+          },
+          {
+            "chat_name": null,
+            "phone_raw": "+1 (239) 748-8974",
+            "phone_e164": "+12397488974",
+            "message_preview": "www.sdfsf656.io dkai lingqu 1000.",
+            "time": "15:43",
+            "urls": [
+              "www.sdfsf656.io"
+            ],
+            "ocr_confidence": 0.9963
+          },
+          {
+            "chat_name": null,
+            "phone_raw": "+1 (402) 994-6670",
+            "phone_e164": "+14029946670",
+            "message_preview": "www.sdfsf656.io dkai lingqu 1000.",
+            "time": "15:42",
+            "urls": [
+              "www.sdfsf656.io"
+            ],
+            "ocr_confidence": 0.9936
+          },
+          {
+            "chat_name": null,
+            "phone_raw": "+1 (413) 479-0101",
+            "phone_e164": "+14134790101",
+            "message_preview": "www.sdfsf656.io dkai lingqu 1000.",
+            "time": "15:39",
+            "urls": [
+              "www.sdfsf656.io"
+            ],
+            "ocr_confidence": 0.7848
+          },
+          {
+            "chat_name": null,
+            "phone_raw": "+1 (308) 378-0416",
+            "phone_e164": "+13083780416",
+            "message_preview": "www.sdfsf656.i0 dkai lingqu 1000.",
+            "time": "15:37",
+            "urls": [
+              "www.sdfsf656.i0"
+            ],
+            "ocr_confidence": 0.8696
+          },
+          {
+            "chat_name": null,
+            "phone_raw": "+1 (334) 602-1259",
+            "phone_e164": "+13346021259",
+            "message_preview": "www.sdfsf656.io dkai lingqu 1000.",
+            "time": "15:35",
+            "urls": [
+              "www.sdfsf656.io"
+            ],
+            "ocr_confidence": 0.6249
+          },
+          {
+            "chat_name": null,
+            "phone_raw": "+1 (213) 898-1533",
+            "phone_e164": "+12138981533",
+            "message_preview": "www.sdfsf656.io dkai lingqu 1000.",
+            "time": "15:35",
+            "urls": [
+              "www.sdfsf656.io"
+            ],
+            "ocr_confidence": 0.9893
+          },
+          {
+            "chat_name": null,
+            "phone_raw": "+1 (938) 837-1909",
+            "phone_e164": "+19388371909",
+            "message_preview": "www.sdfsf656.i0 dkai lingqu 1000.",
+            "time": "15:33",
+            "urls": [
+              "www.sdfsf656.i0"
+            ],
+            "ocr_confidence": 0.9946
+          },
+          {
+            "chat_name": null,
+            "phone_raw": "+1 (608) 730-1716",
+            "phone_e164": "+16087301716",
+            "message_preview": "www.sdfsf656.io dkai lingqu 1000.",
+            "time": "15:33",
+            "urls": [
+              "www.sdfsf656.io"
+            ],
+            "ocr_confidence": 0.8254
+          },
+          {
+            "chat_name": null,
+            "phone_raw": "+1 (636) 630-0357",
+            "phone_e164": "+16366300357",
+            "message_preview": "IVA/LA/ cdfcfg56io dkai linaa",
+            "time": null,
+            "urls": [],
+            "ocr_confidence": 0.9866
+          }
+        ]
+      },
+      "warnings": [
+        "Las vistas previas pueden estar truncadas por la interfaz de WhatsApp.",
+        "Un número visible no demuestra la identidad real del titular."
+      ]
+    }
+  ]
+}
