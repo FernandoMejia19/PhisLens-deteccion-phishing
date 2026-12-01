@@ -1,0 +1,41 @@
+{
+  "architecture": "router_by_channel_then_specialized_models",
+  "models": [
+    {
+      "id": "email_binary",
+      "channel": "email",
+      "dataset": "email/deteccion_binaria/data",
+      "predictors": ["subject", "text"],
+      "target": "is_phishing",
+      "labels": {"0": "legitimate", "1": "phishing"},
+      "status": "ready_with_similarity_review_note"
+    },
+    {
+      "id": "email_spear_binary",
+      "channel": "email",
+      "dataset": "email/spear_phishing/data",
+      "predictors": ["subject", "text"],
+      "target": "is_phishing",
+      "labels": {"0": "legitimate", "1": "spear_phishing"},
+      "status": "ready"
+    },
+    {
+      "id": "sms_theme",
+      "channel": "sms",
+      "dataset": "sms/clasificacion_tema/data",
+      "predictors": ["text"],
+      "target": "scam_theme",
+      "labels": ["banking", "delivery", "government", "telecom", "family_emergency", "other"],
+      "status": "ready_for_attack_subtype_only"
+    },
+    {
+      "id": "sms_binary",
+      "channel": "sms",
+      "dataset": null,
+      "predictors": ["text"],
+      "target": "is_phishing",
+      "labels": {"0": "legitimate", "1": "smishing"},
+      "status": "blocked_missing_legitimate_spanish_sms"
+    }
+  ]
+}

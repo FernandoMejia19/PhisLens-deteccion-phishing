@@ -1,0 +1,22 @@
+{
+  "name": "HABLA",
+  "task": "voice_anti_spoof_auxiliary",
+  "status": "pending_large_dataset_download_not_semantic_vishing",
+  "source": "https://doi.org/10.5281/zenodo.7370804",
+  "paper": "https://doi.org/10.21437/Interspeech.2023-2272",
+  "collectors": [
+    "Pablo Andrés Tamayo Flórez",
+    "Rubén Manrique",
+    "Bernardo Pereira Nunes"
+  ],
+  "collection_range": "Publicado el 1 de diciembre de 2022; las fechas individuales de grabación de los corpus OpenSLR no se consolidan en la ficha.",
+  "collection_method": "22.816 audios reales de cinco acentos latinoamericanos y 58.000 audios falsos generados con TTS y conversión de voz.",
+  "license": "CC BY 4.0",
+  "records": {
+    "bonafide": 22816,
+    "spoof": 58000,
+    "total": 80816
+  },
+  "training_note": "Sirve para autenticidad de voz, no para intención de vishing. Hace falta otro corpus con llamadas fraudulentas y legítimas transcritas.",
+  "folder": "05_vishing"
+}

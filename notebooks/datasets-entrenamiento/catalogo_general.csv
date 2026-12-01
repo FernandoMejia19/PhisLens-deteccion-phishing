@@ -1,0 +1,4 @@
+folder,dataset,task,status,collection_range,license,source
+email/deteccion_binaria,SpaPhish V5 preparado para detección binaria de correo,binary_email_phishing,ready_with_review_note,2014-06-07 a 2025-10-27 (1.371 fechas parseables; 24 ausentes),CC BY 4.0,https://data.mendeley.com/datasets/hz2d6gz7pc/5
+email/spear_phishing,SpearPhishMX V1 preparado para detección binaria de spear phishing,binary_spear_phishing,ready,agosto de 2025 a enero de 2026,CC BY 4.0,https://data.mendeley.com/datasets/h4bxjk84jb/1
+sms/clasificacion_tema,IMC25 español preparado para clasificación temática de smishing,multiclass_smishing_theme,ready_for_subtype_not_binary_detection,"2017 a 2024 según la fuente: Twitter/X, Reddit, Smishing.eu, Pastebin y Smishtank",CC BY 4.0,https://github.com/reportsmishing/Smishing-Dataset-IMC25

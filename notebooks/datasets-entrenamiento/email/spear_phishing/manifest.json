@@ -1,0 +1,81 @@
+{
+  "name": "SpearPhishMX V1 preparado para detección binaria de spear phishing",
+  "task": "binary_spear_phishing",
+  "status": "ready",
+  "source": "https://data.mendeley.com/datasets/h4bxjk84jb/1",
+  "doi": "10.17632/h4bxjk84jb.1",
+  "collectors": [
+    "Juan Manuel Díaz",
+    "Alfonso Martínez Cruz",
+    "Lázaro Bustio Martínez"
+  ],
+  "collection_range": "agosto de 2025 a enero de 2026",
+  "collection_method": "Correos en español recopilados para estudiar personalización; publicación sanitizada con PII anonimizada y URLs desactivadas.",
+  "license": "CC BY 4.0",
+  "source_file": {
+    "path": "notebooks\\data\\spear-pish\\SpearPhishMX_dataset_publico.csv",
+    "sha256": "038fdfeac20c554a66b1ef42b2044627b3d2f5692135ac444b8a9e8486444a5b"
+  },
+  "training_note": "Entrenar con asunto y cuerpo sanitizado. Agrupar duplicados exactos; no usar hash, id_original o destinatario normalizado como predictores.",
+  "folder": "email/spear_phishing",
+  "generated": {
+    "records": 3006,
+    "columns": [
+      "record_id",
+      "source_dataset",
+      "source_version",
+      "channel",
+      "language",
+      "subject",
+      "text",
+      "is_phishing",
+      "attack_type",
+      "targeting",
+      "scam_theme",
+      "label_original",
+      "label_status",
+      "group_id",
+      "split",
+      "collection_date",
+      "license",
+      "is_synthetic",
+      "is_translated",
+      "quality_flags"
+    ],
+    "split_distribution": {
+      "train": 2106,
+      "test": 450,
+      "validation": 450
+    },
+    "is_phishing_distribution": {
+      "1": 1891,
+      "0": 1115
+    },
+    "scam_theme_distribution": {
+      "<empty>": 3006
+    },
+    "group_overlap": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    }
+  },
+  "files": {
+    "all.csv": {
+      "sha256": "a2f1be2d5a5327017dad541f2235953207d3f77b7cbe961f95e4df1ed9a1f20a",
+      "bytes": 3947133
+    },
+    "test.csv": {
+      "sha256": "44744c78d17374e8381a7e2e7b82d0a76e75af7249b914e93260b5bf1b7481af",
+      "bytes": 587351
+    },
+    "train.csv": {
+      "sha256": "dde77dae6a026340acc33c5add4fcbe4d1805abd279a6420300479c7ba615398",
+      "bytes": 2722691
+    },
+    "validation.csv": {
+      "sha256": "f1c254f55f6452e39d4679822fe92aa2b5b63aebf70b90dde00071317139d470",
+      "bytes": 637539
+    }
+  }
+}

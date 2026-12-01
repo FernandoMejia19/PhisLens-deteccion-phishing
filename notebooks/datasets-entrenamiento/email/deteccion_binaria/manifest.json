@@ -1,0 +1,89 @@
+{
+  "name": "SpaPhish V5 preparado para detección binaria de correo",
+  "task": "binary_email_phishing",
+  "status": "ready_with_review_note",
+  "source": "https://data.mendeley.com/datasets/hz2d6gz7pc/5",
+  "doi": "10.17632/hz2d6gz7pc.5",
+  "collectors": [
+    "Lázaro Bustio-Martínez",
+    "Viviana Fuentes-Fuentes",
+    "Luisa Fernanda Agudelo-Fuentes",
+    "Vitali Herrera-Semenets",
+    "Darian Llanes-Guilarte",
+    "Felipe Antonio Trujillo-Fernández",
+    "Carlos Antonio Cardeña-Matamoros",
+    "Carlos Francisco Betancourt-Moreno",
+    "Joshua Ismael Haase-Hernández",
+    "Andrés Guillermo Molano-Jiménez",
+    "Jan van den Berg"
+  ],
+  "collection_range": "2014-06-07 a 2025-10-27 (1.371 fechas parseables; 24 ausentes)",
+  "collection_method": "Correos reales en español de buzones personales e institucionales gestionados por los autores, anonimizados y anotados manualmente.",
+  "license": "CC BY 4.0",
+  "source_file": {
+    "path": "notebooks\\data\\processed\\spaphish_v5\\spaphish_v5_corpus.csv",
+    "sha256": "0144c3427bc85dd983e70bb7d76fde63f0528ed7ccbab728217cfb7d5a0df094"
+  },
+  "training_note": "El texto es predictor base. Quedan 142 pares candidatos de similitud que cruzan splits y deben revisarse antes del experimento definitivo.",
+  "folder": "email/deteccion_binaria",
+  "generated": {
+    "records": 1395,
+    "columns": [
+      "record_id",
+      "source_dataset",
+      "source_version",
+      "channel",
+      "language",
+      "subject",
+      "text",
+      "is_phishing",
+      "attack_type",
+      "targeting",
+      "scam_theme",
+      "label_original",
+      "label_status",
+      "group_id",
+      "split",
+      "collection_date",
+      "license",
+      "is_synthetic",
+      "is_translated",
+      "quality_flags"
+    ],
+    "split_distribution": {
+      "train": 977,
+      "test": 210,
+      "validation": 208
+    },
+    "is_phishing_distribution": {
+      "1": 731,
+      "0": 664
+    },
+    "scam_theme_distribution": {
+      "<empty>": 1395
+    },
+    "group_overlap": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    }
+  },
+  "files": {
+    "all.csv": {
+      "sha256": "a774ad2728423c9fc02a2d5e9a5dfbd5ad8210802dfa04127c983650f828cea5",
+      "bytes": 2087331
+    },
+    "test.csv": {
+      "sha256": "3476d65773cacc9fd766e6155b5e18cc1c48e648cce890092515ea98d532abe2",
+      "bytes": 303625
+    },
+    "train.csv": {
+      "sha256": "c7b8a0d14e2dfd80b145fb789bfdaf64c78e85df0583688ecc88667300b6ffe9",
+      "bytes": 1497818
+    },
+    "validation.csv": {
+      "sha256": "be04d5e48c4586e2abdf2dc32bd0a723dd0a2e047a69af6b7962bf138872cfb7",
+      "bytes": 286336
+    }
+  }
+}

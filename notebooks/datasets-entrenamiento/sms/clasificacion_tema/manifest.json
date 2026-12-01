@@ -1,0 +1,86 @@
+{
+  "name": "IMC25 español preparado para clasificación temática de smishing",
+  "task": "multiclass_smishing_theme",
+  "status": "ready_for_subtype_not_binary_detection",
+  "source": "https://github.com/reportsmishing/Smishing-Dataset-IMC25",
+  "paper": "https://doi.org/10.1145/3730567.3764431",
+  "collectors": [
+    "Sharad Agarwal",
+    "Antonis Papasavva",
+    "Guillermo Suarez-Tangil",
+    "Marie Vasek"
+  ],
+  "collection_range": "2017 a 2024 según la fuente: Twitter/X, Reddit, Smishing.eu, Pastebin y Smishtank",
+  "collection_method": "Reportes públicos y capturas de smishing; extracción, seudonimización y anotación de idioma, entidad, tema y principios de persuasión.",
+  "license": "CC BY 4.0",
+  "source_file": {
+    "path": "notebooks\\datasets-phishing-es\\data\\imc25_smishing.csv",
+    "sha256": "1bbd1e9e82c3ea023112207b80da268a5c4a07d2353c2b0898360ab037fa9a64"
+  },
+  "training_note": "Todas las filas son smishing. Este dataset entrena el subtipo, no legítimo contra smishing. Se agrupan spam, wrong number y others como other.",
+  "folder": "sms/clasificacion_tema",
+  "generated": {
+    "records": 4639,
+    "columns": [
+      "record_id",
+      "source_dataset",
+      "source_version",
+      "channel",
+      "language",
+      "subject",
+      "text",
+      "is_phishing",
+      "attack_type",
+      "targeting",
+      "scam_theme",
+      "label_original",
+      "label_status",
+      "group_id",
+      "split",
+      "collection_date",
+      "license",
+      "is_synthetic",
+      "is_translated",
+      "quality_flags"
+    ],
+    "split_distribution": {
+      "train": 3249,
+      "validation": 696,
+      "test": 694
+    },
+    "is_phishing_distribution": {
+      "1": 4639
+    },
+    "scam_theme_distribution": {
+      "banking": 2428,
+      "delivery": 919,
+      "other": 824,
+      "government": 326,
+      "telecom": 94,
+      "family_emergency": 48
+    },
+    "group_overlap": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    }
+  },
+  "files": {
+    "all.csv": {
+      "sha256": "a3537f41e1376871ebdc14b4c83b76d422ab386cc6785859eb9539dbb3b6927e",
+      "bytes": 1333535
+    },
+    "test.csv": {
+      "sha256": "281155ea075b5c729dee4d501a6283ee5ddc66c17eb67ca8fbdf60d35cab798f",
+      "bytes": 197211
+    },
+    "train.csv": {
+      "sha256": "88aaf84490ee3225608f134cba68ca2f09208e7dd5d45d21f1d6a6daad0f89cd",
+      "bytes": 934305
+    },
+    "validation.csv": {
+      "sha256": "e722894b820f1756c5b668db7c536021fea7c754c9c09dce1c9a887bff23cee1",
+      "bytes": 202467
+    }
+  }
+}

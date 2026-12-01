@@ -1,0 +1,33 @@
+{
+  "spaphish_v5": {
+    "0": {
+      "is_phishing": 0,
+      "attack_type": ""
+    },
+    "1": {
+      "is_phishing": 1,
+      "attack_type": "email_phishing"
+    }
+  },
+  "spearphishmx_v1": {
+    "0": {
+      "is_phishing": 0,
+      "targeting": ""
+    },
+    "1": {
+      "is_phishing": 1,
+      "attack_type": "email_phishing",
+      "targeting": "spear"
+    }
+  },
+  "imc25_smishing_es": {
+    "banking": "banking",
+    "delivery": "delivery",
+    "government": "government",
+    "telecom": "telecom",
+    "hey mum/dad": "family_emergency",
+    "others": "other",
+    "spam": "other",
+    "wrong number": "other"
+  }
+}

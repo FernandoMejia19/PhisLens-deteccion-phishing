@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "description": "Esquema común para datasets tabulares de texto de PhisLens",
+  "fields": {
+    "record_id": "Identificador estable y único; no usar como predictor",
+    "source_dataset": "Dataset de procedencia; no usar como predictor del modelo final",
+    "source_version": "Versión publicada de la fuente",
+    "channel": "email o sms",
+    "language": "Código de idioma",
+    "subject": "Asunto cuando existe",
+    "text": "Texto de entrada para el modelo",
+    "is_phishing": "0 legítimo, 1 phishing, vacío si la tarea no lo anota",
+    "attack_type": "email_phishing o smishing",
+    "targeting": "spear, bulk, unknown o vacío",
+    "scam_theme": "Tema de la estafa para clasificación especializada",
+    "label_original": "Etiqueta sin perder la semántica de la fuente",
+    "label_status": "verified, mapped, ambiguous o unlabeled",
+    "group_id": "Grupo indivisible para prevenir fuga entre particiones",
+    "split": "train, validation o test",
+    "collection_date": "Fecha de la muestra cuando está disponible",
+    "license": "Licencia o condición de uso",
+    "is_synthetic": "Indica datos generados",
+    "is_translated": "Indica traducción automática o manual",
+    "quality_flags": "Advertencias de calidad separadas por coma"
+  },
+  "allowed_predictors_text_baseline": [
+    "subject",
+    "text"
+  ],
+  "prohibited_predictors": [
+    "record_id",
+    "source_dataset",
+    "source_version",
+    "label_original",
+    "label_status",
+    "group_id",
+    "split",
+    "license"
+  ]
+}

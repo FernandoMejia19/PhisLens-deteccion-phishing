@@ -1,0 +1,26 @@
+{
+  "name": "CIC-Trap4Phish 2025",
+  "task": "binary_quishing",
+  "status": "pending_large_dataset_download",
+  "source": "https://www.unb.ca/cic/datasets/trap4phish2025.html",
+  "collectors": [
+    "F. Nejati",
+    "M. Rabbani",
+    "M. Eskandarian",
+    "M. Mirani",
+    "G. Piya",
+    "I. Opushnyev",
+    "A. A. Ghorbani",
+    "S. Dadkhah"
+  ],
+  "collection_range": "No especificado por muestra; dataset denominado 2025 y artículo publicado en febrero de 2026.",
+  "collection_method": "QR generados desde URLs benignas y maliciosas obtenidas de repositorios verificados, rastreo controlado y fuentes de inteligencia.",
+  "license": "Política CIC: uso y redistribución con cita al dataset y artículo; confirmar archivos incluidos antes del entrenamiento.",
+  "records": {
+    "qr_benign": 430000,
+    "qr_malicious": 575000,
+    "published_total": 1000000
+  },
+  "training_note": "No está descargado. Al adquirirlo, dividir por URL y dominio antes de generar variantes QR para evitar fuga.",
+  "folder": "04_quishing"
+}
