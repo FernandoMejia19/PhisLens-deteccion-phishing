@@ -1,0 +1,135 @@
+---
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="PhisLens extrae y organiza información de capturas de correo, WhatsApp e imágenes con texto." />
+    <meta name="theme-color" content="#040a1c" />
+    <title>PhisLens · Analizador visual</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="PhisLens, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28"><path d="M14 3 23 6.7v6.8c0 5.8-3.7 9.6-9 11.5-5.3-1.9-9-5.7-9-11.5V6.7L14 3Z"/><path d="m10.2 14 2.5 2.5 5.3-5.4"/></svg>
+        </span>
+        <span>PHIS<span class="brand-accent">LENS</span></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#analizador">Analizador</a>
+        <a href="#resultado">Resultados</a>
+        <a href="#noticias">Noticias</a>
+      </nav>
+      <a class="header-cta" href="#analizador">Analizar captura</a>
+    </header>
+
+    <main>
+      <section class="hero section-shell" id="inicio">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> OCR DE ANÁLISIS ACTIVO</p>
+          <h1>Haz visible<br /><em>lo importante.</em></h1>
+          <p class="hero-description">
+            Sube una captura y PhisLens identifica si contiene texto, un correo o una conversación de WhatsApp para organizar la información clave.
+          </p>
+        </div>
+
+        <div class="upload-wrap" id="analizador">
+          <form id="upload-form" novalidate>
+            <input id="image-input" type="file" name="image" accept="image/png,image/jpeg,image/webp" hidden />
+            <label class="drop-zone" id="drop-zone" for="image-input">
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M16 22V7m0 0-6 6m6-6 6 6M7 24v2h18v-2"/></svg>
+              </span>
+              <span class="drop-title">Arrastra tu captura aquí</span>
+              <span class="drop-copy">o <strong>selecciona un archivo</strong> desde tu dispositivo</span>
+              <span class="drop-meta">PNG, JPG O WEBP · MÁXIMO 10 MB</span>
+            </label>
+
+            <div class="file-preview" id="file-preview" hidden>
+              <img id="preview-image" alt="Vista previa de la captura seleccionada" />
+              <div>
+                <strong id="file-name"></strong>
+                <span id="file-size"></span>
+              </div>
+              <button class="icon-button" id="remove-file" type="button" aria-label="Quitar imagen">×</button>
+            </div>
+
+            <button class="primary-button" id="analyze-button" type="submit" disabled>
+              <span>Analizar imagen</span>
+              <span class="button-spark" aria-hidden="true">✦</span>
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="metrics" aria-label="Características del servicio">
+          <div><strong>03</strong><span>TIPOS DE CONTENIDO</span></div>
+          <div><strong>10 MB</strong><span>TAMAÑO MÁXIMO</span></div>
+          <div><strong>ES + EN</strong><span>IDIOMAS OCR</span></div>
+        </div>
+      </section>
+
+      <section class="results section-shell" id="resultado" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="section-index">01 · EXTRACCIÓN ESTRUCTURADA</p>
+            <h2>Lo que encontramos.</h2>
+          </div>
+          <span class="result-type" id="result-type"></span>
+        </div>
+
+        <div class="result-grid">
+          <article class="result-summary panel">
+            <div class="panel-label">RESUMEN DE LECTURA</div>
+            <div class="confidence-ring" id="confidence-ring">
+              <strong id="confidence-value">0%</strong>
+              <span>confianza OCR</span>
+            </div>
+            <dl class="quick-stats">
+              <div><dt>Regiones leídas</dt><dd id="region-count">0</dd></div>
+              <div><dt>Correos</dt><dd id="email-count">0</dd></div>
+              <div><dt>Teléfonos</dt><dd id="phone-count">0</dd></div>
+              <div><dt>Enlaces</dt><dd id="url-count">0</dd></div>
+            </dl>
+          </article>
+
+          <article class="panel extraction-panel">
+            <div class="panel-label">INFORMACIÓN DETECTADA</div>
+            <div id="structured-content"></div>
+          </article>
+        </div>
+
+        <details class="raw-text panel">
+          <summary>Ver transcripción completa <span>+</span></summary>
+          <pre id="raw-text"></pre>
+        </details>
+      </section>
+
+      <section class="news section-shell" id="noticias">
+        <div class="section-heading news-heading">
+          <div>
+            <p class="section-index">02 · INTELIGENCIA DE AMENAZAS</p>
+            <h2>Mantente un paso adelante.</h2>
+            <p class="section-description">Seis noticias recientes seleccionadas de fuentes confiables sobre phishing y suplantación.</p>
+          </div>
+          <button class="text-button" id="refresh-news" type="button">Actualizar noticias</button>
+        </div>
+        <p class="news-status" id="news-status" role="status" aria-live="polite">Cargando noticias…</p>
+        <div class="news-grid" id="news-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">◈</span><span>PHIS<span class="brand-accent">LENS</span></span></a>
+      <p>Lectura inteligente para una vida digital más segura.</p>
+      <span>Proyecto académico · 2026</span>
+    </footer>
+
+    <script src="../scripts/app.ts"></script>
+  </body>
+</html>
+
