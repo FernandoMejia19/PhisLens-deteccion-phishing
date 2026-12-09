@@ -1,0 +1,13 @@
+source_dataset,original_label,is_phishing,phishing_type,status,justification
+email_detection_50k,Legitimate,0.0,not_applicable,provisional,Procedencia/licencia pendientes
+email_detection_50k,Phishing,1.0,unknown,provisional,La etiqueta no determina modalidad
+spaphish_v5,0,0.0,not_applicable,verified,Etiqueta binaria documentada
+spaphish_v5,1,1.0,unknown,verified,No se fuerza phishing genérico
+spearphishmx_v1,0,0.0,not_applicable,verified,Clase legítima
+spearphishmx_v1,1,1.0,spear_phishing,verified,Corpus y criterio dirigidos
+sms_spam_5971,ham,0.0,not_applicable,provisional,Fuente/licencia pendientes
+sms_spam_5971,Smishing/smishing,1.0,smishing,provisional,Modalidad explícita
+sms_spam_5971,Spam/spam,,,excluded,Spam no equivale a phishing
+phishling_es,Phishing confirmado,1.0,unknown,verified,Sólo asunto; modalidad no demostrada
+phishling_es,Ambiguo/Spam comercial agresivo,,,excluded,Sin equivalencia binaria segura
+imc25_smishing,todas las categorías temáticas,1.0,smishing,verified,Fuente dedicada a reportes de smishing

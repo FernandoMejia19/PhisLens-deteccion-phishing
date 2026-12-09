@@ -1,0 +1,7 @@
+source_dataset,source_records,integrated_records,excluded_records,decision
+email_detection_50k,50000,50000,0,integrate_provisional
+spaphish_v5,1395,1395,0,integrate
+spearphishmx_v1,3006,3006,0,integrate
+sms_spam_5971,5971,5482,489,integrate_ham_smishing_provisional
+phishling_es,25,12,13,integrate_confirmed_only
+imc25_smishing,33869,33869,0,integrate

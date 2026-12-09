@@ -1,0 +1,47 @@
+{
+  "records": 93764,
+  "legitimate": 36252,
+  "phishing": 57512,
+  "known_type": 36398,
+  "unknown_type": 21114,
+  "needs_review": 55482,
+  "exact_duplicate_groups": 3957,
+  "records_in_exact_duplicate_groups": 13156,
+  "similar_candidate_groups": 317,
+  "label_conflict_groups": 0,
+  "invalid_labels": 0,
+  "empty_records": 0,
+  "distributions": {
+    "is_phishing": {
+      "1": 57512,
+      "0": 36252
+    },
+    "phishing_type": {
+      "not_applicable": 36252,
+      "smishing": 34507,
+      "unknown": 21114,
+      "spear_phishing": 1891
+    },
+    "channel": {
+      "email": 54413,
+      "sms": 39351
+    },
+    "language": {
+      "en": 74250,
+      "es": 9838,
+      "unknown": 9676
+    },
+    "source_dataset": {
+      "email_detection_50k": 50000,
+      "imc25_smishing": 33869,
+      "sms_spam_5971": 5482,
+      "spearphishmx_v1": 3006,
+      "spaphish_v5": 1395,
+      "phishling_es": 12
+    },
+    "label_status": {
+      "provisional": 55482,
+      "verified": 38282
+    }
+  }
+}

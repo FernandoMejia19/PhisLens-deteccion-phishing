@@ -1,0 +1,28 @@
+variable,description,availability,proposed_use,justification
+id,Identificador único estable,Todas,Metadato,Trazabilidad; excluir del modelo
+message,Cuerpo o texto original,Alta,Feature de entrenamiento,Señal textual principal
+subject,Asunto original,Sólo correo,Feature de entrenamiento,Aporta contexto separado del cuerpo
+sender,Remitente disponible,Parcial,Feature a evaluar,Usar rasgos del dominio; evitar memorizar direcciones
+recipient,Destinatario disponible y sanitizado,Parcial,Metadato,Riesgo de PII y memorización
+url,"URL, dominio o indicador conservado",Parcial,Feature a transformar,Extraer rasgos sin visitar enlaces
+phone,Teléfono o indicador conservado,Parcial,Feature a transformar,Normalizar sólo cuando exista número real
+channel,Canal email o SMS,Todas,Feature/enrutamiento,No equivale a modalidad
+language,Idioma declarado o heurístico,Todas,Feature contextual,Permite evaluación por idioma
+date,Fecha original,Parcial,Metadato,No usar automáticamente como predictor
+is_phishing,Objetivo binario 0/1,Todas,Variable objetivo,Detección binaria
+phishing_type,Modalidad homologada,Todas,Variable objetivo,Sólo tipos con evidencia
+attack_objective,Tema u objetivo original,Parcial,Metadato/objetivo auxiliar,No confundir con modalidad
+source_dataset,Fuente,Todas,Metadato,Auditoría; fuga si se usa como predictor
+original_id,ID de origen,Todas,Metadato,Trazabilidad
+original_label,Etiqueta de origen,Todas,Metadato,Auditoría; fuga directa
+label_status,verified o provisional,Todas,Metadato,Control de inclusión
+license,Licencia documentada,Todas,Metadato,Control de uso
+source_file,Ruta original,Todas,Metadato,Reproducibilidad
+exact_group_id,Hash de contenido exacto normalizado,Todas,Metadato de partición,Evita fuga por duplicados
+related_group_id,Hash tras enmascarar entidades variables,Todas,Metadato de partición,Agrupa variantes cercanas
+message_length,Longitud de asunto y mensaje,Todas,Feature estructural,Señal reproducible
+url_count,URLs o dominios detectables,Todas,Feature estructural,Señal reproducible
+special_char_count,Caracteres no alfanuméricos,Todas,Feature estructural,Captura ofuscación con cautela
+urgency_term_count,Términos de urgencia,Todas,Feature estructural,Hipótesis interpretable
+credential_term_count,Términos de credenciales,Todas,Feature estructural,Hipótesis interpretable
+quality_flags,Advertencias de calidad,Todas,Metadato,No usar como predictor

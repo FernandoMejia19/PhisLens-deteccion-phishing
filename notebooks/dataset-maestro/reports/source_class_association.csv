@@ -1,0 +1,8 @@
+source_dataset,0,1,All
+email_detection_50k,29629,20371,50000
+imc25_smishing,0,33869,33869
+phishling_es,0,12,12
+sms_spam_5971,4844,638,5482
+spaphish_v5,664,731,1395
+spearphishmx_v1,1115,1891,3006
+All,36252,57512,93764

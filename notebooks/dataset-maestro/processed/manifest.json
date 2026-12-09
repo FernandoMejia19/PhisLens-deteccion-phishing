@@ -1,0 +1,28 @@
+{
+  "inventory_sources": 10,
+  "integrated_sources": 6,
+  "master": {
+    "records": 93764,
+    "legitimate": 36252,
+    "phishing": 57512,
+    "known_type": 36398,
+    "unknown_type": 21114,
+    "needs_review": 55482
+  },
+  "binary_records": 38282,
+  "type_records": 35760,
+  "audit": {
+    "records": 93764,
+    "legitimate": 36252,
+    "phishing": 57512,
+    "known_type": 36398,
+    "unknown_type": 21114,
+    "needs_review": 55482,
+    "exact_duplicate_groups": 3957,
+    "records_in_exact_duplicate_groups": 13156,
+    "similar_candidate_groups": 317,
+    "label_conflict_groups": 0,
+    "invalid_labels": 0,
+    "empty_records": 0
+  }
+}

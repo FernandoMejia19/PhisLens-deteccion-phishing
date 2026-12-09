@@ -39,3 +39,9 @@ Abre `http://localhost:4321`. La documentación interactiva del backend queda en
 - `GET /api/v1/cyber-news?limit=6`: devuelve las noticias; usa la caché local cuando corresponde.
 - `GET /health`: estado básico del servicio.
 
+## Datos para Machine Learning
+
+El pipeline reproducible, el dataset maestro y los informes de calidad están en
+[`notebooks/dataset-maestro`](notebooks/dataset-maestro/README.md). Esta etapa prepara los datos para detección
+binaria y clasificación de modalidad; todavía no entrena modelos.
+
