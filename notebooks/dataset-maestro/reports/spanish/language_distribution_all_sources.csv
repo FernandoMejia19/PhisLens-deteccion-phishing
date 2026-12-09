@@ -1,0 +1,11 @@
+source_dataset,total_records,spanish,english,other,bilingual,undetermined,source_role,integration_decision
+email_detection_50k,50000,0,50000,0,0,0,canonical,integrate_provisional
+email_detection_50k_copy,50000,0,50000,0,0,0,semantic_copy,exclude_duplicate
+spaphish_raw,1395,1355,18,6,5,11,raw_replaced,exclude_replaced
+spaphish_v5,1395,1355,18,6,5,11,canonical,integrate
+spearphishmx_v1,3006,2969,12,14,6,5,canonical,integrate
+sms_spam_5971,5971,0,2889,4,5,3073,canonical_partial,integrate_ham_smishing_provisional
+spam_spanish,15016,12496,17,326,1447,730,ambiguous,exclude_ambiguous
+spam_multilingual_augmented,5572,0,2540,6,7,3019,translated_overlap,exclude_ambiguous
+phishling_es,25,6,10,0,0,9,canonical_partial,integrate_confirmed_only
+imc25_smishing,33869,3715,20018,5786,451,3899,canonical,integrate

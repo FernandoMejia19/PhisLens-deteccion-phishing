@@ -23,6 +23,10 @@ duplicados, similitud, conflictos y sesgos. Los registros que no se integraron s
 El cuaderno ejecutado `01_analisis_dataset_maestro.ipynb` presenta visualmente la composición, calidad, esquema,
 riesgos de fuga y flujo recomendado antes del entrenamiento. Se regenera con `build_analysis_notebook.py`.
 
+La actualización exclusiva en español se construye con `build_spanish_dataset.py`. Sus resultados usan el sufijo
+`_es` y no sobrescriben el maestro multilingüe. `02_analisis_dataset_es.ipynb` explica el filtro de contenido,
+las exclusiones y la suficiencia de datos para las dos tareas.
+
 ## Criterios metodológicos
 
 - `unknown` no se transforma en `generic_phishing`.
@@ -41,6 +45,8 @@ Desde la raíz del proyecto:
 ```powershell
 & .\.venv\Scripts\python.exe notebooks\dataset-maestro\build_dataset.py
 & .\.venv\Scripts\python.exe notebooks\dataset-maestro\build_analysis_notebook.py
+& .\.venv\Scripts\python.exe notebooks\dataset-maestro\build_spanish_dataset.py
+& .\.venv\Scripts\python.exe notebooks\dataset-maestro\build_spanish_analysis_notebook.py
 ```
 
 El comando vuelve a crear inventarios, CSV procesados, métricas, tablas y gráficos. Los archivos fuente no se

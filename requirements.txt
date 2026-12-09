@@ -28,6 +28,7 @@ beautifulsoup4         # Extraccion de texto y contenido desde documentos HTML.
 phonenumbers           # Normalizacion E.164 y metadatos locales de pais, zona y tipo de numero.
 requests               # Cliente HTTP para enriquecimiento opcional mediante API de telefonia.
 feedparser              # Lectura segura y tolerante de fuentes RSS/Atom de noticias de ciberseguridad.
+lingua-language-detector==2.2.0  # Identificación reproducible de idioma en mensajes cortos y multilingües.
 
 # ==========================================
 # 5. PROCESAMIENTO DE IMAGENES Y OCR

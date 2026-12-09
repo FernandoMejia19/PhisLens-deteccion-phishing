@@ -1,0 +1,30 @@
+{
+  "version": "spanish_content_filter_v1",
+  "detector": {
+    "name": "lingua-language-detector",
+    "version": "2.2.0"
+  },
+  "thresholds": {
+    "min_letters": 30,
+    "min_words": 4,
+    "spanish_confidence": 0.7,
+    "spanish_margin": 0.15,
+    "spanish_primary_share": 0.75
+  },
+  "all_sources": 10,
+  "master_es": {
+    "records": 8042,
+    "legitimate": 1737,
+    "phishing": 6305,
+    "known_type": 5598,
+    "unknown_type": 707,
+    "provisional": 0,
+    "exact_duplicate_groups": 529,
+    "records_in_exact_duplicate_groups": 1626,
+    "similar_candidate_groups": 77,
+    "label_conflict_groups": 0
+  },
+  "binary_es_records": 8042,
+  "types_es_records": 5598,
+  "excluded_integrated_records": 85722
+}
