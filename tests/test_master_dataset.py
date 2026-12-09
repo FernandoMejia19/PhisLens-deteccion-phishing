@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import nbformat
 import pandas as pd
 
 
@@ -38,3 +39,17 @@ def test_training_views_apply_quality_rules() -> None:
     assert typed["is_phishing"].eq(1).all()
     assert typed["label_status"].eq("verified").all()
     assert not typed["phishing_type"].isin(["unknown", "not_applicable"]).any()
+
+
+def test_analysis_notebook_is_fully_executed() -> None:
+    notebook_path = DATASET_ROOT / "01_analisis_dataset_maestro.ipynb"
+    notebook = nbformat.read(notebook_path, as_version=4)
+    code_cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
+    assert len(code_cells) >= 10
+    assert all(cell.execution_count is not None for cell in code_cells)
+    assert not any(
+        output.output_type == "error"
+        for cell in code_cells
+        for output in cell.get("outputs", [])
+    )
+    assert sum(bool(cell.get("outputs")) for cell in code_cells) >= 8

@@ -20,6 +20,9 @@ tipos, nulos, duplicados, etiquetas, procedencia y licencia. `dataset_quality_re
 duplicados, similitud, conflictos y sesgos. Los registros que no se integraron se justifican en
 `intermediate/excluded_records.csv`.
 
+El cuaderno ejecutado `01_analisis_dataset_maestro.ipynb` presenta visualmente la composición, calidad, esquema,
+riesgos de fuga y flujo recomendado antes del entrenamiento. Se regenera con `build_analysis_notebook.py`.
+
 ## Criterios metodológicos
 
 - `unknown` no se transforma en `generic_phishing`.
@@ -37,6 +40,7 @@ Desde la raíz del proyecto:
 
 ```powershell
 & .\.venv\Scripts\python.exe notebooks\dataset-maestro\build_dataset.py
+& .\.venv\Scripts\python.exe notebooks\dataset-maestro\build_analysis_notebook.py
 ```
 
 El comando vuelve a crear inventarios, CSV procesados, métricas, tablas y gráficos. Los archivos fuente no se
