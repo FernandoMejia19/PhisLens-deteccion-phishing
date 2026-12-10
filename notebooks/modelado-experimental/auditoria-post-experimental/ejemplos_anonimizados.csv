@@ -1,0 +1,8 @@
+referencia,fuente,canal,longitud,url_count,score_phishing,patron_representativo
+A01,spaphish_v5,email,289,0,0.4914,"Mensaje breve de confirmación de correo con llamada a pulsar un botón y vencimiento en 24 horas; nombres y servicio omitidos."
+A02,spearphishmx_v1,email,358,0,0.3477,"Encuesta de satisfacción con beneficio exclusivo y dominio desactivado; destinatario y comercio omitidos."
+A03,spearphishmx_v1,email,530,1,0.2690,"Encuesta de servicios con enlace de apariencia legítima que redirige a un dominio ajeno; identidad omitida."
+A04,spearphishmx_v1,email,1599,1,0.4154,"Aviso extenso de cuenta suspendida por actividad inusual, con instrucciones de verificación; entidad y persona omitidas."
+A05,spearphishmx_v1,email,4951,2,0.1436,"Cadena reenviada de apariencia institucional con convocatoria y enlaces insertados entre texto administrativo; entidades omitidas."
+A06,spearphishmx_v1,email,29607,112,0.3796,"Documento muy extenso con directorio de proveedores y numerosos enlaces; organización y datos de contacto omitidos."
+

@@ -1,0 +1,5 @@
+cuartil_longitud,limite_min_observado,limite_max_observado,phishing,falsos_negativos,tasa_fn
+Q1_mas_cortos,44,117,263,0,0.0
+Q2,118,146,209,0,0.0
+Q3,147,309,234,1,0.004273504273504274
+Q4_mas_largos,318,29607,236,42,0.17796610169491525

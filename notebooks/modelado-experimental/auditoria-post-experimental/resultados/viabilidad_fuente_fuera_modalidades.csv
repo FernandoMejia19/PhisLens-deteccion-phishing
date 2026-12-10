@@ -1,0 +1,3 @@
+fuente_excluida,registros_holdout,clases_holdout,clases_entrenamiento_restante,entrenamiento_con_todas_las_clases,holdout_con_todas_las_clases
+imc25_smishing,3715,smishing,spear_phishing,False,False
+spearphishmx_v1,1883,spear_phishing,smishing,False,False

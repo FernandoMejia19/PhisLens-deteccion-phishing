@@ -1,0 +1,18 @@
+verificacion,estado,evidencia
+binary: grupos relacionados disjuntos,PASS,"{""train-validation"": 0, ""train-test"": 0, ""validation-test"": 0}"
+binary: cobertura y unicidad de IDs,PASS,"filas=8042, esperadas=8042, IDs únicos=True"
+binary: hash del dataset fuente,PASS,41655cc8ce75c46f10f526c5e089a742b7fe652d98858bae705fd0cba4fdeaeb
+types: grupos relacionados disjuntos,PASS,"{""train-validation"": 0, ""train-test"": 0, ""validation-test"": 0}"
+types: cobertura y unicidad de IDs,PASS,"filas=5598, esperadas=5598, IDs únicos=True"
+types: hash del dataset fuente,PASS,edb0abb6f3c5704eb2697f5cdfde357978bb24870f5ece0cb767ab15e61a8b67
+binary: integridad del Joblib,PASS,sha256=1ef657fe355c3b7bffade7f47a28aa46bfb51594ad61af4f41227c03c1d13902
+binary: métricas del Joblib sobre el test guardado,PASS,diferencia máxima=0.000e+00; test=1203
+binary: predicciones guardadas,PASS,"coinciden=True, filas=1203"
+types: integridad del Joblib,PASS,sha256=97678041ca20b25d8d3222db37d2bd873c5fb00f18b7f7a80a1fce71a5c02106
+types: métricas del Joblib sobre el test guardado,PASS,diferencia máxima=0.000e+00; test=838
+types: predicciones guardadas,PASS,"coinciden=True, filas=838"
+binary: matriz y conteo de errores,PASS,"TN=249, FP=12, FN=43, TP=899"
+notebook: ejecución completa,PASS,"celdas_codigo=11, errores=0, sin_ejecutar=0"
+binary: ajuste del pipeline final,WARN,Joblib final ajustado con train+validation=6839; términos del vocabulario observados solo en validation=16
+binary: selección de variables serializada,PASS,"entrada=20005, seleccionadas=2000"
+binary: definición de PR-AUC,PASS,average_precision_score con clase positiva is_phishing=1; corresponde a Average Precision

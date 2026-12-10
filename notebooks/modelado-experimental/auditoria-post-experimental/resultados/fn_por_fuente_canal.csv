@@ -1,0 +1,4 @@
+source_dataset,channel,falsos_negativos
+imc25_smishing,sms,1
+spaphish_v5,email,18
+spearphishmx_v1,email,24
