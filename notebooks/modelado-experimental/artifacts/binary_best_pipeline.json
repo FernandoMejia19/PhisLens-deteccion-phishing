@@ -1,0 +1,47 @@
+{
+  "task": "binary",
+  "target": "is_phishing",
+  "positive_class": 1,
+  "selected_candidate": "rf_unibi_selected",
+  "selected_configuration": {
+    "name": "rf_unibi_selected",
+    "algorithm": "random_forest",
+    "text": "word_unibi_strict_20k",
+    "class_weight": "balanced_subsample",
+    "select_k": 2000
+  },
+  "selection_rule": "Mayor PR-AUC en validación; desempate por macro-F1 y recall positivo",
+  "training_records": 6839,
+  "test_records": 1203,
+  "classes": [
+    "0",
+    "1"
+  ],
+  "input_columns": [
+    "subject",
+    "message",
+    "message_length",
+    "url_count",
+    "special_char_count",
+    "urgency_term_count",
+    "credential_term_count"
+  ],
+  "source_or_ids_used_as_features": false,
+  "feature_count_before_selection": 20005,
+  "feature_count_model": 2000,
+  "artifact": "artifacts/binary_best_pipeline.joblib",
+  "artifact_sha256": "1ef657fe355c3b7bffade7f47a28aa46bfb51594ad61af4f41227c03c1d13902",
+  "artifact_bytes": 6040428,
+  "sklearn_version": "1.9.1",
+  "seed": 42,
+  "test_metrics": {
+    "accuracy": 0.9542809642560266,
+    "positive_precision": 0.986827661909989,
+    "positive_recall": 0.9543524416135881,
+    "positive_f1": 0.9703184025903939,
+    "macro_precision": 0.9197836939686932,
+    "macro_recall": 0.9541877150596676,
+    "macro_f1": 0.9354304490347991,
+    "pr_auc": 0.9966948472371417
+  }
+}

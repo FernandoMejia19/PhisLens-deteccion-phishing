@@ -1,0 +1,73 @@
+{
+  "task": "types",
+  "target": "phishing_type",
+  "seed": 42,
+  "strategy": "StratifiedGroupKFold de 20 pliegues; 14 train, 3 validation, 3 test",
+  "stratification": [
+    "phishing_type",
+    "source_dataset",
+    "channel"
+  ],
+  "group": "related_group_id",
+  "source_file": "notebooks/dataset-maestro/processed/phishing_master_types_es.csv",
+  "source_sha256": "edb0abb6f3c5704eb2697f5cdfde357978bb24870f5ece0cb767ab15e61a8b67",
+  "records": 5598,
+  "groups": 4428,
+  "split_records": {
+    "train": 3920,
+    "validation": 840,
+    "test": 838
+  },
+  "target_distribution": {
+    "test": {
+      "smishing": 555,
+      "spear_phishing": 283
+    },
+    "train": {
+      "smishing": 2603,
+      "spear_phishing": 1317
+    },
+    "validation": {
+      "smishing": 557,
+      "spear_phishing": 283
+    }
+  },
+  "source_distribution": {
+    "test": {
+      "imc25_smishing": 555,
+      "spearphishmx_v1": 283
+    },
+    "train": {
+      "imc25_smishing": 2603,
+      "spearphishmx_v1": 1317
+    },
+    "validation": {
+      "imc25_smishing": 557,
+      "spearphishmx_v1": 283
+    }
+  },
+  "channel_distribution": {
+    "test": {
+      "email": 283,
+      "sms": 555
+    },
+    "train": {
+      "email": 1317,
+      "sms": 2603
+    },
+    "validation": {
+      "email": 283,
+      "sms": 557
+    }
+  },
+  "group_distribution": {
+    "test": 666,
+    "train": 3101,
+    "validation": 661
+  },
+  "group_overlap": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  }
+}

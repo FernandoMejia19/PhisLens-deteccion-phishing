@@ -1,0 +1,2 @@
+task,selected_candidate,selection_metric,final_fit_seconds,accuracy,positive_precision,positive_recall,positive_f1,macro_precision,macro_recall,macro_f1,pr_auc
+binary,rf_unibi_selected,validation_pr_auc,2.901467200004845,0.9542809642560266,0.986827661909989,0.9543524416135881,0.9703184025903939,0.9197836939686932,0.9541877150596676,0.9354304490347991,0.9966948472371417

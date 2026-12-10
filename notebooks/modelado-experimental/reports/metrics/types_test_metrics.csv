@@ -1,0 +1,2 @@
+task,selected_candidate,selection_metric,final_fit_seconds,accuracy,positive_precision,positive_recall,positive_f1,macro_precision,macro_recall,macro_f1,pr_auc
+types,svm_uni,validation_pr_auc,0.284342300001299,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0000000000000002

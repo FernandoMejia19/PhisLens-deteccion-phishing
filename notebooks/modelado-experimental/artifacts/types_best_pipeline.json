@@ -1,0 +1,46 @@
+{
+  "task": "types",
+  "target": "phishing_type",
+  "positive_class": "spear_phishing",
+  "selected_candidate": "svm_uni",
+  "selected_configuration": {
+    "name": "svm_uni",
+    "algorithm": "linear_svm",
+    "text": "word_uni_15k",
+    "class_weight": null
+  },
+  "selection_rule": "Mayor PR-AUC en validación; desempate por macro-F1 y recall positivo",
+  "training_records": 4760,
+  "test_records": 838,
+  "classes": [
+    "smishing",
+    "spear_phishing"
+  ],
+  "input_columns": [
+    "subject",
+    "message",
+    "message_length",
+    "url_count",
+    "special_char_count",
+    "urgency_term_count",
+    "credential_term_count"
+  ],
+  "source_or_ids_used_as_features": false,
+  "feature_count_before_selection": 7562,
+  "feature_count_model": 7562,
+  "artifact": "artifacts/types_best_pipeline.joblib",
+  "artifact_sha256": "97678041ca20b25d8d3222db37d2bd873c5fb00f18b7f7a80a1fce71a5c02106",
+  "artifact_bytes": 129508,
+  "sklearn_version": "1.9.1",
+  "seed": 42,
+  "test_metrics": {
+    "accuracy": 1.0,
+    "positive_precision": 1.0,
+    "positive_recall": 1.0,
+    "positive_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "pr_auc": 1.0000000000000002
+  }
+}

@@ -1,0 +1,3 @@
+source_dataset,records,accuracy,positive_precision,positive_recall,positive_f1,positive_records
+imc25_smishing,555,1.0,0.0,0.0,0.0,0
+spearphishmx_v1,283,1.0,1.0,1.0,1.0,283

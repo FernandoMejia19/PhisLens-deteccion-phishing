@@ -45,3 +45,6 @@ El pipeline reproducible, el dataset maestro y los informes de calidad están en
 [`notebooks/dataset-maestro`](notebooks/dataset-maestro/README.md). Esta etapa prepara los datos para detección
 binaria y clasificación de modalidad; todavía no entrena modelos.
 
+Los primeros modelos, particiones agrupadas, artefactos Joblib y reportes experimentales están en
+[`notebooks/modelado-experimental`](notebooks/modelado-experimental/README.md).
+

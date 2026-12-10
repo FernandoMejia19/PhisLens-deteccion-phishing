@@ -1,0 +1,3 @@
+channel,records,accuracy,positive_precision,positive_recall,positive_f1,positive_records
+email,283,1.0,1.0,1.0,1.0,283
+sms,555,1.0,0.0,0.0,0.0,0

@@ -1,0 +1,103 @@
+{
+  "seed": 42,
+  "text_configs": {
+    "word_uni_15k": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "min_df": 2,
+      "max_df": 0.98,
+      "max_features": 15000
+    },
+    "word_unibi_30k": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_df": 0.98,
+      "max_features": 30000
+    },
+    "word_unibi_strict_20k": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 3,
+      "max_df": 0.95,
+      "max_features": 20000
+    }
+  },
+  "candidates": [
+    {
+      "name": "logreg_uni",
+      "algorithm": "logistic_regression",
+      "text": "word_uni_15k",
+      "class_weight": null
+    },
+    {
+      "name": "logreg_uni_balanced",
+      "algorithm": "logistic_regression",
+      "text": "word_uni_15k",
+      "class_weight": "balanced"
+    },
+    {
+      "name": "logreg_uni_balanced_text_only",
+      "algorithm": "logistic_regression",
+      "text": "word_uni_15k",
+      "class_weight": "balanced",
+      "include_structural": false
+    },
+    {
+      "name": "logreg_unibi_balanced",
+      "algorithm": "logistic_regression",
+      "text": "word_unibi_30k",
+      "class_weight": "balanced"
+    },
+    {
+      "name": "nb_uni",
+      "algorithm": "multinomial_nb",
+      "text": "word_uni_15k",
+      "alpha": 1.0
+    },
+    {
+      "name": "nb_unibi_strict",
+      "algorithm": "multinomial_nb",
+      "text": "word_unibi_strict_20k",
+      "alpha": 0.5
+    },
+    {
+      "name": "svm_uni",
+      "algorithm": "linear_svm",
+      "text": "word_uni_15k",
+      "class_weight": null
+    },
+    {
+      "name": "svm_uni_balanced",
+      "algorithm": "linear_svm",
+      "text": "word_uni_15k",
+      "class_weight": "balanced"
+    },
+    {
+      "name": "svm_uni_balanced_text_only",
+      "algorithm": "linear_svm",
+      "text": "word_uni_15k",
+      "class_weight": "balanced",
+      "include_structural": false
+    },
+    {
+      "name": "svm_unibi_balanced",
+      "algorithm": "linear_svm",
+      "text": "word_unibi_30k",
+      "class_weight": "balanced"
+    },
+    {
+      "name": "rf_unibi_selected",
+      "algorithm": "random_forest",
+      "text": "word_unibi_strict_20k",
+      "class_weight": "balanced_subsample",
+      "select_k": 2000
+    }
+  ]
+}
