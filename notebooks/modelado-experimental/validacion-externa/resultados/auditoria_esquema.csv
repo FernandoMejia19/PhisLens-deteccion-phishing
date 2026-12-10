@@ -1,0 +1,2 @@
+record_id,severity,code,column,detail
+*,pending,empty_corpus,*,No se proporcionaron registros externos

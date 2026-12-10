@@ -1,0 +1,1 @@
+dimension,value,status,records,legitimate_records,phishing_records,accuracy,precision_phishing,recall_phishing,f1_phishing,average_precision,true_negatives,false_positives,false_negatives,true_positives,threshold

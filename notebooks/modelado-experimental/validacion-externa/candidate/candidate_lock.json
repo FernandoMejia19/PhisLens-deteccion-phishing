@@ -1,0 +1,92 @@
+{
+  "candidate_name": "b3_word_char",
+  "artifact_relative_path": "notebooks/modelado-experimental/robustez-generalizacion/modelos/candidate_for_external_validation.joblib",
+  "artifact_sha256": "7a78487a2ee1e495096001bd8f810e900815b45c6df32defd991f99377545a99",
+  "artifact_bytes": 3930081,
+  "frozen": true,
+  "training_records": 5631,
+  "classes": [
+    0,
+    1
+  ],
+  "positive_class": 1,
+  "decision_threshold": 0.5,
+  "model_input_columns": [
+    "subject",
+    "message",
+    "model_text",
+    "message_length",
+    "url_count",
+    "special_char_count",
+    "urgency_term_count",
+    "credential_term_count"
+  ],
+  "metadata_excluded_from_features": [
+    "record_id",
+    "verified_label",
+    "channel",
+    "source_name",
+    "language",
+    "capture_type",
+    "passed_ocr",
+    "label_verification_status"
+  ],
+  "model_text_construction": "ASUNTO {subject}\\nMENSAJE {message}",
+  "word_tfidf": {
+    "analyzer": "word",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 3,
+    "max_df": 0.95,
+    "max_features": 12000,
+    "sublinear_tf": true,
+    "norm": "l2",
+    "token_pattern": "(?u)\\b\\w[\\w@./:?&%#=-]+\\b",
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "char_tfidf": {
+    "analyzer": "char_wb",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "min_df": 3,
+    "max_df": 0.98,
+    "max_features": 12000,
+    "sublinear_tf": true,
+    "norm": "l2",
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "structural_columns": [
+    "message_length",
+    "url_count",
+    "special_char_count",
+    "urgency_term_count",
+    "credential_term_count"
+  ],
+  "selector": {
+    "type": "SelectKBest",
+    "score_func": "chi2",
+    "features_before": 24005,
+    "features_selected": 2000
+  },
+  "classifier": {
+    "n_estimators": 300,
+    "max_depth": 35,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample",
+    "random_state": 42
+  },
+  "training_sklearn_version": "1.9.1",
+  "runtime_versions": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  }
+}

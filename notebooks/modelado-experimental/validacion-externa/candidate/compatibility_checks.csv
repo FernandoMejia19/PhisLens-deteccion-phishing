@@ -1,0 +1,7 @@
+check,status,detail
+artifact_hash_matches_metadata,PASS,7a78487a2ee1e495096001bd8f810e900815b45c6df32defd991f99377545a99
+runtime_sklearn_matches_training,PASS,1.9.1
+structural_preprocessing_matches_training_rows,PASS,25 filas de validation
+predictions_match_saved_b3,PASS,25 filas de validation
+scores_are_finite,PASS,min=0.23554856; max=0.99657568
+model_input_columns,PASS,subject|message|model_text|message_length|url_count|special_char_count|urgency_term_count|credential_term_count

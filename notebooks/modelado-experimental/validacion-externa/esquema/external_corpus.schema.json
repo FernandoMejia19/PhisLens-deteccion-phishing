@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Registro del corpus externo PhisLens",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "subject_original",
+    "text_original",
+    "verified_label",
+    "channel",
+    "source_name",
+    "language",
+    "capture_type",
+    "passed_ocr",
+    "subject_ocr",
+    "text_ocr",
+    "ocr_engine",
+    "ocr_engine_version",
+    "transformations_applied",
+    "label_verification_status",
+    "label_verification_method",
+    "label_verifier_id",
+    "label_verified_at",
+    "source_reference",
+    "collection_date",
+    "message_length_reported",
+    "notes"
+  ],
+  "properties": {
+    "record_id": {"type": "string", "minLength": 1},
+    "subject_original": {"type": "string"},
+    "text_original": {"type": "string", "minLength": 1},
+    "verified_label": {"type": "integer", "enum": [0, 1]},
+    "channel": {"type": "string", "enum": ["email", "sms", "whatsapp", "text", "other"]},
+    "source_name": {"type": "string", "minLength": 1},
+    "language": {"type": "string", "minLength": 2},
+    "capture_type": {
+      "type": "string",
+      "enum": ["pasted_text", "email_screenshot", "sms_screenshot", "whatsapp_screenshot", "other_screenshot", "other"]
+    },
+    "passed_ocr": {"type": "boolean"},
+    "subject_ocr": {"type": "string"},
+    "text_ocr": {"type": "string"},
+    "ocr_engine": {"type": "string"},
+    "ocr_engine_version": {"type": "string"},
+    "transformations_applied": {"type": "string", "minLength": 1},
+    "label_verification_status": {"type": "string", "const": "verified"},
+    "label_verification_method": {"type": "string", "minLength": 1},
+    "label_verifier_id": {"type": "string", "minLength": 1},
+    "label_verified_at": {"type": "string", "format": "date-time"},
+    "source_reference": {"type": "string", "minLength": 1},
+    "collection_date": {"type": "string"},
+    "message_length_reported": {"type": ["integer", "null"], "minimum": 0},
+    "notes": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"passed_ocr": {"const": true}}},
+      "then": {
+        "properties": {
+          "text_ocr": {"minLength": 1},
+          "ocr_engine": {"minLength": 1},
+          "ocr_engine_version": {"minLength": 1}
+        }
+      }
+    }
+  ]
+}
+

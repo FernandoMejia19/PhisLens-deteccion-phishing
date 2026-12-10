@@ -1,0 +1,2 @@
+record_id,subject_original,text_original,verified_label,channel,source_name,language,capture_type,passed_ocr,subject_ocr,text_ocr,ocr_engine,ocr_engine_version,transformations_applied,label_verification_status,label_verification_method,label_verifier_id,label_verified_at,source_reference,collection_date,message_length_reported,notes
+
