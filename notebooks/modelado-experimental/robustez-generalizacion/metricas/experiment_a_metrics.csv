@@ -1,0 +1,3 @@
+experiment,held_source,training_records,evaluation_records,removed_cross_source_related_groups,fit_seconds,long_threshold,records,legitimate_records,phishing_records,accuracy,precision_phishing,recall_phishing,f1_phishing,average_precision,true_negatives,false_positives,false_negatives,true_positives
+a1_without_spaphish,spaphish_v5,6687,1355,0,2.8906345999857876,250.0,1355,651,704,0.31881918819188193,0.3646477132262052,0.4190340909090909,0.38995373430270985,0.42841266229646746,137,514,409,295
+a2_without_spearphishmx,spearphishmx_v1,5073,2969,0,2.2260007000004407,153.0,2969,1086,1883,0.6210845402492422,0.6996838777660696,0.7052575677110993,0.7024596667548267,0.6890768259721403,516,570,555,1328

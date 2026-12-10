@@ -1,0 +1,16 @@
+{
+  "name": "a2_without_spearphishmx",
+  "seed": 42,
+  "training_records": 5073,
+  "configuration": {
+    "representation": "combined_word",
+    "marker_mode": "raw",
+    "held_source": "spearphishmx_v1"
+  },
+  "feature_count_before_selection": 19878,
+  "feature_count_model": 2000,
+  "artifact": "modelos/a2_without_spearphishmx.joblib",
+  "sha256": "4b3e592c3dc66f15ce3feb7b01fe0e6d8a589f52d0e787440c0b09a202d5f9ed",
+  "bytes": 3413871,
+  "sklearn_version": "1.9.1"
+}

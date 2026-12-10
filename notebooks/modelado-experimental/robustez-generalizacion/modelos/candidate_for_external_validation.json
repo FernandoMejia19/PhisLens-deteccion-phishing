@@ -1,0 +1,15 @@
+{
+  "name": "b3_word_char",
+  "seed": 42,
+  "training_records": 5631,
+  "configuration": {
+    "representation": "word_char",
+    "description": "TF-IDF de palabras y caracteres"
+  },
+  "feature_count_before_selection": 24005,
+  "feature_count_model": 2000,
+  "artifact": "modelos/candidate_for_external_validation.joblib",
+  "sha256": "7a78487a2ee1e495096001bd8f810e900815b45c6df32defd991f99377545a99",
+  "bytes": 3930081,
+  "sklearn_version": "1.9.1"
+}

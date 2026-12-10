@@ -1,0 +1,64 @@
+{
+  "seed": 42,
+  "positive_class": 1,
+  "selection_partition": "original validation",
+  "original_test_used_for_selection": false,
+  "classifier": {
+    "name": "RandomForestClassifier",
+    "n_estimators": 300,
+    "max_depth": 35,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample"
+  },
+  "selector": {
+    "name": "SelectKBest",
+    "score_func": "chi2",
+    "k": 2000
+  },
+  "experiment_b": {
+    "b1_original": {
+      "representation": "combined_word",
+      "description": "TF-IDF palabra original"
+    },
+    "b2_subject_body": {
+      "representation": "subject_body",
+      "description": "Asunto y cuerpo separados"
+    },
+    "b3_word_char": {
+      "representation": "word_char",
+      "description": "TF-IDF de palabras y caracteres"
+    },
+    "b4_segmented_max": {
+      "representation": "segmented",
+      "description": "Bloques de 1.200 caracteres con máximo"
+    }
+  },
+  "experiment_c": {
+    "c1_raw": {
+      "marker_mode": "raw",
+      "deployment_candidate": true
+    },
+    "c2_normalized": {
+      "marker_mode": "normalized",
+      "deployment_candidate": true
+    },
+    "c3_masked_diagnostic": {
+      "marker_mode": "masked",
+      "deployment_candidate": false
+    }
+  },
+  "selection_rule": {
+    "precision_floor": "baseline precision - 0.02",
+    "requirements": [
+      "email recall >= baseline",
+      "long recall >= baseline"
+    ],
+    "ranking": [
+      "email-long recall",
+      "email recall",
+      "Average Precision",
+      "precision"
+    ]
+  }
+}

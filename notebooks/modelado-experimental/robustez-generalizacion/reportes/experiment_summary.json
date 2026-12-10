@@ -1,0 +1,20 @@
+{
+  "selected_for_external_validation": "b3_word_char",
+  "selection_partition": "original validation",
+  "original_test_split_file_loaded": false,
+  "original_test_used_for_selection": false,
+  "source_holdout_uses_full_master": true,
+  "source_holdout_may_include_members_of_original_splits": true,
+  "original_test_sha256_only": "b96a9d3ff65d0c179447283ac9050e8f9ce3b33a027d54fbfa2de4ac4f5f0555",
+  "master_sha256": "41655cc8ce75c46f10f526c5e089a742b7fe652d98858bae705fd0cba4fdeaeb",
+  "original_train_sha256": "3e81c4dafa105b5a50b6527953b5e6f5c10b0faa7f8a89429c4982abfb9a8568",
+  "original_validation_sha256": "beed8c6f5138de10bf56e96c4b9d405fa75f4ce704bb53f3ce8feba6120fb48c",
+  "versions": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  }
+}

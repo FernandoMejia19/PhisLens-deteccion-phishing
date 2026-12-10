@@ -1,0 +1,16 @@
+{
+  "name": "a1_without_spaphish",
+  "seed": 42,
+  "training_records": 6687,
+  "configuration": {
+    "representation": "combined_word",
+    "marker_mode": "raw",
+    "held_source": "spaphish_v5"
+  },
+  "feature_count_before_selection": 20005,
+  "feature_count_model": 2000,
+  "artifact": "modelos/a1_without_spaphish.joblib",
+  "sha256": "9bd2bb2094fd6a2cdc6d6bb7bef09b6a39467334e097c33b6c6bac1c8393433b",
+  "bytes": 3815774,
+  "sklearn_version": "1.9.1"
+}
