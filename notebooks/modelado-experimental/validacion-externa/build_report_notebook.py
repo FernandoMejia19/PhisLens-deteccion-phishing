@@ -96,8 +96,8 @@ def build_notebook() -> None:
         ),
         nbformat.v4.new_markdown_cell(
             "## Próximo paso\n\n"
-            "Incorporar un corpus realmente independiente con etiquetas verificadas, ejecutar `evaluate_external.py` "
-            "sin cambiar el umbral 0,5 y revisar la auditoría de duplicados antes de interpretar métricas."
+            "Registrar el piloto sin ejemplos ficticios, ejecutar primero `audit_external.py` con el almacén privado "
+            "de evidencias y revisar esquema, hashes e independencia. B3 no se ejecuta durante este paso."
         ),
     ]
     TARGET.parent.mkdir(parents=True, exist_ok=True)

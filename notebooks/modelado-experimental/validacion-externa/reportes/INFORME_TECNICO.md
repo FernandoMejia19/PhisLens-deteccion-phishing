@@ -43,17 +43,20 @@ reproduce las mismas expresiones regulares y vocabularios usados al construir el
 Fuente, canal, identificador, idioma, captura, OCR y etiqueta se excluyen de la entrada del modelo. Solo se usan para
 auditoría y métricas por subgrupo.
 
+El esquema de recopilación también conserva tipo de ataque, procedencia, evidencia y hasta dos revisiones
+independientes. Estos campos siguen excluidos del contrato predictivo congelado.
+
 ## Controles previos
 
 La evaluación exige:
 
 1. Todas las columnas del esquema.
 2. IDs únicos.
-3. Etiquetas 0/1 y estado `verified`.
+3. Estados coherentes: solo `verified` admite etiqueta 0/1; los demás conservan etiqueta nula.
 4. Ambas clases.
 5. Texto original no vacío.
-6. Texto y versión del motor cuando `passed_ocr=true`.
-7. Procedencia y método de verificación documentados.
+6. Texto y versión del motor cuando `passed_ocr=true`, además de captura, SHA-256 y transcripción de referencia.
+7. Procedencia, evidencia y revisores documentados.
 8. Ausencia de duplicados internos.
 9. Ausencia de coincidencias exactas o relacionadas con el corpus maestro.
 
@@ -74,10 +77,13 @@ todas las paráfrasis; la independencia también debe comprobarse documentalment
 Average Precision solo se calcula cuando el grupo contiene ambas clases. Los subgrupos con una sola clase quedan
 marcados como insuficientes en lugar de producir una métrica engañosa.
 
+Los registros `pending`, `ambiguous` y `rejected` quedan fuera de inferencia y métricas. La recopilación piloto se
+audita primero con `audit_external.py`, que termina sin importar el módulo del candidato ni cargar el Joblib.
+
 ## Evaluación OCR
 
 Para registros con OCR, la inferencia principal usa el texto OCR, que es lo que recibiría PhisLens. En paralelo, el
-evaluador ejecuta B3 sobre la transcripción original y compara scores y predicciones. Registra diferencias de longitud,
+evaluador ejecuta B3 sobre la transcripción humana de referencia y compara scores y predicciones. Registra diferencias de longitud,
 URLs, caracteres especiales y saltos de línea.
 
 El pipeline no agrega `<URL>`, `NAMED_ENTITY` ni otros marcadores de dataset. La salida OCR se evalúa tal como fue

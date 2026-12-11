@@ -1,0 +1,8 @@
+{
+  "status": "pending",
+  "audit_completed": false,
+  "model_loaded": false,
+  "predictions_calculated": false,
+  "metrics_calculated": false,
+  "reason": "No hay registros"
+}

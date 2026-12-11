@@ -11,6 +11,7 @@ modificación de los modelos anteriores.
 - `candidate/compatibility_checks.csv`: compatibilidad entre preparación de entrenamiento e inferencia.
 - `esquema/corpus_external_template.csv`: plantilla vacía, sin registros inventados.
 - `esquema/external_corpus.schema.json`: esquema formal.
+- `audit_external.py`: auditoría de esquema, evidencia e independencia sin cargar B3.
 - `evaluate_external.py`: validación, duplicados, inferencia y métricas.
 - `PROTOCOLO_OCR.md`: comparación de texto original y OCR.
 - `reportes/INFORME_TECNICO.md`: estado, procedimiento y criterios de aceptación.
@@ -22,6 +23,21 @@ modificación de los modelos anteriores.
 3. Conservar ambas clases y fuentes que no formen parte del corpus maestro.
 4. Para OCR, registrar texto original y salida OCR sin corrección manual.
 5. No incluir nombres de fuente, canal, ID o etiqueta dentro del texto para ayudar al modelo.
+
+Los registros `pending`, `ambiguous` y `rejected` conservan `verified_label` vacío. Solo `verified` con etiqueta 0/1
+puede ser elegible para una evaluación futura.
+
+## Auditar sin modelo
+
+```powershell
+.\.venv\Scripts\python.exe notebooks\modelado-experimental\validacion-externa\audit_external.py `
+  --input C:\ruta\corpus_piloto.csv `
+  --output C:\ruta\salida_auditoria `
+  --evidence-root C:\ruta\evidencias_privadas
+```
+
+Este comando no importa el cargador del candidato, no abre el Joblib y no genera predicciones ni métricas. Las
+referencias de captura deben ser rutas relativas dentro de `--evidence-root`.
 
 ## Congelar y comprobar B3
 
@@ -37,8 +53,8 @@ modificación de los modelos anteriores.
   --output notebooks\modelado-experimental\validacion-externa\resultados
 ```
 
-El procedimiento se detiene si faltan columnas, etiquetas verificadas, alguna clase, o si detecta duplicados internos
-o coincidencias exactas/relacionadas con el corpus de entrenamiento. El umbral permanece en 0,5.
+El procedimiento de evaluación usa exclusivamente los registros elegibles y se detiene si faltan ambas clases o si
+detecta duplicados internos o coincidencias exactas/relacionadas con el corpus maestro. El umbral permanece en 0,5.
 
 ## Limitación de la auditoría de duplicados
 

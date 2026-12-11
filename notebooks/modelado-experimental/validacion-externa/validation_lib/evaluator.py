@@ -15,10 +15,10 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
 )
 
+from .audit import duplicate_audit
 from .candidate import load_candidate, verify_lock
 from .preprocessing import (
     MODEL_INPUT_COLUMNS,
-    content_hashes,
     feature_counts,
     prepare_model_frame,
     preprocessing_audit,
@@ -28,7 +28,6 @@ from .schema import ValidationResult, validate_external_corpus
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parents[2]
-MASTER_PATH = PROJECT_ROOT / "notebooks" / "dataset-maestro" / "processed" / "phishing_master_binary_es.csv"
 LONG_THRESHOLD = 312
 FIXED_THRESHOLD = 0.5
 
@@ -45,43 +44,6 @@ def protected_preview(value: object) -> str:
     text = re.sub(r"\b\d{3,}\b", "<NUMBER>", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text[:240] + ("…" if len(text) > 240 else "")
-
-
-def duplicate_audit(frame: pd.DataFrame) -> pd.DataFrame:
-    master = pd.read_csv(
-        MASTER_PATH,
-        usecols=["id", "exact_group_id", "related_group_id"],
-        low_memory=False,
-    )
-    exact_counts = master["exact_group_id"].value_counts()
-    related_counts = master["related_group_id"].value_counts()
-    rows = []
-    for row in frame.itertuples(index=False):
-        variants = [("original", row.subject_original, row.text_original)]
-        if row.passed_ocr:
-            variants.append(("ocr", row.subject_ocr, row.text_ocr))
-        for variant, subject, text in variants:
-            hashes = content_hashes(subject, text)
-            rows.append({
-                "record_id": row.record_id,
-                "text_variant": variant,
-                **hashes,
-                "internal_exact_duplicate": False,
-                "internal_related_duplicate": False,
-                "training_exact_matches": int(exact_counts.get(hashes["exact_group_id"], 0)),
-                "training_related_matches": int(related_counts.get(hashes["related_group_id"], 0)),
-            })
-    output = pd.DataFrame(rows)
-    if not output.empty:
-        output["internal_exact_duplicate"] = output.groupby("exact_group_id")["record_id"].transform("nunique").gt(1)
-        output["internal_related_duplicate"] = output.groupby("related_group_id")["record_id"].transform("nunique").gt(1)
-        output["blocks_independent_evaluation"] = (
-            output["internal_exact_duplicate"]
-            | output["internal_related_duplicate"]
-            | output["training_exact_matches"].gt(0)
-            | output["training_related_matches"].gt(0)
-        )
-    return output
 
 
 def calculate_metrics(true: np.ndarray, predicted: np.ndarray, score: np.ndarray) -> dict[str, object]:
@@ -110,7 +72,10 @@ def calculate_metrics(true: np.ndarray, predicted: np.ndarray, score: np.ndarray
 def subgroup_metrics(predictions: pd.DataFrame) -> pd.DataFrame:
     rows = []
     groups: list[tuple[str, str, pd.Index]] = [("global", "all", predictions.index)]
-    for dimension in ("channel", "source_name", "length_group", "evaluated_text_source"):
+    for dimension in (
+        "channel", "source_name", "capture_type", "attack_type", "provenance_type",
+        "length_group", "evaluated_text_source",
+    ):
         groups.extend(
             (dimension, str(value), indexes)
             for value, indexes in predictions.groupby(dimension).groups.items()
@@ -141,7 +106,7 @@ def ocr_comparison(frame: pd.DataFrame, model: object) -> tuple[pd.DataFrame, pd
         return pd.DataFrame(), pd.DataFrame()
     original = paired.copy()
     original["evaluation_subject"] = original["subject_original"]
-    original["evaluation_text"] = original["text_original"]
+    original["evaluation_text"] = original["reference_transcription"]
     ocr = paired.copy()
     ocr["evaluation_subject"] = ocr["subject_ocr"]
     ocr["evaluation_text"] = ocr["text_ocr"]
@@ -153,14 +118,14 @@ def ocr_comparison(frame: pd.DataFrame, model: object) -> tuple[pd.DataFrame, pd
     ocr_pred = model.predict(ocr_model).astype(int)
     rows = []
     for index, row in enumerate(paired.itertuples(index=False)):
-        original_counts = feature_counts(row.subject_original, row.text_original)
+        original_counts = feature_counts(row.subject_original, row.reference_transcription)
         ocr_counts = feature_counts(row.subject_ocr, row.text_ocr)
         rows.append({
             "record_id": row.record_id,
             "verified_label": int(row.verified_label),
             "channel": row.channel,
             "source_name": row.source_name,
-            "text_similarity_ratio": SequenceMatcher(None, str(row.text_original), str(row.text_ocr)).ratio(),
+            "text_similarity_ratio": SequenceMatcher(None, str(row.reference_transcription), str(row.text_ocr)).ratio(),
             "original_prediction": int(original_pred[index]),
             "ocr_prediction": int(ocr_pred[index]),
             "prediction_changed": bool(original_pred[index] != ocr_pred[index]),
@@ -207,9 +172,9 @@ def write_pending_outputs(output_dir: Path, validation: ValidationResult) -> Non
     output_dir.mkdir(parents=True, exist_ok=True)
     validation.issues.to_csv(output_dir / "auditoria_esquema.csv", index=False, encoding="utf-8")
     pd.DataFrame(columns=[
-        "record_id", "text_variant", "exact_group_id", "related_group_id",
+        "record_id", "text_variant", "exact_group_id", "related_group_id", "text_sha256",
         "internal_exact_duplicate", "internal_related_duplicate",
-        "training_exact_matches", "training_related_matches", "blocks_independent_evaluation",
+        "master_exact_matches", "master_related_matches", "blocks_independent_evaluation",
     ]).to_csv(output_dir / "auditoria_duplicados.csv", index=False, encoding="utf-8")
     pd.DataFrame(columns=[
         "dimension", "value", "status", "records", "legitimate_records", "phishing_records",
@@ -233,7 +198,8 @@ def evaluate_external(frame: pd.DataFrame, output_dir: Path) -> dict[str, object
         write_pending_outputs(output_dir, validation)
         return {"status": validation.status, "external_validation_completed": False}
 
-    duplicates = duplicate_audit(validation.normalized)
+    eligible = validation.normalized.loc[validation.normalized["evaluation_eligible"]].copy()
+    duplicates = duplicate_audit(eligible)
     duplicates.to_csv(output_dir / "auditoria_duplicados.csv", index=False, encoding="utf-8")
     if duplicates["blocks_independent_evaluation"].any():
         status = {
@@ -246,7 +212,7 @@ def evaluate_external(frame: pd.DataFrame, output_dir: Path) -> dict[str, object
         return status
 
     model = load_candidate()
-    model_frame = prepare_model_frame(validation.normalized)
+    model_frame = prepare_model_frame(eligible)
     if list(model_frame.columns) != MODEL_INPUT_COLUMNS:
         raise ExternalValidationError("El contrato de columnas de inferencia cambió")
     predicted = model.predict(model_frame).astype(int)
@@ -255,11 +221,11 @@ def evaluate_external(frame: pd.DataFrame, output_dir: Path) -> dict[str, object
     if not np.array_equal(predicted, threshold_predicted):
         raise ExternalValidationError("La predicción no coincide con el umbral congelado 0,5")
 
-    audit = preprocessing_audit(validation.normalized, model_frame)
+    audit = preprocessing_audit(eligible, model_frame)
     audit.to_csv(output_dir / "auditoria_preprocesamiento.csv", index=False, encoding="utf-8")
-    predictions = validation.normalized[[
+    predictions = eligible[[
         "record_id", "verified_label", "channel", "source_name", "language",
-        "capture_type", "passed_ocr", "evaluated_text_source",
+        "capture_type", "attack_type", "provenance_type", "passed_ocr", "evaluated_text_source",
     ]].copy()
     predictions["message_length"] = model_frame["message_length"].to_numpy()
     predictions["length_group"] = np.where(predictions["message_length"] > LONG_THRESHOLD, "long", "short")
@@ -274,7 +240,7 @@ def evaluate_external(frame: pd.DataFrame, output_dir: Path) -> dict[str, object
         ["false_negative", "false_positive"],
         default="correct",
     )
-    predictions["text_preview"] = validation.normalized["evaluation_text"].map(protected_preview)
+    predictions["text_preview"] = eligible["evaluation_text"].map(protected_preview)
     predictions.to_csv(output_dir / "predicciones.csv", index=False, encoding="utf-8")
     errors_dir = output_dir / "analisis_errores"
     errors_dir.mkdir(parents=True, exist_ok=True)
@@ -285,13 +251,14 @@ def evaluate_external(frame: pd.DataFrame, output_dir: Path) -> dict[str, object
     metrics.to_csv(output_dir / "metricas.csv", index=False, encoding="utf-8")
     matrix = confusion_matrix(predictions["y_true"], predictions["y_pred"], labels=[0, 1])
     save_confusion(matrix, output_dir)
-    ocr_detail, ocr_metrics = ocr_comparison(validation.normalized, model)
+    ocr_detail, ocr_metrics = ocr_comparison(eligible, model)
     ocr_detail.to_csv(output_dir / "comparacion_ocr_detalle.csv", index=False, encoding="utf-8")
     ocr_metrics.to_csv(output_dir / "comparacion_ocr_metricas.csv", index=False, encoding="utf-8")
     status = {
         "status": "complete",
         "external_validation_completed": True,
         "records": len(predictions),
+        "excluded_noneligible_records": int(len(validation.normalized) - len(eligible)),
         "threshold": FIXED_THRESHOLD,
         "threshold_adjusted": False,
         "model_refit": False,
