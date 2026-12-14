@@ -7,129 +7,93 @@ import "../styles/global.css";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="PhisLens extrae y organiza información de capturas de correo, WhatsApp e imágenes con texto." />
-    <meta name="theme-color" content="#040a1c" />
-    <title>PhisLens · Analizador visual</title>
+    <meta name="description" content="PhisLens analiza texto y capturas con el modelo experimental B3." />
+    <meta name="theme-color" content="#07121f" />
+    <title>PhisLens · Revisa mensajes sospechosos</title>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#inicio" aria-label="PhisLens, inicio">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28"><path d="M14 3 23 6.7v6.8c0 5.8-3.7 9.6-9 11.5-5.3-1.9-9-5.7-9-11.5V6.7L14 3Z"/><path d="m10.2 14 2.5 2.5 5.3-5.4"/></svg>
-        </span>
-        <span>PHIS<span class="brand-accent">LENS</span></span>
-      </a>
-      <nav aria-label="Navegación principal">
-        <a href="#analizador">Analizador</a>
-        <a href="#resultado">Resultados</a>
-        <a href="#noticias">Noticias</a>
-      </nav>
-      <a class="header-cta" href="#analizador">Analizar captura</a>
+      <a class="brand" href="#inicio"><span class="brand-mark">P</span><span>PHIS<strong>LENS</strong></span></a>
+      <nav aria-label="Navegación principal"><a href="#analizar">Analizar</a><a href="#guia">Cómo funciona</a><a href="#noticias">Noticias</a></nav>
+      <span class="model-badge">B3 · experimental</span>
     </header>
 
-    <main>
-      <section class="hero section-shell" id="inicio">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> OCR DE ANÁLISIS ACTIVO</p>
-          <h1>Haz visible<br /><em>lo importante.</em></h1>
-          <p class="hero-description">
-            Sube una captura y PhisLens identifica si contiene texto, un correo o una conversación de WhatsApp para organizar la información clave.
-          </p>
+    <main id="inicio">
+      <section class="hero shell">
+        <div>
+          <p class="eyebrow">REVISIÓN ASISTIDA DE MENSAJES</p>
+          <h1>Una segunda mirada antes de hacer clic.</h1>
+          <p class="lead">Pega un mensaje o sube una captura. PhisLens combina el modelo B3 con indicadores comprensibles para ayudarte a revisar posibles intentos de phishing.</p>
+          <a class="button button-primary" href="#analizar">Revisar un mensaje</a>
+        </div>
+        <aside class="notice-card">
+          <span>Importante</span>
+          <h2>El resultado es experimental.</h2>
+          <p>B3 tiene validación interna, pero todavía no validación externa independiente. Puede equivocarse y no sustituye la verificación humana.</p>
+        </aside>
+      </section>
+
+      <section class="analyzer shell" id="analizar">
+        <div class="section-title"><p class="eyebrow">ANALIZADOR</p><h2>¿Cómo quieres revisar el contenido?</h2></div>
+        <div class="tabs" role="tablist" aria-label="Método de análisis">
+          <button class="tab is-active" id="text-tab" type="button" role="tab" aria-selected="true" aria-controls="text-panel">Pegar texto</button>
+          <button class="tab" id="image-tab" type="button" role="tab" aria-selected="false" aria-controls="image-panel">Subir imagen</button>
         </div>
 
-        <div class="upload-wrap" id="analizador">
-          <form id="upload-form" novalidate>
-            <input id="image-input" type="file" name="image" accept="image/png,image/jpeg,image/webp" hidden />
-            <label class="drop-zone" id="drop-zone" for="image-input">
-              <span class="upload-icon" aria-hidden="true">
-                <svg viewBox="0 0 32 32"><path d="M16 22V7m0 0-6 6m6-6 6 6M7 24v2h18v-2"/></svg>
-              </span>
-              <span class="drop-title">Arrastra tu captura aquí</span>
-              <span class="drop-copy">o <strong>selecciona un archivo</strong> desde tu dispositivo</span>
-              <span class="drop-meta">PNG, JPG O WEBP · MÁXIMO 10 MB</span>
-            </label>
-
-            <div class="file-preview" id="file-preview" hidden>
-              <img id="preview-image" alt="Vista previa de la captura seleccionada" />
-              <div>
-                <strong id="file-name"></strong>
-                <span id="file-size"></span>
-              </div>
-              <button class="icon-button" id="remove-file" type="button" aria-label="Quitar imagen">×</button>
+        <div class="analyzer-panel" id="text-panel" role="tabpanel" aria-labelledby="text-tab">
+          <form id="text-form" novalidate>
+            <div class="form-row">
+              <label>Tipo de mensaje<select id="source-type"><option value="general">Texto general</option><option value="email">Correo electrónico</option><option value="sms">SMS</option><option value="whatsapp">WhatsApp</option></select></label>
+              <label>Asunto <span>(opcional)</span><input id="subject-input" maxlength="500" placeholder="Ej. Aviso sobre tu cuenta" /></label>
             </div>
-
-            <button class="primary-button" id="analyze-button" type="submit" disabled>
-              <span>Analizar imagen</span>
-              <span class="button-spark" aria-hidden="true">✦</span>
-            </button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <label>Mensaje<textarea id="message-input" maxlength="50000" rows="9" placeholder="Pega aquí el mensaje que deseas revisar…" required></textarea></label>
+            <div class="form-actions"><small>El texto se usa para esta consulta y no se almacena permanentemente.</small><button class="button button-primary" id="text-submit" type="submit">Analizar texto</button></div>
+            <p class="status" id="text-status" role="status" aria-live="polite"></p>
           </form>
         </div>
 
-        <div class="metrics" aria-label="Características del servicio">
-          <div><strong>03</strong><span>TIPOS DE CONTENIDO</span></div>
-          <div><strong>10 MB</strong><span>TAMAÑO MÁXIMO</span></div>
-          <div><strong>ES + EN</strong><span>IDIOMAS OCR</span></div>
+        <div class="analyzer-panel" id="image-panel" role="tabpanel" aria-labelledby="image-tab" hidden>
+          <form id="image-form" novalidate>
+            <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+            <label class="drop-zone" id="drop-zone" for="image-input"><span class="upload-symbol">↑</span><strong>Arrastra una captura o selecciónala</strong><span>PNG, JPG o WEBP · máximo 10 MB</span></label>
+            <div class="image-preview" id="image-preview" hidden><img id="preview-image" alt="Vista previa de la captura" /><div><strong id="file-name"></strong><span id="file-size"></span></div><button id="remove-image" type="button" aria-label="Quitar imagen">×</button></div>
+            <div class="form-actions"><small>La imagen temporal se elimina después del OCR.</small><button class="button button-primary" id="ocr-submit" type="submit" disabled>Extraer texto</button></div>
+            <p class="status" id="image-status" role="status" aria-live="polite"></p>
+          </form>
+          <form class="ocr-review" id="ocr-review" hidden>
+            <div class="review-heading"><div><p class="eyebrow">REVISA ANTES DE ANALIZAR</p><h3>Transcripción extraída</h3></div><span id="ocr-confidence"></span></div>
+            <label>Asunto detectado <span>(opcional)</span><input id="ocr-subject" maxlength="500" /></label>
+            <label>Texto editable<textarea id="ocr-text" maxlength="50000" rows="10" required></textarea></label>
+            <p class="helper">Corrige letras, enlaces o números que el OCR no haya reconocido bien.</p>
+            <button class="button button-primary" id="confirm-submit" type="submit">Confirmar y analizar</button>
+            <p class="status" id="confirm-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </section>
 
-      <section class="results section-shell" id="resultado" hidden>
-        <div class="section-heading">
-          <div>
-            <p class="section-index">01 · EXTRACCIÓN ESTRUCTURADA</p>
-            <h2>Lo que encontramos.</h2>
-          </div>
-          <span class="result-type" id="result-type"></span>
-        </div>
-
+      <section class="result shell" id="resultado" hidden aria-live="polite">
+        <div class="result-banner" id="result-banner"><div><p class="eyebrow">RESULTADO DE B3</p><h2 id="result-title"></h2><p id="result-explanation"></p></div><div class="score"><strong id="phishing-score">0%</strong><span>puntuación phishing</span></div></div>
+        <p class="score-notice" id="score-notice"></p>
+        <div class="probabilities"><div><span>Phishing</span><progress id="phishing-progress" max="100" value="0"></progress><strong id="phishing-value"></strong></div><div><span>Legítimo</span><progress id="legitimate-progress" max="100" value="0"></progress><strong id="legitimate-value"></strong></div></div>
         <div class="result-grid">
-          <article class="result-summary panel">
-            <div class="panel-label">RESUMEN DE LECTURA</div>
-            <div class="confidence-ring" id="confidence-ring">
-              <strong id="confidence-value">0%</strong>
-              <span>confianza OCR</span>
-            </div>
-            <dl class="quick-stats">
-              <div><dt>Regiones leídas</dt><dd id="region-count">0</dd></div>
-              <div><dt>Correos</dt><dd id="email-count">0</dd></div>
-              <div><dt>Teléfonos</dt><dd id="phone-count">0</dd></div>
-              <div><dt>Enlaces</dt><dd id="url-count">0</dd></div>
-            </dl>
-          </article>
-
-          <article class="panel extraction-panel">
-            <div class="panel-label">INFORMACIÓN DETECTADA</div>
-            <div id="structured-content"></div>
-          </article>
+          <article class="panel"><p class="eyebrow">INDICADORES OBSERVADOS</p><div id="indicator-list"></div></article>
+          <article class="panel"><p class="eyebrow">QUÉ HACER AHORA</p><ul id="recommendation-list"></ul></article>
         </div>
-
-        <details class="raw-text panel">
-          <summary>Ver transcripción completa <span>+</span></summary>
-          <pre id="raw-text"></pre>
-        </details>
+        <details class="panel analyzed-text"><summary>Ver texto analizado</summary><pre id="analyzed-text"></pre></details>
+        <p class="experimental" id="experimental-notice"></p>
       </section>
 
-      <section class="news section-shell" id="noticias">
-        <div class="section-heading news-heading">
-          <div>
-            <p class="section-index">02 · INTELIGENCIA DE AMENAZAS</p>
-            <h2>Mantente un paso adelante.</h2>
-            <p class="section-description">Seis noticias recientes seleccionadas de fuentes confiables sobre phishing y suplantación.</p>
-          </div>
-          <button class="text-button" id="refresh-news" type="button">Actualizar noticias</button>
+      <section class="guide shell" id="guia">
+        <div class="section-title"><p class="eyebrow">GUÍA RÁPIDA</p><h2>Dos formas sencillas de usar PhisLens</h2></div>
+        <div class="guide-grid">
+          <article><span>01</span><h3>Si tienes el texto</h3><ol><li>Copia el mensaje sospechoso.</li><li>Pégalo en el área de análisis.</li><li>Presiona «Analizar texto».</li><li>Espera el resultado.</li><li>Revisa indicadores y recomendaciones.</li></ol></article>
+          <article><span>02</span><h3>Si tienes una captura</h3><ol><li>Selecciona la imagen.</li><li>Espera la extracción del texto.</li><li>Revisa la transcripción.</li><li>Corrige cualquier error.</li><li>Confirma y consulta el resultado.</li></ol><p>Una imagen borrosa, incompleta o ilegible puede afectar la extracción y el análisis.</p></article>
         </div>
-        <p class="news-status" id="news-status" role="status" aria-live="polite">Cargando noticias…</p>
-        <div class="news-grid" id="news-grid" aria-live="polite"></div>
       </section>
+
+      <section class="news shell" id="noticias"><div class="section-title news-title"><div><p class="eyebrow">APRENDE A PROTEGERTE</p><h2>Noticias de seguridad</h2></div><button class="button button-secondary" id="refresh-news" type="button">Actualizar</button></div><p class="status" id="news-status" role="status"></p><div class="news-grid" id="news-grid"></div></section>
     </main>
-
-    <footer>
-      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">◈</span><span>PHIS<span class="brand-accent">LENS</span></span></a>
-      <p>Lectura inteligente para una vida digital más segura.</p>
-      <span>Proyecto académico · 2026</span>
-    </footer>
-
+    <footer class="shell"><a class="brand" href="#inicio"><span class="brand-mark">P</span><span>PHIS<strong>LENS</strong></span></a><p>Herramienta académica experimental · No sustituye la verificación humana.</p></footer>
     <script src="../scripts/app.ts"></script>
   </body>
 </html>
-

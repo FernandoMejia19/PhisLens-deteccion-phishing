@@ -6,6 +6,11 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+/.venv/
+/.env
+*.log
+.coverage
+htmlcov/
 
 # Artefactos locales del frontend Astro
 /frontend/node_modules/
@@ -18,3 +23,17 @@ __pycache__/
 /notebooks/data/review/spaphish_v5_similarity/
 /notebooks/preparacion-datos/similarity-review/
 /notebooks/reports/spaphish_v5_similarity_audit.md
+
+# Evidencias privadas del piloto externo (solo imágenes)
+/notebooks/data/datos-recolectados/*.png
+/notebooks/data/datos-recolectados/*.jpg
+/notebooks/data/datos-recolectados/*.jpeg
+/notebooks/data/datos-recolectados/*.webp
+/notebooks/data/datos-recolectados/*.tif
+/notebooks/data/datos-recolectados/*.tiff
+
+# Resultado OCR local con texto potencialmente sensible
+/notebooks/data/datos-recolectados/resultados-ocr/resultados_ocr_piloto.csv
+
+# Transcripciones humanas y comparaciones privadas del piloto
+/notebooks/data/datos-recolectados/revision-humana/*.csv

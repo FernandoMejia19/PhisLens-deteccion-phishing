@@ -18,29 +18,38 @@ function Find-CodexTool {
     return $null
 }
 
-function Resolve-Pnpm {
-    $command = Get-Command pnpm -CommandType Application -ErrorAction SilentlyContinue
-    if ($command) {
-        return $command.Source
+function Invoke-Pnpm {
+    param([Parameter(Mandatory)][string[]]$PnpmArguments)
+
+    $pnpm = Get-Command pnpm -CommandType Application -ErrorAction SilentlyContinue
+    if ($pnpm) {
+        & $pnpm.Source @PnpmArguments
+        return
+    }
+
+    $corepack = Get-Command corepack -CommandType Application -ErrorAction SilentlyContinue
+    if ($corepack) {
+        & $corepack.Source pnpm @PnpmArguments
+        return
     }
 
     $codexPnpm = Find-CodexTool 'dependencies\bin\fallback\pnpm.cmd'
     if ($codexPnpm) {
-        return $codexPnpm
+        & $codexPnpm @PnpmArguments
+        return
     }
 
     throw @'
-No se encontro pnpm. Instala Node.js LTS desde https://nodejs.org/ y luego ejecuta:
-  corepack enable
-  corepack prepare pnpm@latest --activate
+No se encontró pnpm ni Corepack.
+Instala Node.js 22 LTS desde https://nodejs.org/ y abre una terminal nueva.
+Si Corepack no viene incluido, ejecuta: npm install --global pnpm@11.25.0
 '@
 }
 
-$pnpm = Resolve-Pnpm
-Write-Host "Usando pnpm: $pnpm" -ForegroundColor Cyan
+Write-Host 'Instalando Astro y las dependencias del frontend...' -ForegroundColor Cyan
 Push-Location $PSScriptRoot
 try {
-    & $pnpm install
+    Invoke-Pnpm -PnpmArguments @('install', '--frozen-lockfile')
     $installExitCode = $LASTEXITCODE
     $astroEntry = Join-Path $PSScriptRoot 'node_modules\astro\astro.js'
     if ($installExitCode -ne 0 -and -not (Test-Path -LiteralPath $astroEntry)) {
