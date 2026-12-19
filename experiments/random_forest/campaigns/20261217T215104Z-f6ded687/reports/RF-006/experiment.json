@@ -1,0 +1,90 @@
+{
+  "id": "RF-006",
+  "campaign": "20261217T215104Z-f6ded687",
+  "phase": 3,
+  "created_at": "2026-12-17T21:53:58.019571+00:00",
+  "run_id": "f45c32d812ce40f9b5ee066397094168",
+  "changes": {
+    "max_features": 0.1
+  },
+  "rf_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 35,
+    "max_features": 0.1,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 300,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "threshold": 0.5,
+  "hypothesis": "Evaluar 10% de variables por división cambia diversidad frente a sqrt.",
+  "parent_id": null,
+  "fit_seconds": 30.666313299996546,
+  "model_sha256": "df4cd2981192e092cb4dbe0e60ac51ba86a807a0fed3b71aa984c44a0414b3ad",
+  "train": {
+    "accuracy": 0.9969809980465282,
+    "precision": 1.0,
+    "recall": 0.996151233869142,
+    "f1": 0.998071906544176,
+    "ap": 0.999986770216126,
+    "tn": 1214,
+    "fp": 0,
+    "fn": 17,
+    "tp": 4400,
+    "fpr": 0.0,
+    "fnr": 0.0038487661308580483,
+    "records": 5631,
+    "prediction_seconds": 6.423439300007885
+  },
+  "validation": {
+    "accuracy": 0.9668874172185431,
+    "precision": 0.9758403361344538,
+    "recall": 0.9820295983086681,
+    "f1": 0.9789251844046365,
+    "ap": 0.9983019353615717,
+    "tn": 239,
+    "fp": 23,
+    "fn": 17,
+    "tp": 929,
+    "fpr": 0.08778625954198473,
+    "fnr": 0.017970401691331923,
+    "records": 1208,
+    "prediction_seconds": 1.279137300007278
+  },
+  "assessment": {
+    "eligible": false,
+    "reasons": [
+      "precision inferior a B3",
+      "reducción de FP insuficiente"
+    ],
+    "f1_gap": 0.019146722139539496,
+    "delta": {
+      "accuracy": -0.0008278145695364003,
+      "precision": -0.004053843759726172,
+      "recall": 0.003171247357293905,
+      "f1": -0.0004508071342318454,
+      "ap": 0.00019789307581852267,
+      "tn": -4,
+      "fp": 4,
+      "fn": -3,
+      "tp": 3,
+      "fpr": 0.015267175572519082,
+      "fnr": -0.00317124735729387,
+      "records": 0,
+      "prediction_seconds": -0.09525030001532286
+    }
+  },
+  "decision": "Descartado por criterios"
+}

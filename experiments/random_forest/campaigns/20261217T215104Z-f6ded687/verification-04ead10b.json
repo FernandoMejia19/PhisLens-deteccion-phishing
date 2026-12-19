@@ -1,0 +1,32 @@
+{
+  "verified_runs": [
+    "RF-001",
+    "RF-002",
+    "RF-003",
+    "RF-004",
+    "RF-005",
+    "RF-006",
+    "RF-007",
+    "RF-008",
+    "RF-009",
+    "RF-010",
+    "RF-011",
+    "RF-012",
+    "RF-013",
+    "RF-014",
+    "RF-015",
+    "RF-016",
+    "RF-017",
+    "RF-018",
+    "RF-019",
+    "RF-020",
+    "RF-021",
+    "RF-022",
+    "RF-023",
+    "RF-024"
+  ],
+  "refit_baseline_reproduced": true,
+  "test_loaded": false,
+  "protected_hashes_match": true,
+  "created_at": "2026-12-17T22:08:10.422490+00:00"
+}

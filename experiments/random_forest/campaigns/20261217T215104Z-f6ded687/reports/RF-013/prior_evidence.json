@@ -1,0 +1,165 @@
+[
+  {
+    "id": "RF-001",
+    "changes": {},
+    "decision": "Referencia B3",
+    "delta": {
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  {
+    "id": "RF-002",
+    "changes": {
+      "max_depth": 20
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 1,
+      "fn": 2,
+      "precision": -0.0010806205721460849,
+      "recall": -0.0021141649048626032,
+      "f1": -0.0015982137610905944
+    }
+  },
+  {
+    "id": "RF-003",
+    "changes": {
+      "min_samples_split": 8
+    },
+    "decision": "Prometedor",
+    "delta": {
+      "fp": -2,
+      "fn": 2,
+      "precision": 0.0020399327519412536,
+      "recall": -0.0021141649048626032,
+      "f1": -4.371808894787499e-05
+    }
+  },
+  {
+    "id": "RF-004",
+    "changes": {
+      "min_samples_leaf": 4
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": -1,
+      "fn": 9,
+      "precision": 0.0008544832074243169,
+      "recall": -0.009513742071881603,
+      "f1": -0.004362700736103897
+    }
+  },
+  {
+    "id": "RF-005",
+    "changes": {
+      "n_estimators": 450
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 2,
+      "fn": 0,
+      "precision": -0.0020694702848874647,
+      "recall": 0.0,
+      "f1": -0.0010347342752655697
+    }
+  },
+  {
+    "id": "RF-006",
+    "changes": {
+      "max_features": 0.1
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 4,
+      "fn": -3,
+      "precision": -0.004053843759726172,
+      "recall": 0.003171247357293905,
+      "f1": -0.0004508071342318454
+    }
+  },
+  {
+    "id": "RF-007",
+    "changes": {
+      "bootstrap": false
+    },
+    "decision": "Prometedor",
+    "delta": {
+      "fp": -2,
+      "fn": 0,
+      "precision": 0.002078248525756443,
+      "recall": 0.0,
+      "f1": 0.0010369253483736296
+    }
+  },
+  {
+    "id": "RF-008",
+    "changes": {
+      "class_weight": null
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 3,
+      "fn": 3,
+      "precision": -0.0031746031746031633,
+      "recall": -0.003171247357293905,
+      "f1": -0.0031729243786356998
+    }
+  },
+  {
+    "id": "RF-009",
+    "changes": {
+      "class_weight": "balanced"
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": -7,
+      "fn": 12,
+      "precision": 0.007146856822882741,
+      "recall": -0.012684989429175508,
+      "f1": -0.002880265043141872
+    }
+  },
+  {
+    "id": "RF-010",
+    "changes": {
+      "bootstrap": false,
+      "min_samples_split": 8
+    },
+    "decision": "Prometedor",
+    "delta": {
+      "fp": -3,
+      "fn": 1,
+      "precision": 0.00310263200805172,
+      "recall": -0.0010570824524313016,
+      "f1": 0.0010161653238767165
+    }
+  },
+  {
+    "id": "RF-011",
+    "changes": {},
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 41,
+      "fn": -15,
+      "precision": -0.03983423983423984,
+      "recall": 0.015856236786469413,
+      "f1": -0.01276068594051194
+    }
+  },
+  {
+    "id": "RF-012",
+    "changes": {},
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 17,
+      "fn": -7,
+      "precision": -0.017045882680557622,
+      "recall": 0.007399577167019,
+      "f1": -0.004963458901792617
+    }
+  }
+]

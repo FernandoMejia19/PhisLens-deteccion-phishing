@@ -1,0 +1,12 @@
+{
+  "parents": [
+    "0f52d07413b144bab8ccb1765f832ce9",
+    "62612079245640988080943c76df903b"
+  ],
+  "changes": {
+    "bootstrap": false,
+    "min_samples_split": 4,
+    "max_features": 0.05
+  },
+  "status": "executed"
+}

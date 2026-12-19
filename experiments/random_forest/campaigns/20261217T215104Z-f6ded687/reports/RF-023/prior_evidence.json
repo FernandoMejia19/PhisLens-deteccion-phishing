@@ -1,0 +1,300 @@
+[
+  {
+    "id": "RF-001",
+    "changes": {},
+    "decision": "Referencia B3",
+    "delta": {
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  {
+    "id": "RF-002",
+    "changes": {
+      "max_depth": 20
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 1,
+      "fn": 2,
+      "precision": -0.0010806205721460849,
+      "recall": -0.0021141649048626032,
+      "f1": -0.0015982137610905944
+    }
+  },
+  {
+    "id": "RF-003",
+    "changes": {
+      "min_samples_split": 8
+    },
+    "decision": "Prometedor",
+    "delta": {
+      "fp": -2,
+      "fn": 2,
+      "precision": 0.0020399327519412536,
+      "recall": -0.0021141649048626032,
+      "f1": -4.371808894787499e-05
+    }
+  },
+  {
+    "id": "RF-004",
+    "changes": {
+      "min_samples_leaf": 4
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": -1,
+      "fn": 9,
+      "precision": 0.0008544832074243169,
+      "recall": -0.009513742071881603,
+      "f1": -0.004362700736103897
+    }
+  },
+  {
+    "id": "RF-005",
+    "changes": {
+      "n_estimators": 450
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 2,
+      "fn": 0,
+      "precision": -0.0020694702848874647,
+      "recall": 0.0,
+      "f1": -0.0010347342752655697
+    }
+  },
+  {
+    "id": "RF-006",
+    "changes": {
+      "max_features": 0.1
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 4,
+      "fn": -3,
+      "precision": -0.004053843759726172,
+      "recall": 0.003171247357293905,
+      "f1": -0.0004508071342318454
+    }
+  },
+  {
+    "id": "RF-007",
+    "changes": {
+      "bootstrap": false
+    },
+    "decision": "Prometedor",
+    "delta": {
+      "fp": -2,
+      "fn": 0,
+      "precision": 0.002078248525756443,
+      "recall": 0.0,
+      "f1": 0.0010369253483736296
+    }
+  },
+  {
+    "id": "RF-008",
+    "changes": {
+      "class_weight": null
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 3,
+      "fn": 3,
+      "precision": -0.0031746031746031633,
+      "recall": -0.003171247357293905,
+      "f1": -0.0031729243786356998
+    }
+  },
+  {
+    "id": "RF-009",
+    "changes": {
+      "class_weight": "balanced"
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": -7,
+      "fn": 12,
+      "precision": 0.007146856822882741,
+      "recall": -0.012684989429175508,
+      "f1": -0.002880265043141872
+    }
+  },
+  {
+    "id": "RF-010",
+    "changes": {
+      "bootstrap": false,
+      "min_samples_split": 8
+    },
+    "decision": "Prometedor",
+    "delta": {
+      "fp": -3,
+      "fn": 1,
+      "precision": 0.00310263200805172,
+      "recall": -0.0010570824524313016,
+      "f1": 0.0010161653238767165
+    }
+  },
+  {
+    "id": "RF-011",
+    "changes": {},
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 41,
+      "fn": -15,
+      "precision": -0.03983423983423984,
+      "recall": 0.015856236786469413,
+      "f1": -0.01276068594051194
+    }
+  },
+  {
+    "id": "RF-012",
+    "changes": {},
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 17,
+      "fn": -7,
+      "precision": -0.017045882680557622,
+      "recall": 0.007399577167019,
+      "f1": -0.004963458901792617
+    }
+  },
+  {
+    "id": "RF-013",
+    "changes": {},
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 8,
+      "fn": -2,
+      "precision": -0.008166431203080471,
+      "recall": 0.0021141649048626032,
+      "f1": -0.003047743248494883
+    }
+  },
+  {
+    "id": "RF-014",
+    "changes": {},
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": -4,
+      "fn": 6,
+      "precision": 0.004063039357157017,
+      "recall": -0.006342494714587699,
+      "f1": -0.0011729080726269325
+    }
+  },
+  {
+    "id": "RF-015",
+    "changes": {},
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": -7,
+      "fn": 15,
+      "precision": 0.007104736682201462,
+      "recall": -0.015856236786469302,
+      "f1": -0.004523129045556407
+    }
+  },
+  {
+    "id": "RF-016",
+    "changes": {},
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": -9,
+      "fn": 27,
+      "precision": 0.009104719995809085,
+      "recall": -0.02854122621564481,
+      "f1": -0.010103754342102866
+    }
+  },
+  {
+    "id": "RF-017",
+    "changes": {},
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": -11,
+      "fn": 42,
+      "precision": 0.011137210240349193,
+      "recall": -0.04439746300211411,
+      "f1": -0.01746086640285094
+    }
+  },
+  {
+    "id": "RF-018",
+    "changes": {
+      "bootstrap": false,
+      "min_samples_split": 8
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 26,
+      "fn": -13,
+      "precision": -0.02562588721125314,
+      "recall": 0.01374207188160681,
+      "f1": -0.0063189967202155195
+    }
+  },
+  {
+    "id": "RF-019",
+    "changes": {
+      "bootstrap": false,
+      "min_samples_split": 8
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 8,
+      "fn": -5,
+      "precision": -0.008077895969336502,
+      "recall": 0.005285412262156508,
+      "f1": -0.0014348150682801375
+    }
+  },
+  {
+    "id": "RF-020",
+    "changes": {
+      "bootstrap": false,
+      "min_samples_split": 8
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": 1,
+      "fn": -2,
+      "precision": -0.0009912263076820027,
+      "recall": 0.0021141649048626032,
+      "f1": 0.000560650488586778
+    }
+  },
+  {
+    "id": "RF-021",
+    "changes": {
+      "bootstrap": false,
+      "min_samples_split": 8
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": -5,
+      "fn": 6,
+      "precision": 0.005116526743935701,
+      "recall": -0.006342494714587699,
+      "f1": -0.0006525872835492219
+    }
+  },
+  {
+    "id": "RF-022",
+    "changes": {
+      "bootstrap": false,
+      "min_samples_split": 8
+    },
+    "decision": "Descartado por criterios",
+    "delta": {
+      "fp": -8,
+      "fn": 16,
+      "precision": 0.008162280474984018,
+      "recall": -0.016913319238900604,
+      "f1": -0.004550067596715168
+    }
+  }
+]

@@ -1,0 +1,7 @@
+dimension,value,records,fp,fn,tp,tn
+source_dataset,spaphish_v5,203,25,8,97,73
+source_dataset,spearphishmx_v1,446,11,5,277,153
+source_dataset,phishling_es,1,0,0,1,0
+source_dataset,imc25_smishing,558,0,0,558,0
+channel,email,650,36,13,375,226
+channel,sms,558,0,0,558,0

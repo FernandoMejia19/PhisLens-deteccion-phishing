@@ -1,0 +1,221 @@
+{
+  "false_positives": {
+    "count": 16,
+    "length_median": 570.5,
+    "length_q25": 327.5,
+    "length_q75": 1094.0,
+    "long_over_312": 12,
+    "probability_median": 0.8145625075573077,
+    "probability_q25": 0.5959040135488869,
+    "probability_q75": 0.8666309729349027,
+    "near_threshold_040_060": 4,
+    "by_source_channel": {
+      "spaphish_v5/email": 7,
+      "spearphishmx_v1/email": 9
+    },
+    "lexical_top_10": [
+      {
+        "token": "estimado",
+        "documents": 10
+      },
+      {
+        "token": "correo",
+        "documents": 8
+      },
+      {
+        "token": "atención",
+        "documents": 5
+      },
+      {
+        "token": "sistema",
+        "documents": 5
+      },
+      {
+        "token": "enviado",
+        "documents": 5
+      },
+      {
+        "token": "cuenta",
+        "documents": 5
+      },
+      {
+        "token": "seguridad",
+        "documents": 5
+      },
+      {
+        "token": "hxxps",
+        "documents": 5
+      },
+      {
+        "token": "electrónico",
+        "documents": 4
+      },
+      {
+        "token": "gracias",
+        "documents": 4
+      }
+    ],
+    "length_bins": [
+      {
+        "bin": "≤100",
+        "errors": 1,
+        "class_records": 1,
+        "rate": 1.0
+      },
+      {
+        "bin": "101–312",
+        "errors": 3,
+        "class_records": 19,
+        "rate": 0.15789473684210525
+      },
+      {
+        "bin": "313–600",
+        "errors": 4,
+        "class_records": 45,
+        "rate": 0.08888888888888889
+      },
+      {
+        "bin": "601–1200",
+        "errors": 4,
+        "class_records": 106,
+        "rate": 0.03773584905660377
+      },
+      {
+        "bin": ">1200",
+        "errors": 4,
+        "class_records": 91,
+        "rate": 0.04395604395604396
+      }
+    ]
+  },
+  "false_negatives": {
+    "count": 17,
+    "length_median": 715.0,
+    "length_q25": 478.0,
+    "length_q75": 1595.0,
+    "long_over_312": 17,
+    "probability_median": 0.33461508501546294,
+    "probability_q25": 0.2958941060520718,
+    "probability_q75": 0.3980108508668189,
+    "near_threshold_040_060": 4,
+    "by_source_channel": {
+      "spaphish_v5/email": 13,
+      "spearphishmx_v1/email": 4
+    },
+    "lexical_top_10": [
+      {
+        "token": "cuenta",
+        "documents": 10
+      },
+      {
+        "token": "correo",
+        "documents": 9
+      },
+      {
+        "token": "todos",
+        "documents": 8
+      },
+      {
+        "token": "estimado",
+        "documents": 7
+      },
+      {
+        "token": "cliente",
+        "documents": 7
+      },
+      {
+        "token": "hola",
+        "documents": 7
+      },
+      {
+        "token": "información",
+        "documents": 7
+      },
+      {
+        "token": "hemos",
+        "documents": 6
+      },
+      {
+        "token": "nuestro",
+        "documents": 6
+      },
+      {
+        "token": "gracias",
+        "documents": 6
+      }
+    ],
+    "length_bins": [
+      {
+        "bin": "≤100",
+        "errors": 0,
+        "class_records": 124,
+        "rate": 0.0
+      },
+      {
+        "bin": "101–312",
+        "errors": 0,
+        "class_records": 591,
+        "rate": 0.0
+      },
+      {
+        "bin": "313–600",
+        "errors": 6,
+        "class_records": 120,
+        "rate": 0.05
+      },
+      {
+        "bin": "601–1200",
+        "errors": 5,
+        "class_records": 71,
+        "rate": 0.07042253521126761
+      },
+      {
+        "bin": ">1200",
+        "errors": 6,
+        "class_records": 40,
+        "rate": 0.15
+      }
+    ]
+  },
+  "paired_vs_b3": {
+    "corrected_total": 7,
+    "introduced_total": 1,
+    "corrected_fp": 3,
+    "introduced_fp": 0,
+    "corrected_fn": 4,
+    "introduced_fn": 1,
+    "unchanged_errors": 32,
+    "exact_mcnemar_p_two_sided": 0.0703125,
+    "group_bootstrap_ci_95_delta": {
+      "fp": [
+        -6.0,
+        0.0
+      ],
+      "fn": [
+        -8.0,
+        0.5249999999999773
+      ],
+      "precision": [
+        5.539213372682539e-05,
+        0.006753220075620421
+      ],
+      "recall": [
+        -0.0005142017629774781,
+        0.008250828239540556
+      ],
+      "f1": [
+        0.000519552517866792,
+        0.006496200583091689
+      ]
+    },
+    "bootstrap_draws": 300,
+    "note": "Intervalos descriptivos sobre validation reutilizada; no prueban superioridad fuera del corpus."
+  },
+  "validation_records": 1208,
+  "source_channel_counts": {
+    "imc25_smishing/sms": 558,
+    "phishling_es/email": 1,
+    "spaphish_v5/email": 203,
+    "spearphishmx_v1/email": 446
+  }
+}

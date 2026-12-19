@@ -37,3 +37,15 @@ htmlcov/
 
 # Transcripciones humanas y comparaciones privadas del piloto
 /notebooks/data/datos-recolectados/revision-humana/*.csv
+
+# Almacenamiento local MLflow y modelos experimentales (reportes sí versionables).
+/experiments/random_forest/mlflow.db*
+/experiments/random_forest/mlartifacts/
+/experiments/random_forest/campaigns/**/*.joblib
+/experiments/random_forest/campaigns/**/*.npz
+/experiments/random_forest/extended_campaigns/**/private_messages/
+/experiments/random_forest/extended_campaigns/**/*.joblib
+/experiments/random_forest/extended_campaigns/**/*.npz
+
+# Predicciones y auditorías del corpus externo pareado; pueden contener datos privados.
+/notebooks/modelado-experimental/validacion-externa/resultados-pareados/

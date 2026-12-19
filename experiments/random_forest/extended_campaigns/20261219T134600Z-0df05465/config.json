@@ -1,0 +1,8 @@
+{
+  "max_models": 10,
+  "n_jobs": 2,
+  "cv_folds": 3,
+  "max_seconds": 1800.0,
+  "previous_campaign": "20261217T215104Z-f6ded687",
+  "tracking_uri": "sqlite:///C:/Users/HP VICTUS/Desktop/UPS/7moCiclo/tesis/PhisLens/experiments/random_forest/mlflow.db"
+}

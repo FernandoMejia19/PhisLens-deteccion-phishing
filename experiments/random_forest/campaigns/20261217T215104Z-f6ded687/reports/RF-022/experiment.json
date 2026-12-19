@@ -1,0 +1,91 @@
+{
+  "id": "RF-022",
+  "campaign": "20261217T215104Z-f6ded687",
+  "phase": 6,
+  "created_at": "2026-12-17T21:56:20.063180+00:00",
+  "run_id": "172317a2da4945969196376ac08c65c3",
+  "changes": {
+    "bootstrap": false,
+    "min_samples_split": 8
+  },
+  "rf_params": {
+    "bootstrap": false,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 35,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 8,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 300,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "threshold": 0.6,
+  "hypothesis": "Reutilizar RF-010; elevar umbral puede reducir FP a costa de FN; reducirlo puede recuperar ataques. Selección solo en validation.",
+  "parent_id": "RF-010",
+  "fit_seconds": 0.0,
+  "model_sha256": "3e5f65d6b9d5e1647170b49f26f8853d795f21f056a941010df8b41189e27a52",
+  "train": {
+    "accuracy": 0.9921861125910141,
+    "precision": 1.0,
+    "recall": 0.9900384876613085,
+    "f1": 0.9949943117178612,
+    "ap": 1.0,
+    "tn": 1214,
+    "fp": 0,
+    "fn": 44,
+    "tp": 4373,
+    "fpr": 0.0,
+    "fnr": 0.00996151233869142,
+    "records": 5631,
+    "prediction_seconds": 8.528162400005385
+  },
+  "validation": {
+    "accuracy": 0.9610927152317881,
+    "precision": 0.988056460369164,
+    "recall": 0.9619450317124736,
+    "f1": 0.9748259239421532,
+    "ap": 0.9982380198869988,
+    "tn": 251,
+    "fp": 11,
+    "fn": 36,
+    "tp": 910,
+    "fpr": 0.04198473282442748,
+    "fnr": 0.03805496828752643,
+    "records": 1208,
+    "prediction_seconds": 1.7758580999798141
+  },
+  "assessment": {
+    "eligible": false,
+    "reasons": [
+      "recall por debajo del piso",
+      "F1 por debajo del piso"
+    ],
+    "f1_gap": 0.020168387775708063,
+    "delta": {
+      "accuracy": -0.0066225165562914245,
+      "precision": 0.008162280474984018,
+      "recall": -0.016913319238900604,
+      "f1": -0.004550067596715168,
+      "ap": 0.00013397760124556068,
+      "tn": 8,
+      "fp": -8,
+      "fn": 16,
+      "tp": -16,
+      "fpr": -0.030534351145038163,
+      "fnr": 0.016913319238900635,
+      "records": 0,
+      "prediction_seconds": 0.4014704999572132
+    }
+  },
+  "decision": "Descartado por criterios"
+}

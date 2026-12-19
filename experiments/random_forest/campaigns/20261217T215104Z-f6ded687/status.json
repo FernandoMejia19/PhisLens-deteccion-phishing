@@ -1,0 +1,10 @@
+{
+  "campaign": "20261217T215104Z-f6ded687",
+  "status": "completed",
+  "runs": 24,
+  "trained_models": 10,
+  "test_used_for_selection": false,
+  "tracking_uri": "sqlite:///C:/Users/HP VICTUS/Desktop/UPS/7moCiclo/tesis/PhisLens/experiments/random_forest/mlflow.db",
+  "selected_id": "RF-010",
+  "elapsed_seconds": 322.16993520001415
+}

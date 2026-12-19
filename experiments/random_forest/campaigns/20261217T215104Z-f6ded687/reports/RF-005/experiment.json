@@ -1,0 +1,90 @@
+{
+  "id": "RF-005",
+  "campaign": "20261217T215104Z-f6ded687",
+  "phase": 3,
+  "created_at": "2026-12-17T21:53:18.145320+00:00",
+  "run_id": "b13217f759e34239b573c8a220c7b434",
+  "changes": {
+    "n_estimators": 450
+  },
+  "rf_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 35,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 450,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "threshold": 0.5,
+  "hypothesis": "Aumentar árboles de 300 a 450 puede reducir variabilidad del ensemble.",
+  "parent_id": null,
+  "fit_seconds": 19.13880610000342,
+  "model_sha256": "cd8a289933d23866bdb8429d69475e1b682b11994f1b71e75cf2779e2cd7c4e7",
+  "train": {
+    "accuracy": 0.9953827028946901,
+    "precision": 0.9997723651263374,
+    "recall": 0.9943400498075617,
+    "f1": 0.9970488081725312,
+    "ap": 0.9999905561714411,
+    "tn": 1213,
+    "fp": 1,
+    "fn": 25,
+    "tp": 4392,
+    "fpr": 0.0008237232289950577,
+    "fnr": 0.005659950192438306,
+    "records": 5631,
+    "prediction_seconds": 6.864416199998232
+  },
+  "validation": {
+    "accuracy": 0.9660596026490066,
+    "precision": 0.9778247096092925,
+    "recall": 0.9788583509513742,
+    "f1": 0.9783412572636028,
+    "ap": 0.9980643313149706,
+    "tn": 241,
+    "fp": 21,
+    "fn": 20,
+    "tp": 926,
+    "fpr": 0.08015267175572519,
+    "fnr": 0.021141649048625793,
+    "records": 1208,
+    "prediction_seconds": 1.3805990999971982
+  },
+  "assessment": {
+    "eligible": false,
+    "reasons": [
+      "precision inferior a B3",
+      "reducción de FP insuficiente"
+    ],
+    "f1_gap": 0.018707550908928394,
+    "delta": {
+      "accuracy": -0.0016556291390729116,
+      "precision": -0.0020694702848874647,
+      "recall": 0.0,
+      "f1": -0.0010347342752655697,
+      "ap": -3.971097078259156e-05,
+      "tn": -2,
+      "fp": 2,
+      "fn": 0,
+      "tp": 0,
+      "fpr": 0.007633587786259541,
+      "fnr": 0.0,
+      "records": 0,
+      "prediction_seconds": 0.0062114999745972455
+    }
+  },
+  "decision": "Descartado por criterios"
+}

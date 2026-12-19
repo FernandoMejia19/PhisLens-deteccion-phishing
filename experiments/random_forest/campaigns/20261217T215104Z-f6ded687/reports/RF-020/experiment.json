@@ -1,0 +1,91 @@
+{
+  "id": "RF-020",
+  "campaign": "20261217T215104Z-f6ded687",
+  "phase": 6,
+  "created_at": "2026-12-17T21:56:15.260478+00:00",
+  "run_id": "f068255f25d8433d86d919ac4047dc3d",
+  "changes": {
+    "bootstrap": false,
+    "min_samples_split": 8
+  },
+  "rf_params": {
+    "bootstrap": false,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 35,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 8,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 300,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "threshold": 0.45,
+  "hypothesis": "Reutilizar RF-010; elevar umbral puede reducir FP a costa de FN; reducirlo puede recuperar ataques. Selección solo en validation.",
+  "parent_id": "RF-010",
+  "fit_seconds": 0.0,
+  "model_sha256": "c72d1cb5e96c4c076172fc28c59edfc68b0bf42b3fb3be925c6b5b268b64edb2",
+  "train": {
+    "accuracy": 0.9984017048481619,
+    "precision": 1.0,
+    "recall": 0.9979624179307222,
+    "f1": 0.9989801699716714,
+    "ap": 1.0,
+    "tn": 1214,
+    "fp": 0,
+    "fn": 9,
+    "tp": 4408,
+    "fpr": 0.0,
+    "fnr": 0.0020375820692777906,
+    "records": 5631,
+    "prediction_seconds": 8.528162400005385
+  },
+  "validation": {
+    "accuracy": 0.9685430463576159,
+    "precision": 0.9789029535864979,
+    "recall": 0.9809725158562368,
+    "f1": 0.9799366420274551,
+    "ap": 0.9982380198869988,
+    "tn": 242,
+    "fp": 20,
+    "fn": 18,
+    "tp": 928,
+    "fpr": 0.07633587786259542,
+    "fnr": 0.019027484143763214,
+    "records": 1208,
+    "prediction_seconds": 1.7758580999798141
+  },
+  "assessment": {
+    "eligible": false,
+    "reasons": [
+      "precision inferior a B3",
+      "reducción de FP insuficiente"
+    ],
+    "f1_gap": 0.019043527944216265,
+    "delta": {
+      "accuracy": 0.0008278145695364003,
+      "precision": -0.0009912263076820027,
+      "recall": 0.0021141649048626032,
+      "f1": 0.000560650488586778,
+      "ap": 0.00013397760124556068,
+      "tn": -1,
+      "fp": 1,
+      "fn": -2,
+      "tp": 2,
+      "fpr": 0.0038167938931297773,
+      "fnr": -0.002114164904862579,
+      "records": 0,
+      "prediction_seconds": 0.4014704999572132
+    }
+  },
+  "decision": "Descartado por criterios"
+}

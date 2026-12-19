@@ -1,0 +1,14 @@
+[
+  {
+    "id": "RF-001",
+    "changes": {},
+    "decision": "Referencia B3",
+    "delta": {
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  }
+]

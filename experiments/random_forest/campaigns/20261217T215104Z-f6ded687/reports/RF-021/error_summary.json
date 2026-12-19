@@ -1,0 +1,26 @@
+{
+  "false_positives": {
+    "count": 14,
+    "by_source": {
+      "spearphishmx_v1": 9,
+      "spaphish_v5": 5
+    },
+    "by_channel": {
+      "email": 14
+    },
+    "median_length": 494.5,
+    "with_url": 6
+  },
+  "false_negatives": {
+    "count": 26,
+    "by_source": {
+      "spaphish_v5": 18,
+      "spearphishmx_v1": 8
+    },
+    "by_channel": {
+      "email": 26
+    },
+    "median_length": 726.5,
+    "with_url": 18
+  }
+}

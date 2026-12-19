@@ -1,0 +1,11 @@
+source_dataset,channel,change,records
+imc25_smishing,sms,correct,558
+phishling_es,email,correct,1
+spaphish_v5,email,correct,174
+spaphish_v5,email,corrected,6
+spaphish_v5,email,introduced,5
+spaphish_v5,email,persistent,18
+spearphishmx_v1,email,correct,425
+spearphishmx_v1,email,corrected,1
+spearphishmx_v1,email,introduced,6
+spearphishmx_v1,email,persistent,14

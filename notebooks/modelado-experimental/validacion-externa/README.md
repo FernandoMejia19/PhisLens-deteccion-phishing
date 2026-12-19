@@ -2,6 +2,13 @@
 
 Estado: **pendiente de corpus externo independiente**.
 
+La preparación pareada de B3 y RF-012 se describe en
+`experiments/random_forest/consolidation/20261219/PREPARACION_VALIDACION_EXTERNA.md`.
+`evaluate_external_pair.py` verifica primero esquema, evidencia, duplicados,
+clases y mínimos predefinidos; con la plantilla vacía devuelve `pending` sin
+cargar modelos. Su carpeta predeterminada `resultados-pareados/` está excluida
+de Git. No declara validación externa mientras falten registros verificados.
+
 Esta carpeta congela el candidato B3 y prepara una evaluación reproducible sin entrenamiento, ajuste de umbral ni
 modificación de los modelos anteriores.
 

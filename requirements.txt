@@ -36,3 +36,6 @@ ipykernel==7.4.0
 # Pruebas automatizadas.
 pytest==9.2.0
 httpx==0.28.1
+
+# Seguimiento de experimentos Random Forest (sin alterar el candidato B3).
+mlflow==3.18.2

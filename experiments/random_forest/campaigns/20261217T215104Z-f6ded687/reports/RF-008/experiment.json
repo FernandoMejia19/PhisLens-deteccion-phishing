@@ -1,0 +1,91 @@
+{
+  "id": "RF-008",
+  "campaign": "20261217T215104Z-f6ded687",
+  "phase": 4,
+  "created_at": "2026-12-17T21:54:50.231503+00:00",
+  "run_id": "e58f320094da495f98a7b7ef83cd1b52",
+  "changes": {
+    "class_weight": null
+  },
+  "rf_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 35,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 300,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "threshold": 0.5,
+  "hypothesis": "Quitar pesos mide si el equilibrio por árbol favorece falsos positivos.",
+  "parent_id": null,
+  "fit_seconds": 15.293127799988724,
+  "model_sha256": "af2f7b176486da76ef605c75cc073c527480cfe9017085cb498d1d5f3c522e4d",
+  "train": {
+    "accuracy": 0.9973361747469366,
+    "precision": 0.9970641373080398,
+    "recall": 0.999547203984605,
+    "f1": 0.998304126625212,
+    "ap": 0.9999893702076724,
+    "tn": 1201,
+    "fp": 13,
+    "fn": 2,
+    "tp": 4415,
+    "fpr": 0.01070840197693575,
+    "fnr": 0.0004527960153950645,
+    "records": 5631,
+    "prediction_seconds": 6.559847600001376
+  },
+  "validation": {
+    "accuracy": 0.9627483443708609,
+    "precision": 0.9767195767195768,
+    "recall": 0.9756871035940803,
+    "f1": 0.9762030671602326,
+    "ap": 0.9980306779739103,
+    "tn": 240,
+    "fp": 22,
+    "fn": 23,
+    "tp": 923,
+    "fpr": 0.08396946564885496,
+    "fnr": 0.024312896405919663,
+    "records": 1208,
+    "prediction_seconds": 1.364156700001331
+  },
+  "assessment": {
+    "eligible": false,
+    "reasons": [
+      "F1 por debajo del piso",
+      "precision inferior a B3",
+      "reducción de FP insuficiente"
+    ],
+    "f1_gap": 0.02210105946497931,
+    "delta": {
+      "accuracy": -0.004966887417218624,
+      "precision": -0.0031746031746031633,
+      "recall": -0.003171247357293905,
+      "f1": -0.0031729243786356998,
+      "ap": -7.336431184290504e-05,
+      "tn": -3,
+      "fp": 3,
+      "fn": 3,
+      "tp": -3,
+      "fpr": 0.011450381679389318,
+      "fnr": 0.00317124735729387,
+      "records": 0,
+      "prediction_seconds": -0.010230900021269917
+    }
+  },
+  "decision": "Descartado por criterios"
+}

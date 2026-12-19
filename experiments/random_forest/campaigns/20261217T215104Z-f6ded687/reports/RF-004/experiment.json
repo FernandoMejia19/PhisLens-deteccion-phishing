@@ -1,0 +1,90 @@
+{
+  "id": "RF-004",
+  "campaign": "20261217T215104Z-f6ded687",
+  "phase": 2,
+  "created_at": "2026-12-17T21:52:48.675053+00:00",
+  "run_id": "ae2e349a91e844f8880a4ce592f577c4",
+  "changes": {
+    "min_samples_leaf": 4
+  },
+  "rf_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 35,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 4,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 300,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "threshold": 0.5,
+  "hypothesis": "Duplicar el mínimo de hoja de 2 a 4 puede suavizar probabilidades espurias.",
+  "parent_id": null,
+  "fit_seconds": 14.639217699994333,
+  "model_sha256": "00f02e8a8b14c94741ab8e5cc3afbb85eff66efa2037b955c41a6206fe772400",
+  "train": {
+    "accuracy": 0.9836618717812111,
+    "precision": 0.9990768520655435,
+    "recall": 0.9800769753226172,
+    "f1": 0.9894857142857143,
+    "ap": 0.9998028702555113,
+    "tn": 1210,
+    "fp": 4,
+    "fn": 88,
+    "tp": 4329,
+    "fpr": 0.0032948929159802307,
+    "fnr": 0.01992302467738284,
+    "records": 5631,
+    "prediction_seconds": 7.298844300006749
+  },
+  "validation": {
+    "accuracy": 0.9610927152317881,
+    "precision": 0.9807486631016042,
+    "recall": 0.9693446088794926,
+    "f1": 0.9750132908027644,
+    "ap": 0.9978362942649543,
+    "tn": 244,
+    "fp": 18,
+    "fn": 29,
+    "tp": 917,
+    "fpr": 0.06870229007633588,
+    "fnr": 0.0306553911205074,
+    "records": 1208,
+    "prediction_seconds": 1.4193870000017341
+  },
+  "assessment": {
+    "eligible": false,
+    "reasons": [
+      "recall por debajo del piso",
+      "F1 por debajo del piso"
+    ],
+    "f1_gap": 0.014472423482949859,
+    "delta": {
+      "accuracy": -0.0066225165562914245,
+      "precision": 0.0008544832074243169,
+      "recall": -0.009513742071881603,
+      "f1": -0.004362700736103897,
+      "ap": -0.0002677480207988747,
+      "tn": 1,
+      "fp": -1,
+      "fn": 9,
+      "tp": -9,
+      "fpr": -0.0038167938931297635,
+      "fnr": 0.009513742071881607,
+      "records": 0,
+      "prediction_seconds": 0.04499939997913316
+    }
+  },
+  "decision": "Descartado por criterios"
+}

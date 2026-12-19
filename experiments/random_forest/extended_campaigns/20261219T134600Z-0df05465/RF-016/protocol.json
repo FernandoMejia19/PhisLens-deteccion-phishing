@@ -1,0 +1,29 @@
+{
+  "source": "original train only",
+  "group": "related_group_id",
+  "folds": 3,
+  "seed": 42,
+  "test_loaded": false,
+  "models": [
+    [
+      "B3",
+      {}
+    ],
+    [
+      "RF-010",
+      {
+        "bootstrap": false,
+        "min_samples_split": 8
+      }
+    ],
+    [
+      "new_best",
+      {
+        "max_features": 0.05,
+        "min_samples_split": 8,
+        "bootstrap": false
+      }
+    ]
+  ],
+  "complete": true
+}

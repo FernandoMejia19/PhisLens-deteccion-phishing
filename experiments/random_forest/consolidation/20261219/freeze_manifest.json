@@ -1,0 +1,226 @@
+{
+  "status": "frozen_verified",
+  "campaign": "20261219T134600Z-0df05465",
+  "threshold": 0.5,
+  "artifacts": {
+    "B3": {
+      "path": "C:\\Users\\HP VICTUS\\Desktop\\UPS\\7moCiclo\\tesis\\PhisLens\\notebooks\\modelado-experimental\\robustez-generalizacion\\modelos\\candidate_for_external_validation.joblib",
+      "sha256": "7a78487a2ee1e495096001bd8f810e900815b45c6df32defd991f99377545a99",
+      "mlflow_run_id": "6a1a636e51ea4f369b953b0d39b18ae6",
+      "mlflow_experiment_id": "1"
+    },
+    "RF-012": {
+      "path": "C:\\Users\\HP VICTUS\\Desktop\\UPS\\7moCiclo\\tesis\\PhisLens\\experiments\\random_forest\\extended_campaigns\\20261219T134600Z-0df05465\\RF-012\\features_005\\pipeline.joblib",
+      "sha256": "f28b2be17ae2dcb3f162dddcc99e4d1bbabe41a19cfa2e2f05606e7029bf2ba3",
+      "mlflow_run_id": "0f52d07413b144bab8ccb1765f832ce9",
+      "mlflow_experiment_id": "9"
+    }
+  },
+  "b3_rf_parameters": {
+    "rf_bootstrap": true,
+    "rf_ccp_alpha": 0.0,
+    "rf_class_weight": "balanced_subsample",
+    "rf_criterion": "gini",
+    "rf_max_depth": 35,
+    "rf_max_features": "sqrt",
+    "rf_max_leaf_nodes": null,
+    "rf_max_samples": null,
+    "rf_min_impurity_decrease": 0.0,
+    "rf_min_samples_leaf": 2,
+    "rf_min_samples_split": 2,
+    "rf_min_weight_fraction_leaf": 0.0,
+    "rf_monotonic_cst": null,
+    "rf_n_estimators": 300,
+    "rf_n_jobs": 2,
+    "rf_oob_score": false,
+    "rf_random_state": 42,
+    "rf_verbose": 0,
+    "rf_warm_start": false,
+    "threshold": 0.5
+  },
+  "rf012_rf_parameters": {
+    "bootstrap": false,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 35,
+    "max_features": 0.05,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 8,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 300,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "b3_feature_config": {
+    "word_tfidf": {
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 3,
+      "max_df": 0.95,
+      "max_features": 12000,
+      "sublinear_tf": true,
+      "norm": "l2",
+      "token_pattern": "(?u)\\b\\w[\\w@./:?&%#=-]+\\b",
+      "dtype": "<class 'numpy.float32'>"
+    },
+    "char_tfidf": {
+      "analyzer": "char_wb",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 3,
+      "max_df": 0.98,
+      "max_features": 12000,
+      "sublinear_tf": true,
+      "norm": "l2",
+      "dtype": "<class 'numpy.float32'>"
+    },
+    "selector": {
+      "type": "SelectKBest",
+      "score_func": "chi2",
+      "features_before": 24005,
+      "features_selected": 2000
+    },
+    "model_input_columns": [
+      "subject",
+      "message",
+      "model_text",
+      "message_length",
+      "url_count",
+      "special_char_count",
+      "urgency_term_count",
+      "credential_term_count"
+    ]
+  },
+  "rf012_feature_config": {
+    "word": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "<class 'numpy.float32'>",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 0.95,
+      "max_features": 12000,
+      "min_df": 3,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "norm": "l2",
+      "preprocessor": null,
+      "smooth_idf": true,
+      "stop_words": null,
+      "strip_accents": null,
+      "sublinear_tf": true,
+      "token_pattern": "(?u)\\b\\w[\\w@./:?&%#=-]+\\b",
+      "tokenizer": null,
+      "use_idf": true,
+      "vocabulary": null
+    },
+    "char": {
+      "analyzer": "char_wb",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "<class 'numpy.float32'>",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 0.98,
+      "max_features": 12000,
+      "min_df": 3,
+      "ngram_range": [
+        3,
+        5
+      ],
+      "norm": "l2",
+      "preprocessor": null,
+      "smooth_idf": true,
+      "stop_words": null,
+      "strip_accents": null,
+      "sublinear_tf": true,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "use_idf": true,
+      "vocabulary": null
+    },
+    "structural": [
+      "message_length",
+      "url_count",
+      "special_char_count",
+      "urgency_term_count",
+      "credential_term_count"
+    ],
+    "scaler": "MaxAbsScaler",
+    "selector": "SelectKBest(chi2,k=2000)",
+    "marker_mode": "raw",
+    "text": "ASUNTO {subject}\nMENSAJE {message}",
+    "sparse_threshold": 0.2
+  },
+  "b3_validation": {
+    "accuracy": 0.9677152317880795,
+    "precision": 0.9798941798941799,
+    "recall": 0.9788583509513742,
+    "f1": 0.9793759915388683,
+    "ap": 0.9981040422857532,
+    "tn": 243,
+    "fp": 19,
+    "fn": 20,
+    "tp": 926,
+    "fpr": 0.07251908396946564,
+    "fnr": 0.021141649048625793,
+    "records": 1208,
+    "prediction_seconds": 1.374387600022601
+  },
+  "rf012_validation": {
+    "accuracy": 0.972682119205298,
+    "precision": 0.9830687830687831,
+    "recall": 0.9820295983086681,
+    "f1": 0.9825489159175039,
+    "ap": 0.9983955550326132,
+    "tn": 246,
+    "fp": 16,
+    "fn": 17,
+    "tp": 929,
+    "fpr": 0.061068702290076333,
+    "fnr": 0.017970401691331923,
+    "records": 1208,
+    "prediction_seconds": 1.2766848999890499
+  },
+  "dataset_hashes": {
+    "master": "41655cc8ce75c46f10f526c5e089a742b7fe652d98858bae705fd0cba4fdeaeb",
+    "train": "3e81c4dafa105b5a50b6527953b5e6f5c10b0faa7f8a89429c4982abfb9a8568",
+    "validation": "beed8c6f5138de10bf56e96c4b9d405fa75f4ce704bb53f3ce8feba6120fb48c",
+    "test": "b96a9d3ff65d0c179447283ac9050e8f9ce3b33a027d54fbfa2de4ac4f5f0555",
+    "b3": "7a78487a2ee1e495096001bd8f810e900815b45c6df32defd991f99377545a99"
+  },
+  "split_counts": {
+    "train": 5631,
+    "validation": 1208,
+    "test": 1203
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "mlflow": "3.18.2",
+    "python": "3.13.14"
+  },
+  "test_loaded": false
+}

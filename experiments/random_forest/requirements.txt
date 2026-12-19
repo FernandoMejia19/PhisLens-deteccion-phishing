@@ -1,0 +1,3 @@
+# Run from the repository root, retaining all frozen B3 dependency versions.
+-c ../../requirements.txt
+mlflow==3.18.2

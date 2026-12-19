@@ -1,0 +1,75 @@
+{
+  "hashes": {
+    "master": "41655cc8ce75c46f10f526c5e089a742b7fe652d98858bae705fd0cba4fdeaeb",
+    "train": "3e81c4dafa105b5a50b6527953b5e6f5c10b0faa7f8a89429c4982abfb9a8568",
+    "validation": "beed8c6f5138de10bf56e96c4b9d405fa75f4ce704bb53f3ce8feba6120fb48c",
+    "test": "b96a9d3ff65d0c179447283ac9050e8f9ce3b33a027d54fbfa2de4ac4f5f0555",
+    "b3": "7a78487a2ee1e495096001bd8f810e900815b45c6df32defd991f99377545a99"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "mlflow": "3.18.2"
+  },
+  "python": "3.13.14",
+  "git_commit": "1efb5812c0b59cd2cd9c4d21ea5a8526c787a8a1",
+  "git_status": "M .gitignore\n M requirements.txt\n?? docs/REPORTE_ESTADO_ACTUAL_PHISLENS.md\n?? experiments/\n?? tests/test_rf_optimization.py",
+  "source_hashes": {
+    "experiments\\random_forest\\comparison.py": "3acfe73f4c6a30f63c4c2fa5d4700da8c3c2561d0659613330cc1b39f8888c39",
+    "experiments\\random_forest\\config.py": "da29848658422d71822558f7ea9ea3c442da53d90fc3bb27b6d1076d4cf42aa4",
+    "experiments\\random_forest\\data.py": "4d5bc63eb570379661a6de934e2e94773703153b8f1b3718041fe7a29e12f94e",
+    "experiments\\random_forest\\error_analysis.py": "ba4a86eda9a4ee5f6c2354765b2ed3957198c7218b76b9cc030dd2117f9fc70b",
+    "experiments\\random_forest\\evaluator.py": "c0485ac2a8ec696f46db0e72287e5ed4bebf7ad73de04884e4766624c507a18d",
+    "experiments\\random_forest\\final_test.py": "2484bcb8247675747d7f34cdf9b4124227795decc94f4a56e32ac0c69d666e87",
+    "experiments\\random_forest\\mlflow_logger.py": "0427395dabbf71f461f2b6e74b63cfdf160fccec6dbac430bcaf66a8a27b3ce1",
+    "experiments\\random_forest\\original.py": "4066b69b1f30a842a32fbd8545a0a51a43e0eddd815f816b3c436bf97541d02f",
+    "experiments\\random_forest\\report_generator.py": "50a5242398dcb518e035497391cb1ba552d7c96287ce738b81ea5cd82fba9b60",
+    "experiments\\random_forest\\runner.py": "4f4973331ad9bf581fd691b416d18f5dad17fe4722d9f6d84b8d34acd419fa84",
+    "experiments\\random_forest\\search.py": "038639284f8d790e7871a9bf5a4e0508b74fd1f371514405d0047b36d7058d1d",
+    "experiments\\random_forest\\verify.py": "87bc02ed51c4661ada74445578e76623e011efe01dcf876f920afa52ac0151bd",
+    "experiments\\random_forest\\__init__.py": "bcb0c5d918d740d200e5f2347568b47bd4e66f50ccdf79470d1cb59cc30eb7a5",
+    "notebooks\\modelado-experimental\\robustez-generalizacion\\src\\experiments.py": "5c3ddd99d17849a525ee6c19316c4bd17bedae918edccbb91491d454c9227e56",
+    "notebooks\\modelado-experimental\\robustez-generalizacion\\src\\transformers.py": "13b392b623cb55294d79d8f40c2fbbf10d22db958f0986dde5dbdbb3272b774b",
+    "notebooks\\modelado-experimental\\robustez-generalizacion\\src\\__init__.py": "e179a543f67f55e877b006f05412ffff82ab0f0a38fad0ce87fb871cbdc7d1fc"
+  },
+  "assignments_sha256": "3e9d9581c230b070502d4f0f792044358981be84475c041e020069ebecae65a8",
+  "dataset_version": "spanish_content_filter_v1",
+  "split_counts": {
+    "train": 5631,
+    "validation": 1208,
+    "test": 1203
+  },
+  "group_column": "related_group_id",
+  "seed": 42,
+  "test_loaded": false,
+  "test_used_for_selection": false,
+  "strategy": "StratifiedGroupKFold de 20 pliegues; 14 train, 3 validation, 3 test",
+  "config": {
+    "max_runs": 32,
+    "max_models": 12,
+    "n_jobs": 2,
+    "max_seconds": 1800.0,
+    "recall_drop": 0.005,
+    "f1_drop": 0.002,
+    "max_gap": 0.05,
+    "gap_increase": 0.01,
+    "min_fp_reduction": 1,
+    "thresholds": [
+      0.3,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7
+    ],
+    "output": "C:\\Users\\HP VICTUS\\Desktop\\UPS\\7moCiclo\\tesis\\PhisLens\\experiments\\random_forest\\campaigns",
+    "tracking_uri": "sqlite:///C:/Users/HP VICTUS/Desktop/UPS/7moCiclo/tesis/PhisLens/experiments/random_forest/mlflow.db"
+  },
+  "campaign": "20261217T215104Z-f6ded687"
+}
