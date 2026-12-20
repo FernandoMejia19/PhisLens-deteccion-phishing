@@ -61,6 +61,12 @@ class AnalysisResponse(BaseModel):
     analysis_id: str
     status: Literal["completed"] = "completed"
     source_type: str
+    input_type: Literal["text", "image"]
+    model: dict[str, Any]
+    ocr: dict[str, Any]
+    structured_extraction: dict[str, Any] = {}
+    warnings: list[str]
+    processing_ms: float = Field(ge=0)
     original_text: str
     processed_input: str
     prediction: PredictionResult
@@ -75,9 +81,11 @@ class OcrResponse(BaseModel):
     status: Literal["awaiting_confirmation"] = "awaiting_confirmation"
     original_filename: str
     extracted_text: str
+    normalized_text: str = ""
     suggested_subject: str = ""
     document_type: str
     ocr: dict[str, Any]
     structured_data: dict[str, Any]
     warnings: list[str]
     privacy_notice: str
+    processing_ms: float = Field(default=0, ge=0)

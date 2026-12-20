@@ -24,6 +24,11 @@ def fake_result(message: str = "Texto confirmado") -> dict[str, object]:
     return {
         "analysis_id": "result12345678",
         "source_type": "general",
+        "input_type": "text",
+        "model": {"model_id": "test"},
+        "ocr": {"status": "not_applicable"},
+        "warnings": [],
+        "processing_ms": 1.0,
         "original_text": message,
         "processed_input": f"ASUNTO \nMENSAJE {message}",
         "prediction": {
@@ -41,13 +46,13 @@ def fake_result(message: str = "Texto confirmado") -> dict[str, object]:
     }
 
 
-def test_v1_health_and_model_status_verify_frozen_b3() -> None:
+def test_v1_health_and_model_status_verify_rf012() -> None:
     health = client.get("/api/v1/health")
     assert health.status_code == 200
     assert health.json()["model_available"] is True
     status = client.get("/api/v1/model/status")
     assert status.status_code == 200
-    assert status.json()["model_id"] == "b3_word_char"
+    assert status.json()["model_id"] == "RF-012"
     assert status.json()["threshold"] == 0.5
     assert status.json()["externally_validated"] is False
 
@@ -77,7 +82,7 @@ def test_text_endpoint_calls_prediction_service(monkeypatch) -> None:
     assert response.json()["prediction"]["threshold"] == 0.5
 
 
-def test_real_b3_inference_returns_non_static_scores() -> None:
+def test_real_rf012_inference_returns_non_static_scores() -> None:
     response = client.post(
         "/api/v1/analyze/text",
         json={

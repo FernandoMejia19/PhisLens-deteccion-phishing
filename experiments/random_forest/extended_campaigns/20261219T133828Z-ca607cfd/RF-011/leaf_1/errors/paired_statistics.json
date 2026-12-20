@@ -1,0 +1,34 @@
+{
+  "corrected_total": 8,
+  "introduced_total": 5,
+  "corrected_fp": 3,
+  "introduced_fp": 3,
+  "corrected_fn": 5,
+  "introduced_fn": 2,
+  "unchanged_errors": 31,
+  "exact_mcnemar_p_two_sided": 0.5810546875,
+  "group_bootstrap_ci_95_delta": {
+    "fp": [
+      -5.0,
+      5.0
+    ],
+    "fn": [
+      -8.0,
+      2.0
+    ],
+    "precision": [
+      -0.005198148099823316,
+      0.005441773752049899
+    ],
+    "recall": [
+      -0.002024617496555309,
+      0.008635648936430219
+    ],
+    "f1": [
+      -0.0016983122571118863,
+      0.005138892840021855
+    ]
+  },
+  "bootstrap_draws": 300,
+  "note": "Intervalos descriptivos sobre validation reutilizada; no prueban superioridad fuera del corpus."
+}

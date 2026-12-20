@@ -45,7 +45,11 @@ htmlcov/
 /experiments/random_forest/campaigns/**/*.npz
 /experiments/random_forest/extended_campaigns/**/private_messages/
 /experiments/random_forest/extended_campaigns/**/*.joblib
+# Único candidato desplegable: incluir al publicar la integración RF-012.
+!/experiments/random_forest/extended_campaigns/20261219T134600Z-0df05465/RF-012/features_005/pipeline.joblib
 /experiments/random_forest/extended_campaigns/**/*.npz
 
 # Predicciones y auditorías del corpus externo pareado; pueden contener datos privados.
 /notebooks/modelado-experimental/validacion-externa/resultados-pareados/
+frontend/test-results/
+frontend/playwright-report/

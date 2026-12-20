@@ -1,0 +1,144 @@
+{
+  "RF-001": {
+    "run_id": "6a1a636e51ea4f369b953b0d39b18ae6",
+    "parameters": {
+      "rf_bootstrap": true,
+      "rf_ccp_alpha": 0.0,
+      "rf_class_weight": "balanced_subsample",
+      "rf_criterion": "gini",
+      "rf_max_depth": 35,
+      "rf_max_features": "sqrt",
+      "rf_max_leaf_nodes": null,
+      "rf_max_samples": null,
+      "rf_min_impurity_decrease": 0.0,
+      "rf_min_samples_leaf": 2,
+      "rf_min_samples_split": 2,
+      "rf_min_weight_fraction_leaf": 0.0,
+      "rf_monotonic_cst": null,
+      "rf_n_estimators": 300,
+      "rf_n_jobs": 2,
+      "rf_oob_score": false,
+      "rf_random_state": 42,
+      "rf_verbose": 0,
+      "rf_warm_start": false,
+      "threshold": 0.5
+    },
+    "hypothesis": "Reproducir B3 con representación y semilla originales.",
+    "validation_confusion": [
+      [
+        243,
+        19
+      ],
+      [
+        20,
+        926
+      ]
+    ],
+    "validation": {
+      "accuracy": 0.9677152317880795,
+      "precision": 0.9798941798941799,
+      "recall": 0.9788583509513742,
+      "f1": 0.9793759915388683,
+      "ap": 0.9981040422857532,
+      "tn": 243,
+      "fp": 19,
+      "fn": 20,
+      "tp": 926,
+      "fpr": 0.07251908396946564,
+      "fnr": 0.021141649048625793,
+      "records": 1208,
+      "prediction_seconds": 1.374387600022601
+    },
+    "train": {
+      "accuracy": 0.9948499378440774,
+      "precision": 0.9995446265938069,
+      "recall": 0.9938872537921666,
+      "f1": 0.9967079123623567,
+      "ap": 0.9999903902962622,
+      "tn": 1212,
+      "fp": 2,
+      "fn": 27,
+      "tp": 4390,
+      "fpr": 0.0016474464579901153,
+      "fnr": 0.006112746207833371,
+      "records": 5631,
+      "prediction_seconds": 6.348405799973989
+    }
+  },
+  "RF-010": {
+    "run_id": "009001e53a8a47e282874424b147a334",
+    "parameters": {
+      "rf_bootstrap": false,
+      "rf_ccp_alpha": 0.0,
+      "rf_class_weight": "balanced_subsample",
+      "rf_criterion": "gini",
+      "rf_max_depth": 35,
+      "rf_max_features": "sqrt",
+      "rf_max_leaf_nodes": null,
+      "rf_max_samples": null,
+      "rf_min_impurity_decrease": 0.0,
+      "rf_min_samples_leaf": 2,
+      "rf_min_samples_split": 8,
+      "rf_min_weight_fraction_leaf": 0.0,
+      "rf_monotonic_cst": null,
+      "rf_n_estimators": 300,
+      "rf_n_jobs": 2,
+      "rf_oob_score": false,
+      "rf_random_state": 42,
+      "rf_verbose": 0,
+      "rf_warm_start": false,
+      "threshold": 0.5
+    },
+    "hypothesis": "Combinar únicamente mejoras elegibles de RF-007 y RF-003; la interacción puede ayudar o revertir las mejoras individuales.",
+    "validation_confusion": [
+      [
+        246,
+        16
+      ],
+      [
+        21,
+        925
+      ]
+    ],
+    "validation": {
+      "accuracy": 0.9693708609271523,
+      "precision": 0.9829968119022316,
+      "recall": 0.9778012684989429,
+      "f1": 0.9803921568627451,
+      "ap": 0.9982380198869988,
+      "tn": 246,
+      "fp": 16,
+      "fn": 21,
+      "tp": 925,
+      "fpr": 0.061068702290076333,
+      "fnr": 0.022198731501057084,
+      "records": 1208,
+      "prediction_seconds": 1.7758580999798141
+    },
+    "train": {
+      "accuracy": 0.9976913514473451,
+      "precision": 1.0,
+      "recall": 0.997056825899932,
+      "f1": 0.9985262441900011,
+      "ap": 1.0,
+      "tn": 1214,
+      "fp": 0,
+      "fn": 13,
+      "tp": 4404,
+      "fpr": 0.0,
+      "fnr": 0.0029431741000679195,
+      "records": 5631,
+      "prediction_seconds": 8.528162400005385
+    }
+  },
+  "changed_parameters": {
+    "rf_bootstrap": [
+      true,
+      false
+    ],
+    "rf_min_samples_split": [
+      2,
+      8
+    ]
+  }
+}

@@ -11,6 +11,7 @@ from typing import Any
 
 import phonenumbers
 from phonenumbers import carrier, geocoder
+from backend.app.services.structured_extraction_service import extract_structured_information
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,6 +86,14 @@ def public_result(result: dict[str, Any], original_name: str) -> dict[str, Any]:
         result["warnings"] = [] if result.get("raw_text") else ["No se detectó texto legible en la imagen."]
     elif result.get("document_type") == "whatsapp":
         _enrich_whatsapp(result)
+    result["normalized_text"] = " ".join(str(result.get("raw_text") or "").split())
+    result["structured_extraction"] = extract_structured_information(
+        raw_text=str(result.get("raw_text") or ""),
+        document_type=result.get("document_type"),
+        ocr=result.get("ocr") or {},
+        regions=(result.get("ocr") or {}).get("regions") or [],
+        specific={key: value for key, value in result.items() if key in {"email", "whatsapp", "entities", "subtype"}},
+    )
     return result
 
 

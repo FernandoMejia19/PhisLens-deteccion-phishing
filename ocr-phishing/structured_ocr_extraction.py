@@ -363,6 +363,7 @@ def analyze_regions(regions: list[OCRRegion], image_path: Path, image_shape: tup
             "languages": ["es", "en"],
             "region_count": len(regions),
             "mean_confidence": round(sum(region.confidence for region in regions) / len(regions), 4) if regions else 0.0,
+            "regions": [{"text": r.text, "confidence": r.confidence, "x_min": r.x_min, "x_max": r.x_max, "y_min": r.y_min, "y_max": r.y_max} for r in ordered],
         },
         "entities": {
             "emails": unique(email for region in regions for email in EMAIL_PATTERN.findall(region.text)),

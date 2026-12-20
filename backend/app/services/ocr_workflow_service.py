@@ -32,6 +32,8 @@ def validate_image(content: bytes, content_type: str, filename: str, max_bytes: 
         raise PhisLensError("La imagen supera el límite de 10 MB.", status_code=413, code="image_too_large")
     try:
         with Image.open(BytesIO(content)) as image:
+            if image.format != {"image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WEBP"}[content_type]:
+                raise PhisLensError("El contenido de la imagen no coincide con el formato declarado.", status_code=415, code="image_format_mismatch")
             image.verify()
     except (UnidentifiedImageError, OSError) as exc:
         raise PhisLensError("El archivo no contiene una imagen válida.", status_code=422, code="invalid_image") from exc
@@ -39,6 +41,7 @@ def validate_image(content: bytes, content_type: str, filename: str, max_bytes: 
 
 
 def extract_ocr(content: bytes, filename: str, suffix: str) -> dict[str, Any]:
+    started = time.perf_counter()
     result = analyze_image_bytes(content, Path(filename).name, suffix)
     extracted = str(result.get("raw_text") or "").strip()
     if not extracted:
@@ -49,14 +52,24 @@ def extract_ocr(content: bytes, filename: str, suffix: str) -> dict[str, Any]:
         for key, (created, _) in list(_pending.items()):
             if created < cutoff:
                 _pending.pop(key, None)
-        _pending[analysis_id] = (time.monotonic(), {"extracted_text": extracted, "document_type": result.get("document_type", "text")})
+    _pending[analysis_id] = (time.monotonic(), {"document_type": result.get("document_type", "text"),
+            "ocr": result.get("ocr") or {}, "warnings": list(result.get("warnings") or []),
+            "structured_extraction": result.get("structured_extraction") or {},
+            "normalized_text": result.get("normalized_text") or extracted,
+            "processing_ms": round((time.perf_counter() - started) * 1000, 3)})
     email = result.get("email") or {}
-    return {"analysis_id": analysis_id, "original_filename": Path(filename).name, "extracted_text": extracted, "suggested_subject": str(email.get("subject") or ""), "document_type": str(result.get("document_type") or "text"), "ocr": result.get("ocr") or {}, "structured_data": {key: value for key, value in result.items() if key in {"email", "whatsapp", "entities", "subtype", "classification_confidence"}}, "warnings": list(result.get("warnings") or []), "privacy_notice": "La imagen se procesó en un archivo temporal y se eliminó; la transcripción pendiente vive sólo en memoria durante 30 minutos."}
+    return {"analysis_id": analysis_id, "processing_ms": round((time.perf_counter() - started) * 1000, 3), "original_filename": Path(filename).name, "extracted_text": extracted, "normalized_text": result.get("normalized_text") or extracted, "suggested_subject": str(email.get("subject") or ""), "document_type": str(result.get("document_type") or "text"), "ocr": result.get("ocr") or {}, "structured_data": result.get("structured_extraction") or {}, "warnings": list(result.get("warnings") or []), "privacy_notice": "La imagen temporal se eliminó. Sólo se conserva el estado OCR en memoria durante 30 minutos."}
 
 
 def consume_pending(analysis_id: str) -> dict[str, Any]:
     with _lock:
-        value = _pending.pop(analysis_id, None)
+        value = _pending.get(analysis_id)
     if value is None or time.monotonic() - value[0] > TTL_SECONDS:
+        complete_pending(analysis_id)
         raise PhisLensError("La transcripción no existe o expiró. Vuelve a subir la imagen.", status_code=404, code="ocr_session_not_found")
     return value[1]
+
+
+def complete_pending(analysis_id: str) -> None:
+    with _lock:
+        _pending.pop(analysis_id, None)

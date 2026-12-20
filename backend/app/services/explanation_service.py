@@ -39,8 +39,8 @@ def detected_indicators(text: str) -> list[dict[str, object]]:
     return indicators
 
 
-def user_explanation(is_phishing: bool, indicators: list[dict[str, object]]) -> str:
-    model_text = "B3 clasificó el contenido como posible phishing." if is_phishing else "B3 no encontró indicios suficientes para clasificar el contenido como phishing."
+def user_explanation(is_phishing: bool, indicators: list[dict[str, object]], model_id: str = "RF-012") -> str:
+    model_text = f"{model_id} clasificó el contenido como posible phishing." if is_phishing else f"{model_id} no encontró indicios suficientes para clasificar el contenido como phishing."
     if indicators:
         return f"{model_text} Además, las reglas de apoyo detectaron {len(indicators)} indicador(es) visible(s). Estos patrones orientan la revisión, pero no prueban por sí solos que exista fraude."
     return f"{model_text} Las reglas de apoyo no encontraron indicadores concretos de la lista evaluada; esto no garantiza que el mensaje sea legítimo."

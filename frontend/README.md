@@ -66,4 +66,23 @@ pnpm preview  # Previsualiza la compilación
 - Carga de capturas con vista previa y arrastrar/soltar.
 - Revisión y corrección del texto OCR antes de inferir.
 - Resultados reales obtenidos desde FastAPI.
-- Indicadores, recomendaciones y avisos sobre el estado experimental de B3.
+- Indicadores, recomendaciones y avisos sobre el estado experimental del modelo activo.
+## Guía de uso
+
+1. Para texto, pega el mensaje y, si existe, el asunto. Pulsa **Analizar texto**.
+2. Para capturas, selecciona **Subir imagen**, carga PNG/JPEG/WEBP y pulsa **Extraer texto**.
+3. Revisa el OCR, sus advertencias y el orden del mensaje. Corrige caracteres o elimina texto de interfaz que no forme parte del mensaje.
+4. Pulsa **Confirmar y analizar**. La respuesta viene del modelo real en FastAPI.
+5. Revisa el resultado, puntuación e indicadores. La puntuación no es una probabilidad calibrada y un resultado sin indicios no garantiza legitimidad.
+6. Usa **Reiniciar análisis** para limpiar los campos y el resultado.
+
+La cabecera consulta el modelo activo: RF-012 por defecto, o B3 cuando el backend se configura expresamente para comparación. RF-012 sigue siendo un candidato experimental sin validación externa completada.
+
+## Pruebas de navegador
+
+```powershell
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
+
+Las pruebas inician sus propios servidores (8001 y 4322), utilizan Chromium y no simulan respuestas de análisis. Los errores de clasificación se registran separados del funcionamiento de la integración. El reporte local queda en `test-results/e2e-results.json`.

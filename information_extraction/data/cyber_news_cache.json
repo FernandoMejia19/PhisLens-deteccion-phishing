@@ -1,6 +1,42 @@
 {
   "items": [
     {
+      "id": "21371ca10c4e0eda2bb0",
+      "title": "Cuenta de Meta: qué es y cómo desvincular tus cuentas | Blog oficial de Kaspersky",
+      "summary": "Qué es una Cuenta de Meta, cómo afecta a tu privacidad en Facebook, Instagram, Threads y WhatsApp, y cómo desvincular tus cuentas y proteger tus datos.",
+      "url": "https://latam.kaspersky.com/blog/what-is-meta-account/29770/",
+      "image_url": null,
+      "published_at": "2026-12-10T17:07:29+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_latam",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/",
+      "language": "es",
+      "categories": [],
+      "methods": [
+        "smishing_whatsapp"
+      ],
+      "relevance_score": 0.0
+    },
+    {
+      "id": "c9394357069de42d0292",
+      "title": "Guía sobre ciberataques: una lista de verificación para empleados",
+      "summary": "¿Qué debe hacer si hace clic en un vínculo de phishing o recibe una solicitud sospechosa? Una lista de verificación paso a paso para empleados y un desglose de los ataques del mundo real.",
+      "url": "https://latam.kaspersky.com/blog/cyberattack-checklist-for-employees/29691/",
+      "image_url": null,
+      "published_at": "2026-12-04T13:48:24+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_latam",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [],
+      "relevance_score": 1.5
+    },
+    {
       "id": "07aa71aab91ce7117b3c",
       "title": "Estafas en las compras: cómo detectarlas y ahorrar dinero | Blog oficial de Kaspersky",
       "summary": "Cómo engañan los estafadores a los compradores en el Black Friday: descuentos falsos, sitios de phishing, productos generados por IA, códigos de descuento y otras estafas, además de consejos para comprar de forma segura.",
@@ -26,9 +62,9 @@
       "image_url": null,
       "published_at": "2026-11-17T15:00:00+00:00",
       "source": "Microsoft Security Blog",
-      "source_key": "microsoft_security",
+      "source_key": "microsoft_phishing",
       "source_type": "inteligencia_de_amenazas",
-      "source_website": "https://www.microsoft.com/en-us/security/blog/",
+      "source_website": "https://www.microsoft.com/en-us/security/blog/tag/phishing/",
       "language": "en",
       "categories": [
         "phishing"
@@ -44,9 +80,9 @@
       "image_url": null,
       "published_at": "2026-11-17T00:08:41+00:00",
       "source": "Microsoft Security Blog",
-      "source_key": "microsoft_security",
+      "source_key": "microsoft_phishing",
       "source_type": "inteligencia_de_amenazas",
-      "source_website": "https://www.microsoft.com/en-us/security/blog/",
+      "source_website": "https://www.microsoft.com/en-us/security/blog/tag/phishing/",
       "language": "en",
       "categories": [
         "phishing"
@@ -191,26 +227,6 @@
       "relevance_score": 0.0
     },
     {
-      "id": "14bcdf3bfa0e617fc554",
-      "title": "Ataques de phishing selectivos contra empresas de manufactura | Blog oficial de Kaspersky",
-      "summary": "Mediante ataques de phishing selectivos de varias etapas, los ciberdelincuentes buscan hacerse con credenciales de empresas de manufactura.",
-      "url": "https://latam.kaspersky.com/blog/manufacturing-phishing-2026/29391/",
-      "image_url": null,
-      "published_at": "2026-08-07T22:26:13+00:00",
-      "source": "Kaspersky Latinoamérica",
-      "source_key": "kaspersky_phishing",
-      "source_type": "inteligencia_de_amenazas",
-      "source_website": "https://latam.kaspersky.com/blog/tag/phishing/",
-      "language": "es",
-      "categories": [
-        "phishing"
-      ],
-      "methods": [
-        "spear_phishing"
-      ],
-      "relevance_score": 6.5
-    },
-    {
       "id": "98f3a356bca73b1b4257",
       "title": "UK and partners expose Russian state-supported actors for new ‘zero-click’ phishing campaign targeting Western organisations",
       "summary": "GCHQ’s National Cyber Security Centre and international partners issue warning as ‘LAUNDRY BEAR’ cyber threat group exposed for targeted phishing campaign",
@@ -229,44 +245,6 @@
         "spear_phishing"
       ],
       "relevance_score": 6.5
-    },
-    {
-      "id": "155d747b754d84e3e8df",
-      "title": "Ingeniería social: cómo los estafadores manipulan a sus víctimas | Blog oficial de Kaspersky",
-      "summary": "Cómo los estafadores juegan con tus emociones y qué significa realmente la ingeniería social: desglosamos los juegos mentales de los ciberdelincuentes y cómo detectarlos antes que sea demasiado tarde.",
-      "url": "https://latam.kaspersky.com/blog/how-to-recognize-social-engineering/29344/",
-      "image_url": null,
-      "published_at": "2026-07-11T14:00:09+00:00",
-      "source": "Kaspersky Latinoamérica",
-      "source_key": "kaspersky_phishing",
-      "source_type": "inteligencia_de_amenazas",
-      "source_website": "https://latam.kaspersky.com/blog/tag/phishing/",
-      "language": "es",
-      "categories": [
-        "ingenieria_social"
-      ],
-      "methods": [
-        "vishing"
-      ],
-      "relevance_score": 6.5
-    },
-    {
-      "id": "4d94c46c911894e36000",
-      "title": "How to spot fake FTC websites and FTC impersonators",
-      "summary": "By BCP Staff Last year, the Federal Trade Commission got more than 1 million reports about imposter scams, with reported losses of $3.5 billion. Many people report scammers pretending to be the FTC, including fake FTC websites. Learn more about how to spot an FTC imposter website and what the FTC is doing to take them down. Read more >",
-      "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-spot-fake-ftc-websites-and-ftc-impersonators",
-      "image_url": null,
-      "published_at": null,
-      "source": "FTC Consumer Advice",
-      "source_key": "ftc",
-      "source_type": "agencia_gubernamental",
-      "source_website": "https://consumer.ftc.gov/consumer-alerts",
-      "language": "en",
-      "categories": [
-        "suplantacion"
-      ],
-      "methods": [],
-      "relevance_score": 5.0
     },
     {
       "id": "468230a0d2ff1b8f1bf4",
@@ -477,6 +455,26 @@
       "relevance_score": 8.0
     },
     {
+      "id": "14bcdf3bfa0e617fc554",
+      "title": "Ataques de phishing selectivos contra empresas de manufactura | Blog oficial de Kaspersky",
+      "summary": "Mediante ataques de phishing selectivos de varias etapas, los ciberdelincuentes buscan hacerse con credenciales de empresas de manufactura.",
+      "url": "https://latam.kaspersky.com/blog/manufacturing-phishing-2026/29391/",
+      "image_url": null,
+      "published_at": "2026-08-07T22:26:13+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/phishing/",
+      "language": "es",
+      "categories": [
+        "phishing"
+      ],
+      "methods": [
+        "spear_phishing"
+      ],
+      "relevance_score": 6.5
+    },
+    {
       "id": "f049a9b57a2ee0cc755b",
       "title": "Suplantan a hoteles a través de WhatsApp y otros medios para solicitar la confirmación de reservas mediante enlaces fraudulentos",
       "summary": "Suplantan a hoteles a través de WhatsApp y otros medios para solicitar la confirmación de reservas mediante enlaces fraudulentos Vie, 31/07/2026 - 13:32 Aviso Recursos Afectados Aquellos usuarios que hayan recibido el mensaje de WhatsApp u otras vías de comunicación de las características descritas en este aviso y hayan continuado con las instrucciones facilitadas. Descripción Se ha identificado una campaña de…",
@@ -532,6 +530,26 @@
         "email_phishing"
       ],
       "relevance_score": 3.0
+    },
+    {
+      "id": "155d747b754d84e3e8df",
+      "title": "Ingeniería social: cómo los estafadores manipulan a sus víctimas | Blog oficial de Kaspersky",
+      "summary": "Cómo los estafadores juegan con tus emociones y qué significa realmente la ingeniería social: desglosamos los juegos mentales de los ciberdelincuentes y cómo detectarlos antes que sea demasiado tarde.",
+      "url": "https://latam.kaspersky.com/blog/how-to-recognize-social-engineering/29344/",
+      "image_url": null,
+      "published_at": "2026-07-11T14:00:09+00:00",
+      "source": "Kaspersky Latinoamérica",
+      "source_key": "kaspersky_phishing",
+      "source_type": "inteligencia_de_amenazas",
+      "source_website": "https://latam.kaspersky.com/blog/tag/phishing/",
+      "language": "es",
+      "categories": [
+        "ingenieria_social"
+      ],
+      "methods": [
+        "vishing"
+      ],
+      "relevance_score": 6.5
     },
     {
       "id": "f1c93bd2b307ef398cd1",
@@ -704,24 +722,6 @@
       "url": "https://www.incibe.es/ciudadania/avisos/desconfia-de-supuestas-notificaciones-de-la-guardia-civil-y-europol-sobre-la",
       "image_url": null,
       "published_at": "2026-03-18T08:24:19+00:00",
-      "source": "INCIBE Avisos",
-      "source_key": "incibe_avisos",
-      "source_type": "agencia_gubernamental",
-      "source_website": "https://www.incibe.es/ciudadania/avisos",
-      "language": "es",
-      "categories": [],
-      "methods": [
-        "email_phishing"
-      ],
-      "relevance_score": 0.0
-    },
-    {
-      "id": "370642b1f396deeda14b",
-      "title": "Chantajes de sextorsión a través de correos electrónicos",
-      "summary": "Chantajes de sextorsión a través de correos electrónicos Mar, 10/03/2026 - 09:35 Aviso Recursos Afectados Cualquier usuario que haya recibido un correo electrónico y haya seguido las instrucciones que indica el ciberdelincuente en el correo. Descripción Se ha detectado una campaña masiva de correos electrónicos de sextorsión que amenaza con difundir supuestos vídeos íntimos a los contactos del destinatario. Los…",
-      "url": "https://www.incibe.es/ciudadania/avisos/chantajes-de-sextorsion-traves-de-correos-electronicos",
-      "image_url": null,
-      "published_at": "2026-03-10T08:35:59+00:00",
       "source": "INCIBE Avisos",
       "source_key": "incibe_avisos",
       "source_type": "agencia_gubernamental",
@@ -1479,7 +1479,7 @@
     }
   ],
   "count": 78,
-  "generated_at": "2026-12-02T00:38:03.324529+00:00",
+  "generated_at": "2026-12-20T00:45:29.180396+00:00",
   "cache_status": "refreshed",
   "stale": false,
   "sources": [
@@ -1522,9 +1522,8 @@
     {
       "source": "INCIBE Empresas",
       "source_key": "incibe_empresas",
-      "ok": false,
-      "items_read": 0,
-      "error": "HTTPSConnectionPool(host='www.incibe.es', port=443): Read timed out. (read timeout=12.0)"
+      "ok": true,
+      "items_read": 10
     },
     {
       "source": "WeLiveSecurity en Español",

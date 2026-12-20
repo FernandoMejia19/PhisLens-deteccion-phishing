@@ -1,8 +1,8 @@
 # PhisLens
 
-PhisLens es una aplicación web académica que ayuda a revisar mensajes potencialmente sospechosos. Permite pegar texto o subir una captura, extrae el contenido con OCR, deja corregir la transcripción y utiliza el modelo congelado B3 (`b3_word_char`) para generar una evaluación acompañada de indicadores y recomendaciones.
+PhisLens es una aplicación web académica que ayuda a revisar mensajes potencialmente sospechosos. Permite pegar texto o subir una captura, extrae el contenido con OCR, deja corregir la transcripción y utiliza el candidato experimental RF-012 (`features_005`) para generar una evaluación acompañada de indicadores y recomendaciones.
 
-> **Estado del proyecto:** prototipo funcional experimental. B3 cuenta con validación interna, pero la validación externa independiente sigue pendiente. La puntuación mostrada no es una probabilidad calibrada de fraude y no reemplaza la verificación humana.
+> **Estado del proyecto:** prototipo funcional experimental. RF-012 cuenta con validación interna, pero la validación externa independiente sigue pendiente. La puntuación mostrada no es una probabilidad calibrada de fraude y no reemplaza la verificación humana.
 
 ## Qué incluye el repositorio
 
@@ -71,7 +71,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-El proyecto fija las versiones de NumPy, pandas, SciPy, scikit-learn y Joblib registradas al congelar B3. No las actualices individualmente sin repetir la comprobación de compatibilidad del modelo.
+El proyecto fija las versiones de NumPy, pandas, SciPy, scikit-learn y Joblib registradas al congelar los candidatos. No las actualices individualmente sin repetir la comprobación de compatibilidad del modelo.
 
 ### 2. Frontend y Astro
 
@@ -147,13 +147,13 @@ $env:PHISLENS_MAX_IMAGE_BYTES="10485760"
 ## Endpoints principales
 
 - `GET /api/v1/health`: estado del servicio.
-- `GET /api/v1/model/status?load=true`: verifica y carga B3.
+- `GET /api/v1/model/status?load=true`: verifica el modelo configurado.
 - `POST /api/v1/analyze/text`: analiza texto, correo, SMS o WhatsApp.
 - `POST /api/v1/analyze/image`: valida la captura y extrae el texto.
 - `POST /api/v1/analyze/image/confirm`: analiza la transcripción revisada.
 - `GET /api/v1/cyber-news`: devuelve noticias de seguridad.
 
-Las imágenes se procesan en archivos temporales y se eliminan. Las sesiones OCR pendientes se conservan únicamente en memoria durante 30 minutos. Esta versión no almacena permanentemente mensajes ni resultados.
+Las imágenes se procesan en archivos temporales y se eliminan. El estado OCR pendiente se conserva únicamente en memoria durante 30 minutos; la transcripción vuelve desde el navegador al confirmar. Esta versión no almacena permanentemente mensajes ni resultados.
 
 ## Comprobar que todo funciona
 
@@ -206,9 +206,9 @@ Es normal durante la carga inicial de EasyOCR y PyTorch. Revisa que la conexión
 
 ## Limitaciones actuales
 
-- La validación externa independiente de B3 continúa pendiente.
+- La validación externa independiente de RF-012 continúa pendiente.
 - Las métricas registradas son internas y no garantizan desempeño real.
-- La salida de B3 no está calibrada como probabilidad de fraude.
+- La salida de RF-012 no está calibrada como probabilidad de fraude.
 - El OCR puede fallar con imágenes borrosas, recortadas o con texto muy pequeño.
 - La aplicación es un prototipo académico, no un servicio de seguridad productivo.
 
@@ -219,3 +219,38 @@ Es normal durante la carga inicial de EasyOCR y PyTorch. Revisa que la conexión
 - [Diagnóstico de arquitectura](docs/DIAGNOSTICO_ARQUITECTURA.md)
 - [Modelado experimental](notebooks/modelado-experimental/README.md)
 - [Dataset maestro](notebooks/dataset-maestro/README.md)
+## Modelo integrado: RF-012
+
+RF-012 se carga una vez por proceso al iniciar FastAPI. No se necesita iniciar MLflow: se utilizan el Joblib y los metadatos ya guardados en el repositorio. No se entrena ni se ajusta ningún vectorizador durante el inicio.
+
+El artefacto predeterminado es:
+
+`experiments/random_forest/extended_campaigns/20261219T134600Z-0df05465/RF-012/features_005/pipeline.joblib`
+
+La integridad se contrasta con `experiment.json` y `experiments/random_forest/consolidation/20261219/freeze_manifest.json`. Se comprueban NumPy, pandas, SciPy, scikit-learn y Joblib contra las versiones registradas. Si faltan archivos o hay incompatibilidad, el inicio falla con un error de modelo; no se sustituye silenciosamente por B3.
+
+Para una comparación controlada, define la variable **antes** de iniciar el backend:
+
+```powershell
+$env:PHISLENS_MODEL_ID="B3"     # baseline de referencia
+# Valor predeterminado y candidato integrado:
+$env:PHISLENS_MODEL_ID="RF-012"
+```
+
+Reinicia el backend tras cambiarla. El umbral permanece en 0,5. RF-012 no tiene validación externa completada.
+
+## Pruebas funcionales de integración
+
+Desde la raíz:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests/test_rf012_integration.py tests/test_backend_analysis.py tests/test_backend_api.py tests/test_structured_ocr_extraction.py tests/test_information_extraction.py
+cd frontend
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
+
+Playwright inicia FastAPI en el puerto 8001 y Astro en el 4322, abre Chromium sin ventana y verifica mensajes ficticios, capturas de ejemplo, confirmación y reinicio. Requiere esos puertos libres, el entorno Python instalado y los modelos de EasyOCR disponibles o acceso para su primera descarga.
+
+Los resultados locales se guardan en `frontend/test-results/` (excluido de Git). Una prueba funcional comprueba que la interfaz refleja la salida real del modelo; no demuestra que su clasificación sea correcta. El detalle y los falsos positivos observados están en [el reporte de integración](docs/INTEGRACION_RF012.md).

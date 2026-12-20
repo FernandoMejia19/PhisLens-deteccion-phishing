@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -10,13 +11,24 @@ from fastapi.responses import JSONResponse
 from backend.app.api.v1.router import router
 from backend.app.core.config import settings
 from backend.app.core.exceptions import PhisLensError
+from backend.app.ml.model_loader import model_loader
+from fastapi.concurrency import run_in_threadpool
 
 
 logger = logging.getLogger("phislens")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    await run_in_threadpool(model_loader.get)
+    yield
+
+
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
-    description="API experimental de análisis de phishing con B3 y extracción OCR revisable.",
+    description="API de análisis experimental con RF-012 y extracción OCR revisable.",
+    lifespan=lifespan,
 )
 app.add_middleware(
     CORSMiddleware,
