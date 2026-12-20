@@ -1,13 +1,17 @@
 const API_URL = (import.meta.env.PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+import { renderSender } from './sender-view';
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const VALID_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
 
 type Indicator = { code: string; title: string; detail: string; evidence: string[] };
-type Result = { model: { model_id: string; version: string; sha256: string }; processing_ms: number; warnings: string[]; original_text: string; structured_extraction?: Record<string, unknown>; prediction: { label: string; phishing_score: number; legitimate_score: number; score_notice: string }; indicators: Indicator[]; explanation: string; recommendations: string[]; experimental_notice: string };
+type Result = { model: { model_id: string; version: string; sha256: string }; processing_ms: number; warnings: string[]; original_text: string; structured_extraction?: Record<string, unknown>; multilayer?: any; prediction: { label: string; phishing_score: number; legitimate_score: number; score_notice: string }; indicators: Indicator[]; explanation: string; recommendations: string[]; experimental_notice: string };
 type OcrResult = { analysis_id: string; extracted_text: string; normalized_text: string; suggested_subject: string; structured_data: Record<string, unknown>; ocr: { mean_confidence?: number }; warnings: string[] };
-type NewsItem = { title: string; summary: string; url: string; source: string; published_at?: string | null };
+type NewsItem = { title: string; summary: string; url: string; source: string; published_at?: string | null; image_url?: string | null; categories?: string[] };
 
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const themeToggle = byId<HTMLButtonElement>('theme-toggle');
+function syncTheme() { const light = document.documentElement.dataset.theme === 'light'; themeToggle.setAttribute('aria-pressed', String(light)); themeToggle.setAttribute('aria-label', light ? 'Activar modo oscuro' : 'Activar modo claro'); themeToggle.querySelector('[aria-hidden]')!.textContent = light ? '☾' : '☼'; themeToggle.querySelector('.theme-label')!.textContent = light ? 'Modo oscuro' : 'Modo claro'; }
+themeToggle.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = next; try { localStorage.setItem('phislens-theme', next); } catch {} syncTheme(); }); syncTheme();
 const setStatus = (id: string, message: string, kind = "") => { const el = byId(id); el.textContent = message; el.dataset.kind = kind; };
 let requestVersion = 0;
 const apiError = async (response: Response, fallback: string) => { const body = await response.json().catch(() => ({})); return body?.error?.message || body?.detail || fallback; };
@@ -38,6 +42,33 @@ function renderResult(result: Result) {
   byId("model-badge").textContent = `${result.model.model_id} · experimental`;
   byId("model-details").textContent = `Modelo ${result.model.model_id} · versión ${result.model.version} · ${result.processing_ms.toFixed(0)} ms`;
   byId("result-warnings").textContent = result.warnings.join(" ");
+  const layers = result.multilayer; const layerSection = byId("multilayer-result"); layerSection.hidden = !layers;
+  if (layers) { const sender = layers.sender || {}; const content = layers.content || {};
+    addCards("multilayer-content", [["Asunto", content.subject], ["Texto enviado a RF-012", content.text], ["RF-012 · análisis del contenido", `${result.prediction.label} · puntuación ${result.prediction.phishing_score}`]]);
+    byId('multilayer-content').prepend(renderSender(sender));
+    const urlPanel = document.createElement('article'); urlPanel.className = 'structured-card';
+    const urlHeading = document.createElement('h3'); urlHeading.textContent = 'Análisis de URLs'; urlPanel.append(urlHeading);
+    const urlItems = layers.urls?.items || [];
+    const labels: Record<string, string> = { malicious: 'Amenaza reportada por Google (posible sitio peligroso)', no_threat_found: 'Sin detecciones conocidas; no demuestra seguridad', not_queried: 'No consultada', unavailable: 'Proveedor no disponible', error: 'Error de consulta' };
+    const results = document.createElement('div');
+    const drawUrls = (items: any[]) => { results.replaceChildren(); for (const item of items) {
+      const p = document.createElement('p'); p.textContent = `${item.original_url}\nDominio: ${item.domain || 'no identificado'} · Protocolo: ${item.protocol || 'no identificado'} · Ruta: ${item.path || '/'}\n${labels[item.reputation] || item.reputation}\nCaracterísticas: ${(item.suspicious_features || []).join(', ') || 'ninguna identificada'}\nFuente: ${item.source || 'no consultada'} · ${item.checked_at || ''}\n${(item.limitations || []).join(' ')}`; results.append(p);
+    } };
+    drawUrls(urlItems); if (!urlItems.length) results.textContent = 'No se detectaron URLs.'; urlPanel.append(results);
+    if (urlItems.length) {
+      const notice = document.createElement('p'); notice.textContent = 'Consultar comparte las URLs completas con Google. Pueden contener datos privados. Google puede omitir amenazas o reportar sitios por error. No se envían el correo ni la imagen.';
+      const advisory = document.createElement('a'); advisory.href = 'https://safebrowsing.google.com/'; advisory.textContent = 'Información de Google Safe Browsing'; advisory.target = '_blank'; advisory.rel = 'noopener noreferrer';
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'button button-secondary'; button.textContent = 'Autorizar consulta de estas URLs';
+      button.addEventListener('click', async () => { const version = requestVersion; button.disabled = true;
+        try { const response = await fetch(`${API_URL}/api/v1/analyze/urls`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({urls: urlItems.slice(0,20).map((i: any) => i.original_url), consent: true}) });
+          if (!response.ok) throw new Error(); const data = await response.json(); if (version === requestVersion) drawUrls(data.items);
+        } catch { if (version === requestVersion) notice.textContent = 'No fue posible consultar reputación. El resultado RF-012 sigue disponible.'; }
+        finally { button.disabled = false; }
+      });
+      urlPanel.append(notice, advisory, button);
+    }
+    byId('multilayer-content').append(urlPanel);
+  }
   if (result.structured_extraction) renderStructured(result.structured_extraction, true); else byId("structured-result").hidden = true;
   byId("result-explanation").textContent = result.explanation;
   byId("phishing-score").textContent = `${phishingPercent.toFixed(1)}%`;
@@ -138,7 +169,7 @@ byId<HTMLFormElement>("ocr-review").addEventListener("submit", async (event) => 
 function safeLink(value: string) { try { const url = new URL(value); return url.protocol === "https:" ? url.href : "#"; } catch { return "#"; } }
 async function loadNews(refresh = false) {
   const button = byId<HTMLButtonElement>("refresh-news"); button.disabled = true; setStatus("news-status", refresh ? "Actualizando fuentes…" : "Cargando noticias…", "loading");
-  try { const response = await fetch(`${API_URL}/api/v1/cyber-news?limit=6&refresh=${refresh}`); if (!response.ok) throw new Error(); const data = await response.json(); const grid = byId("news-grid"); grid.replaceChildren(...(data.items || []).map((item: NewsItem) => { const article = document.createElement("article"); const source = document.createElement("span"); source.textContent = item.source; const title = document.createElement("h3"); title.textContent = item.title; const summary = document.createElement("p"); summary.textContent = item.summary; const link = document.createElement("a"); link.href = safeLink(item.url); link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Leer fuente →"; article.append(source, title, summary, link); return article; })); setStatus("news-status", `${data.items?.length || 0} noticias disponibles.`, "success"); }
+  try { const response = await fetch(`${API_URL}/api/v1/cyber-news?limit=6&refresh=${refresh}`); if (!response.ok) throw new Error(); const data = await response.json(); const grid = byId("news-grid"); grid.replaceChildren(...(data.items || []).map((item: NewsItem) => { const article = document.createElement("article"); article.className = 'news-item'; const visual = document.createElement('div'); visual.className = 'news-visual'; if (item.image_url && safeLink(item.image_url) !== '#') { const img = document.createElement('img'); img.src = safeLink(item.image_url); img.alt = ''; img.loading = 'lazy'; img.addEventListener('error', () => { visual.remove(); article.classList.add('news-item-no-image'); }); visual.append(img); } else article.classList.add('news-item-no-image'); const meta = document.createElement('div'); meta.className = 'news-meta'; const source = document.createElement('span'); source.textContent = item.source; meta.append(source); if (item.published_at) { const date = document.createElement('time'); date.dateTime = item.published_at; date.textContent = new Intl.DateTimeFormat('es', { day:'numeric', month:'short', year:'numeric' }).format(new Date(item.published_at)); meta.append(date); } const title = document.createElement("h3"); title.textContent = item.title; const category = document.createElement('small'); category.textContent = item.categories?.[0] || ''; const link = document.createElement("a"); link.href = safeLink(item.url); link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Leer noticia original ↗"; if (visual.childElementCount) article.append(visual); article.append(meta, title); if (category.textContent) article.append(category); article.append(link); return article; })); setStatus("news-status", `${data.items?.length || 0} noticias disponibles.`, "success"); }
   catch { setStatus("news-status", "No fue posible cargar las noticias. El analizador puede seguir utilizándose.", "error"); }
   finally { button.disabled = false; }
 }

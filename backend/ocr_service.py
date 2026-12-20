@@ -94,6 +94,11 @@ def public_result(result: dict[str, Any], original_name: str) -> dict[str, Any]:
         regions=(result.get("ocr") or {}).get("regions") or [],
         specific={key: value for key, value in result.items() if key in {"email", "whatsapp", "entities", "subtype"}},
     )
+    result["structured_extraction"]["evidence"] = [
+        {**item, "ocr_confidence": next((float(region.get("confidence")) for region in (result.get("ocr") or {}).get("regions", [])
+                                         if item.get("source_text", "") in str(region.get("text", ""))), None)}
+        for item in result["structured_extraction"].get("evidence", [])
+    ]
     return result
 
 

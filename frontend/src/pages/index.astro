@@ -9,13 +9,14 @@ import "../styles/global.css";
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content="PhisLens analiza texto y capturas con el modelo experimental RF-012." />
     <meta name="theme-color" content="#07121f" />
+    <script is:inline>try { const saved = localStorage.getItem('phislens-theme'); document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); } catch { document.documentElement.dataset.theme = 'dark'; }</script>
     <title>PhisLens · Revisa mensajes sospechosos</title>
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="#inicio"><span class="brand-mark">P</span><span>PHIS<strong>LENS</strong></span></a>
-      <nav aria-label="Navegación principal"><a href="#analizar">Analizar</a><a href="#guia">Cómo funciona</a><a href="#noticias">Noticias</a></nav>
-      <span class="model-badge" id="model-badge">Consultando modelo…</span>
+      <nav aria-label="Navegación principal"><a href="#guia">Cómo funciona</a><a href="#analizar">Analizar</a><a href="#noticias">Noticias</a></nav>
+      <div class="header-actions"><span class="model-badge" id="model-badge">Consultando modelo…</span><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar tema" aria-pressed="false"><span aria-hidden="true">☼</span><span class="theme-label">Modo claro</span></button></div>
     </header>
 
     <main id="inicio">
@@ -26,11 +27,14 @@ import "../styles/global.css";
           <p class="lead">Pega un mensaje o sube una captura. PhisLens combina el modelo configurado con indicadores comprensibles para ayudarte a revisar posibles intentos de phishing.</p>
           <a class="button button-primary" href="#analizar">Revisar un mensaje</a>
         </div>
-        <aside class="notice-card">
-          <span>Importante</span>
-          <h2>El resultado es experimental.</h2>
-          <p>El candidato integrado tiene validación interna, pero todavía no validación externa independiente. Puede equivocarse y no sustituye la verificación humana.</p>
-        </aside>
+      </section>
+
+      <section class="guide shell" id="guia">
+        <div class="section-title"><p class="eyebrow">GUÍA RÁPIDA</p><h2>Dos formas sencillas de usar PhisLens</h2></div>
+        <div class="guide-grid">
+          <article><span>01</span><h3>Si tienes el texto</h3><ol><li>Copia el mensaje sospechoso.</li><li>Pégalo en el área de análisis.</li><li>Presiona «Analizar texto».</li><li>Espera el resultado.</li><li>Revisa indicadores y recomendaciones.</li></ol></article>
+          <article><span>02</span><h3>Si tienes una captura</h3><ol><li>Selecciona la imagen.</li><li>Espera la extracción del texto.</li><li>Revisa la transcripción.</li><li>Corrige cualquier error.</li><li>Confirma y consulta el resultado.</li></ol><p>Una imagen borrosa, incompleta o ilegible puede afectar la extracción y el análisis.</p></article>
+        </div>
       </section>
 
       <section class="analyzer shell" id="analizar">
@@ -64,6 +68,7 @@ import "../styles/global.css";
             <div class="review-heading"><div><p class="eyebrow">REVISA ANTES DE ANALIZAR</p><h3>Transcripción extraída</h3></div><span id="ocr-confidence"></span></div>
             <label>Asunto detectado <span>(opcional)</span><input id="ocr-subject" maxlength="500" /></label>
             <label>Texto editable<textarea id="ocr-text" maxlength="50000" rows="10" required></textarea></label>
+
             <details class="panel analyzed-text"><summary>Ver texto OCR original</summary><pre id="ocr-original"></pre></details>
             <p class="status" id="ocr-warnings" role="status"></p>
             <p class="helper">Corrige letras, enlaces o números que el OCR no haya reconocido bien.</p>
@@ -81,6 +86,7 @@ import "../styles/global.css";
         <div class="result-banner" id="result-banner"><div><p class="eyebrow">RESULTADO EXPERIMENTAL</p><h2 id="result-title"></h2><p id="result-explanation"></p></div><div class="score"><strong id="phishing-score">0%</strong><span>puntuación phishing</span></div></div>
         <p class="score-notice" id="score-notice"></p>
         <p id="model-details"></p><p id="result-warnings" role="status"></p>
+        <section class="structured-review" id="multilayer-result" hidden aria-label="Análisis por capas"><div class="structured-heading"><p class="eyebrow">ANÁLISIS POR CAPAS</p><h3>Remitente y contenido</h3></div><div class="structured-grid" id="multilayer-content"></div></section>
         <section class="structured-review result-structured" id="structured-result" hidden aria-label="Extracción estructurada del resultado"><div class="structured-heading"><p class="eyebrow">DATOS OCR</p><h3>Información extraída de la captura</h3></div><div class="structured-grid" id="result-structured-content"></div></section>
         <div class="probabilities"><div><span>Phishing</span><progress id="phishing-progress" max="100" value="0"></progress><strong id="phishing-value"></strong></div><div><span>Legítimo</span><progress id="legitimate-progress" max="100" value="0"></progress><strong id="legitimate-value"></strong></div></div>
         <div class="result-grid">
@@ -91,14 +97,6 @@ import "../styles/global.css";
         <p class="experimental" id="experimental-notice"></p>
       </section>
       <div class="shell"><button id="reset-analysis" class="button button-secondary" type="button">Reiniciar análisis</button></div>
-
-      <section class="guide shell" id="guia">
-        <div class="section-title"><p class="eyebrow">GUÍA RÁPIDA</p><h2>Dos formas sencillas de usar PhisLens</h2></div>
-        <div class="guide-grid">
-          <article><span>01</span><h3>Si tienes el texto</h3><ol><li>Copia el mensaje sospechoso.</li><li>Pégalo en el área de análisis.</li><li>Presiona «Analizar texto».</li><li>Espera el resultado.</li><li>Revisa indicadores y recomendaciones.</li></ol></article>
-          <article><span>02</span><h3>Si tienes una captura</h3><ol><li>Selecciona la imagen.</li><li>Espera la extracción del texto.</li><li>Revisa la transcripción.</li><li>Corrige cualquier error.</li><li>Confirma y consulta el resultado.</li></ol><p>Una imagen borrosa, incompleta o ilegible puede afectar la extracción y el análisis.</p></article>
-        </div>
-      </section>
 
       <section class="news shell" id="noticias"><div class="section-title news-title"><div><p class="eyebrow">APRENDE A PROTEGERTE</p><h2>Noticias de seguridad</h2></div><button class="button button-secondary" id="refresh-news" type="button">Actualizar</button></div><p class="status" id="news-status" role="status"></p><div class="news-grid" id="news-grid"></div></section>
     </main>

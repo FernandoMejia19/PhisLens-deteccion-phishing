@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from typing import Annotated
+from pydantic import BaseModel, Field
+from backend.app.services.url_reputation_service import lookup_urls
 
 from fastapi import APIRouter, File, UploadFile
 from fastapi.concurrency import run_in_threadpool
@@ -9,15 +11,28 @@ from backend.app.core.config import settings
 from backend.app.core.exceptions import PhisLensError
 from backend.app.schemas.analysis import AnalysisResponse, ImageConfirmationRequest, OcrResponse, TextAnalysisRequest
 from backend.app.services.ocr_workflow_service import complete_pending, consume_pending, extract_ocr, validate_image
-from backend.app.services.prediction_service import analyze_text
+from backend.app.services.multilayer_analysis_service import analyze_multilayer
+from backend.app.services.structured_extraction_service import extract_structured_information
 
 
 router = APIRouter(prefix="/analyze", tags=["analysis"])
 
 
+class UrlLookupRequest(BaseModel):
+    urls: list[Annotated[str, Field(max_length=2048)]] = Field(max_length=20)
+    consent: bool = False
+
+
+@router.post('/urls')
+async def url_lookup(payload: UrlLookupRequest):
+    return await run_in_threadpool(lookup_urls, payload.urls, payload.consent)
+
+
 @router.post("/text", response_model=AnalysisResponse)
 async def analyze_text_endpoint(payload: TextAnalysisRequest) -> dict[str, object]:
-    return await run_in_threadpool(analyze_text, payload.subject, payload.message, payload.source_type)
+    structured = extract_structured_information(raw_text=payload.message, document_type=payload.source_type)
+    return await run_in_threadpool(analyze_multilayer, payload.subject, payload.message, payload.source_type,
+                                   structured=structured)
 
 
 @router.post("/image", response_model=OcrResponse)
@@ -43,7 +58,8 @@ async def analyze_image_endpoint(image: Annotated[UploadFile, File(description="
 async def confirm_image_endpoint(payload: ImageConfirmationRequest) -> dict[str, object]:
     pending = consume_pending(payload.analysis_id)
     source_type = "email" if pending.get("document_type") == "email" else "whatsapp" if pending.get("document_type") == "whatsapp" else "general"
-    result = await run_in_threadpool(analyze_text, payload.subject, payload.confirmed_text, source_type)
+    result = await run_in_threadpool(analyze_multilayer, payload.subject, payload.confirmed_text, source_type,
+                                     structured=pending.get("structured_extraction", {}), ocr=pending.get("ocr", {}))
     result.update(analysis_id=payload.analysis_id, input_type="image",
                   ocr={"status": "confirmed", **pending.get("ocr", {})})
     result["structured_extraction"] = pending.get("structured_extraction", {})

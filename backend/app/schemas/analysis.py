@@ -65,6 +65,7 @@ class AnalysisResponse(BaseModel):
     model: dict[str, Any]
     ocr: dict[str, Any]
     structured_extraction: dict[str, Any] = {}
+    multilayer: dict[str, Any] = {}
     warnings: list[str]
     processing_ms: float = Field(ge=0)
     original_text: str

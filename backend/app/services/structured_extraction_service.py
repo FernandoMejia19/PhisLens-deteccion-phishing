@@ -1,4 +1,4 @@
-"""Extracción local, determinista y trazable sobre texto OCR ya reconocido."""
+"""Extracción conservadora y trazable sobre texto OCR ya reconocido."""
 from __future__ import annotations
 
 import re
@@ -7,120 +7,177 @@ from typing import Any
 from urllib.parse import urlsplit
 
 EMAIL = re.compile(r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b")
-URL = re.compile(r"(?i)(?<![\w@])(?:https?://|www\.)[^\s<>\]\[)]+")
-PHONE = re.compile(r"(?<!\w)(?:\+\d{1,3}[\s.-]*)?(?:\(?\d{2,4}\)?[\s.-]*){2,4}\d{2,4}(?!\w)")
-MONEY = re.compile(r"(?i)(?:[$€£]\s?\d[\d.,]*|\d[\d.,]*\s?(?:USD|EUR| dólares?|euros?))")
-CODE = re.compile(r"(?i)\b(?:c[oó]digo|codigo|OTP|PIN|clave|token|verificaci[oó]n)\s*[:#-]?\s*([A-Z0-9][A-Z0-9 -]{3,15})\b")
+URL = re.compile(r"(?i)(?<![\w@])(?:https?\s*:\s*/\s*/\s*|www\s*\.)[^\s<>]+")
+PHONE = re.compile(r"(?<!\w)(?:\+\s*\d{1,3}[\s.-]*)?(?:\(?\d{2,4}\)?[\s.-]*){2,4}\d{2,4}(?!\w)")
+DATE = re.compile(r"(?i)\b(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{1,2}\s+de\s+[a-záéíóú]+(?:\s+de\s+\d{4})?)\b")
+TIME = re.compile(r"(?<!\d)(?:[01]?\d|2[0-3])[:.]([0-5]\d)(?!\d)")
+CODE = re.compile(r"(?i)\b(?:c[oó]digo|OTP|PIN|token|verificaci[oó]n)\s*[:#-]?\s*([A-Z0-9][A-Z0-9-]{3,15})\b")
 REFERENCE = re.compile(r"(?i)\b(?:referencia|folio|ticket|n[uú]mero de pedido|orden|ID)\s*[:#-]?\s*([A-Z0-9][A-Z0-9-]{3,})\b")
 ID_NUMBER = re.compile(r"(?i)\b(?:c[eé]dula|DNI|identificaci[oó]n|RUC|NIT)\s*[:#-]?\s*([A-Z0-9.-]{5,})\b")
-DATE = re.compile(r"(?i)\b(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{1,2}\s+de\s+[a-záéíóú]+(?:\s+de\s+\d{4})?)\b")
-TIME = re.compile(r"\b(?:[01]?\d|2[0-3])[:.]\d{2}\b")
+LABEL = re.compile(r"(?i)^\s*(from|de|remitente|to|para|destinatario|subject|asunto|correo|email|date|fecha|sent on|enviado el)\s*:\s*(.*?)\s*$")
+TRAILING_URL_PUNCT = ".,;:!?)]}>\"'”’"
 
 
-def unique(values: list[str]) -> list[str]:
+def _unique(values: list[str]) -> list[str]:
     return list(dict.fromkeys(v.strip() for v in values if v and v.strip()))
 
 
-def normalized_text(text: str) -> str:
-    return " ".join(unicodedata.normalize("NFKC", text).split())
+def _email_candidates(text: str) -> list[str]:
+    return _unique(EMAIL.findall(text))
 
 
-def _label(text: str, labels: tuple[str, ...]) -> str | None:
-    for line in text.splitlines():
-        for label in labels:
-            match = re.match(rf"(?i)^\s*{re.escape(label)}\s*[:\-]\s*(.+?)\s*$", line)
-            if match:
-                return match.group(1).strip()
-    return None
+def _urls(text: str) -> list[dict[str, Any]]:
+    """Only repair OCR whitespace around URL punctuation; never guess missing characters."""
+    urls: list[dict[str, Any]] = []
+    for match in URL.finditer(text):
+        original = match.group(0).rstrip(TRAILING_URL_PUNCT)
+        if not original:
+            continue
+        normalized = re.sub(r"\s*:\s*", ":", original)
+        normalized = re.sub(r"(?i)^https?\s*:\s*/\s*/\s*", lambda m: re.sub(r"\s+", "", m.group(0)), normalized)
+        normalized = re.sub(r"\s*([./?&#=])\s*", r"\1", normalized)
+        normalized = re.sub(r"(?i)^www\s*\.", "www.", normalized)
+        if re.search(r"\s", normalized):
+            normalized_value = None
+        else:
+            normalized_value = normalized
+        candidate = normalized_value or original
+        parsed = urlsplit(candidate if not candidate.lower().startswith("www.") else "https://" + candidate)
+        urls.append({"original_url": original, "normalized_url": normalized_value,
+                     "domain": parsed.hostname or None, "source_text": match.group(0),
+                     "confidence": None, "status": "identified" if normalized_value else "ambiguous"})
+    return urls
 
 
-def _content_type(text: str, document_type: str | None) -> tuple[str, str]:
-    lowered = text.casefold()
-    if document_type in {"email", "whatsapp"}:
-        return document_type, "ocr_classification"
-    if any(x in lowered for x in ("asunto:", "subject:", "de:", "para:", "email body", "cuerpo del correo")):
-        return "email", "header_labels"
-    if any(x in lowered for x in ("whatsapp", "en línea", "en linea", "chats", "últ. vez")):
-        return "whatsapp", "messaging_markers"
-    return ("sms", "short_message_fallback") if len(text) <= 500 else ("unknown", "no_structural_markers")
+def _find_label(lines: list[str], names: set[str]) -> tuple[str | None, int | None]:
+    for i, line in enumerate(lines):
+        m = LABEL.match(line)
+        if m and m.group(1).casefold() in names and m.group(2):
+            return m.group(2).strip(), i
+    return None, None
 
 
-def _items(pattern: re.Pattern[str], text: str, group: int = 0) -> list[str]:
-    return unique([m.group(group) if m.lastindex and group else m.group(0) for m in pattern.finditer(text)])
+def _region_records(regions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    records = []
+    for region in regions:
+        try:
+            records.append({"text": str(region["text"]).strip(), "confidence": float(region.get("confidence")),
+                            "x_min": float(region.get("x_min", 0)), "x_max": float(region.get("x_max", 0)),
+                            "y_min": float(region.get("y_min", 0)), "y_max": float(region.get("y_max", 0))})
+        except (TypeError, ValueError, KeyError):
+            continue
+    return sorted(records, key=lambda r: ((r["y_min"] + r["y_max"]) / 2, r["x_min"]))
+
+
+def _whatsapp_messages(records: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], bool]:
+    messages: list[dict[str, Any]] = []
+    uncertain = False
+    for region in records:
+        text = region["text"]
+        if re.fullmatch(r"\s*(?:\d{1,2}[:.]\d{2}\s*(?:a\.?m\.?|p\.?m\.?)?|[✓✔]{1,2})\s*", text, re.I):
+            if messages and TIME.search(text):
+                messages[-1]["time"] = TIME.search(text).group(0).replace(".", ":")
+            continue
+        time_match = TIME.search(text)
+        body = TIME.sub("", text).strip(" ·:.-")
+        if not body:
+            continue
+        xmid = (region["x_min"] + region["x_max"]) / 2
+        width = max([r["x_max"] for r in records] or [1])
+        # Bubble side is only inferred from geometry; report uncertainty for near-center regions.
+        side = "outgoing" if xmid > width * .56 else "incoming" if xmid < width * .44 else "unknown"
+        uncertain = uncertain or side == "unknown" or region["confidence"] < .55
+        messages.append({"text": body, "time": time_match.group(0).replace(".", ":") if time_match else None,
+                         "direction": side, "ocr_confidence": region["confidence"],
+                         "source_region": {k: region[k] for k in ("x_min", "x_max", "y_min", "y_max")},
+                         "urls": _urls(body), "emails": _email_candidates(body)})
+    return messages, uncertain
 
 
 def extract_structured_information(*, raw_text: str, document_type: str | None = None,
                                    ocr: dict[str, Any] | None = None,
                                    regions: list[dict[str, Any]] | None = None,
                                    specific: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Organiza evidencias visibles; no corrige URLs, correos ni identificadores."""
     text = raw_text or ""
-    detected = _content_type(text, document_type)
-    content_type = detected[0]
-    emails = _items(EMAIL, text)
-    phones = _items(PHONE, text)
-    urls = _items(URL, text)
-    dates = _items(DATE, text)
-    times = _items(TIME, text)
-    sender_label = _label(text, ("From", "De", "Remitente"))
-    recipient_label = _label(text, ("To", "Para", "Destinatario"))
-    subject = _label(text, ("Subject", "Asunto"))
-    sender_email = EMAIL.search(sender_label or "")
-    sender_name = EMAIL.sub("", sender_label or "").strip(" <>-") or None
-    body_match = re.search(r"(?is)(?:email body|cuerpo del correo|mensaje)\s*:?\s*(.+)", text)
-    body = body_match.group(1).strip() if body_match else None
-    greetings = re.findall(r"(?im)^\s*((?:hola|buen(?:os|as)|estimad[oa]|dear)\b[^\n]*)", text)
-    closings = re.findall(r"(?im)^\s*((?:saludos|atentamente|gracias|cordialmente)[^\n]*)", text)
-    warnings = re.findall(r"(?im)^([^\n]*(?:bloquead|suspend|urgente|amenaza|advertencia|venc|inmediat)[^\n]*)", text)
-    actions = re.findall(r"(?im)^([^\n]*(?:verifica|confirma|ingresa|haz clic|env[ií]a|paga|transfiere|actualiza)[^\n]*)", text)
-    signatures = re.findall(r"(?im)^\s*(?:Atentamente,?|Saludos,?)\s*\n?([^\n]+)", text)
-    people = []
-    if sender_name and not re.search(r"(?i)(soporte|no-reply|noreply|servicio|banco|ministerio)", sender_name):
-        people.append(sender_name)
-    institutions = [x for x in re.findall(r"(?i)\b(?:Ministerio de [A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑ-]+|Banco [A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑ-]+|[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑ-]+ (?:S\.A\.|Inc\.|Bank))\b", text)]
-    unavailable = []
-    general = {
-        "content_type": content_type,
-        "classification_method": detected[1],
-        "sender_name": sender_name,
-        "sender_email": sender_email.group(0) if sender_email else None,
-        "recipient": recipient_label,
-        "recipient_emails": _items(EMAIL, recipient_label or ""),
-        "subject": subject,
-        "date": dates[0] if dates else None,
-        "time": times[0] if times else None,
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    record_regions = _region_records(regions or [])
+    content_type = document_type if document_type in {"email", "whatsapp"} else (
+        "email" if any(LABEL.match(line) and LABEL.match(line).group(1).casefold() in {"de", "from", "asunto", "subject"} for line in lines)
+        else "whatsapp" if re.search(r"(?i)whatsapp|en línea|en linea|chats|últ\. vez", text)
+        else "sms" if len(text) <= 500 else "unknown")
+    sender_line, _ = _find_label(lines, {"from", "de", "remitente"})
+    email_line, email_idx = _find_label(lines, {"correo", "email"})
+    recipient, _ = _find_label(lines, {"to", "para", "destinatario"})
+    subject, subject_idx = _find_label(lines, {"subject", "asunto"})
+    # Join visually adjacent subject continuation regions/lines until another labeled header.
+    if subject_idx is not None:
+        continuation = []
+        for line in lines[subject_idx + 1:]:
+            if LABEL.match(line) or re.match(r"(?i)^(mensaje|cuerpo del correo)\s*:", line):
+                break
+            if re.search(r"(?i)^(suspendida|bloqueada|deshabilitada)\s*$", line):
+                continuation.append(line)
+            else:
+                break
+        if continuation:
+            subject = " ".join([subject, *continuation])
+    sender_email = (_email_candidates(sender_line or "") or _email_candidates(email_line or ""))
+    sender_name = EMAIL.sub("", sender_line or "").strip(" <>-") or None
+    all_emails = _email_candidates(text)
+    recipient_emails = _email_candidates(recipient or "")
+    sender_emails = sender_email
+    body_start = next((i for i, line in enumerate(lines) if re.match(r"(?i)^(mensaje|cuerpo del correo|email body)\s*:?", line)), None)
+    body = "\n".join(lines[body_start + 1:]) if body_start is not None else None
+    if content_type == "whatsapp":
+        body = None
+    urls = _urls(text)
+    # Only classify phone candidates that parse as possible Ecuadorian/international numbers.
+    phones: list[str] = []
+    for candidate in PHONE.findall(text):
+        digits = re.sub(r"\D", "", candidate)
+        if 7 <= len(digits) <= 15 and not DATE.fullmatch(candidate) and not TIME.fullmatch(candidate):
+            context = text[max(0, text.find(candidate) - 35):text.find(candidate) + len(candidate) + 35]
+            if re.search(r"(?i)tel[eé]fono|celular|whatsapp|llamar|\+\d", context):
+                phones.append(candidate)
+    codes = _unique([m.group(1) for m in CODE.finditer(text)])
+    references = _unique([m.group(1) for m in REFERENCE.finditer(text)])
+    ids = _unique([m.group(1) for m in ID_NUMBER.finditer(text)])
+    dates = DATE.findall(text)
+    times = [m.group(0).replace(".", ":") for m in TIME.finditer(text)]
+    messages, order_uncertain = _whatsapp_messages(record_regions) if content_type == "whatsapp" else ([], False)
+    extracted = {
+        "general_information": {"content_type": content_type, "classification_method": "document_type" if document_type in {"email", "whatsapp"} else "local_rules",
+            "sender_name": sender_name, "sender_email": sender_emails[0] if sender_emails else None,
+            "recipient": recipient, "recipient_emails": recipient_emails, "subject": subject,
+            "date": dates[0] if dates else None, "time": times[0] if times and content_type != "whatsapp" else None},
+        "identified_data": {"people": [], "institutions": [], "phone_numbers": _unique(phones),
+            "email_addresses": all_emails, "identification_numbers": ids, "monetary_amounts": [],
+            "verification_codes": codes, "reference_numbers": references, "other": []},
+        "message": {"greeting": None, "body": body,
+            "requested_actions": _unique(re.findall(r"(?im)^([^\n]*(?:verifica|confirma|ingresa|haz clic|env[ií]a|paga|transfiere|actualiza)[^\n]*)", text)),
+            "warnings": _unique(re.findall(r"(?im)^([^\n]*(?:bloquead|suspend|urgente|amenaza|advertencia|venc|inmediat)[^\n]*)", text)),
+            "closing": None, "signature": None},
+        "links": urls,
+        "attachments": [],
+        "whatsapp": {"messages": messages, "order_uncertain": order_uncertain} if content_type == "whatsapp" else None,
+        "unavailable_fields": [],
+        "evidence": [{"field": "links", "source_text": item["source_text"], "value": item["original_url"],
+                      "normalized_value": item["normalized_url"], "method": "url_regex_ocr_whitespace_repair",
+                      "ocr_confidence": None} for item in urls],
+        "traceability": {"ocr_region_count": len(record_regions), "ocr_mean_confidence": (ocr or {}).get("mean_confidence"),
+                         "source": "local_rules_and_regex"},
     }
-    identified = {
-        "people": unique(people), "institutions": unique(institutions),
-        "phone_numbers": phones, "email_addresses": emails,
-        "identification_numbers": _items(ID_NUMBER, text, 1),
-        "monetary_amounts": _items(MONEY, text), "verification_codes": _items(CODE, text, 1),
-        "reference_numbers": _items(REFERENCE, text, 1), "other": [],
-    }
-    message = {
-        "greeting": greetings[0] if greetings else None,
-        "body": body or (text if content_type in {"sms", "unknown"} else None),
-        "requested_actions": unique(actions), "warnings": unique(warnings),
-        "closing": closings[0] if closings else None,
-        "signature": signatures[0] if signatures else None,
-    }
-    links = [{"original_url": u, "domain": (urlsplit(u if not u.lower().startswith("www.") else "https://" + u).hostname or "")} for u in urls]
-    attachments = []
-    for match in re.finditer(r"(?i)(?:adjunto|archivo|documento)\s*[:]?\s*([\w ._-]+\.(?:pdf|docx?|xlsx?|zip|jpg|png))", text):
-        attachments.append({"filename": match.group(1).strip()})
-    for field, value in general.items():
-        if field in {"classification_method", "content_type"}:
-            continue
-        if value is None:
-            unavailable.append(field)
-    if message["body"] is None:
-        unavailable.append("message.body")
-    evidence = [{"field": "links", "source_text": u, "method": "url_regex", "ocr_confidence": ocr.get("mean_confidence") if ocr else None} for u in urls]
-    return {
-        "schema_version": "1.0", "extraction_status": "completed" if text else "no_text",
-        "content_type": content_type, "normalized_text": normalized_text(text),
-        "general_information": general, "identified_data": identified, "message": message,
-        "links": links, "attachments": attachments, "unavailable_fields": unique(unavailable),
-        "evidence": evidence, "traceability": {"ocr_region_count": len(regions or []), "ocr_mean_confidence": (ocr or {}).get("mean_confidence"), "source": "local_rules_and_regex"},
-        "specific_ocr_extraction": specific or {},
-    }
+    gen = extracted["general_information"]
+    for field in ("sender_name", "sender_email", "recipient", "subject", "date", "time"):
+        if gen[field] is None:
+            extracted["unavailable_fields"].append(field)
+    if content_type != "whatsapp" and body is None:
+        extracted["unavailable_fields"].append("message.body")
+    if content_type == "whatsapp" and order_uncertain:
+        extracted["unavailable_fields"].append("whatsapp.order_uncertain")
+    extracted["extraction_status"] = "completed" if text else "no_text"
+    extracted["schema_version"] = "1.1"
+    extracted["normalized_text"] = " ".join(unicodedata.normalize("NFKC", text).split())
+    extracted["content_type"] = content_type
+    extracted["specific_ocr_extraction"] = specific or {}
+    return extracted

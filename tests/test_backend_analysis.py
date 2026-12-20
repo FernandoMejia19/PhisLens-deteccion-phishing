@@ -9,6 +9,7 @@ from backend import main
 from backend.app.api.v1.endpoints import analyze as analyze_endpoint
 from backend.app.services.explanation_service import detected_indicators
 from backend.app.services.preprocessing_service import prepare_input
+from backend.app.services import multilayer_analysis_service
 
 
 client = TestClient(main.app)
@@ -73,7 +74,7 @@ def test_text_endpoint_rejects_empty_message() -> None:
 
 
 def test_text_endpoint_calls_prediction_service(monkeypatch) -> None:
-    monkeypatch.setattr(analyze_endpoint, "analyze_text", lambda subject, message, source: fake_result(message))
+    monkeypatch.setattr(multilayer_analysis_service, "analyze_text", lambda subject, message, source: fake_result(message))
     response = client.post(
         "/api/v1/analyze/text",
         json={"subject": "Aviso", "message": "Contenido", "source_type": "email"},
@@ -130,7 +131,7 @@ def test_image_endpoint_validates_real_image_before_ocr(monkeypatch) -> None:
 
 def test_image_confirmation_uses_user_corrected_text(monkeypatch) -> None:
     monkeypatch.setattr(analyze_endpoint, "consume_pending", lambda _analysis_id: {"document_type": "whatsapp"})
-    monkeypatch.setattr(analyze_endpoint, "analyze_text", lambda subject, message, source: fake_result(message))
+    monkeypatch.setattr(multilayer_analysis_service, "analyze_text", lambda subject, message, source: fake_result(message))
     response = client.post(
         "/api/v1/analyze/image/confirm",
         json={"analysis_id": "ocr12345678", "confirmed_text": "Texto corregido", "subject": ""},
