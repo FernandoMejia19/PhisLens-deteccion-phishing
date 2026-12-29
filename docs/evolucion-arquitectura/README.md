@@ -9,6 +9,7 @@ El objetivo es analizar mensajes de distintos canales y combinar señales indepe
 | 1B.1 y 1B.1-R. Contrato y correcciones | Aprobadas | Contrato opcional, precedencia de asunto y remitente asociado a su declaración |
 | 1B.2 y 1B.2-R. Persistencia, concurrencia y correcciones | Aprobadas | [Operación de SQLite, esquema y retención](fase-01-contrato-normalizacion/persistencia-ocr-1b2.md) |
 | 1B.3. Integración del frontend | Aprobada para el piloto optativo | [Uso del modo canónico y prueba de navegador](../../frontend/README.md#modo-con-revisión-y-recuperación-ocr) |
+| 1C.1. Preparación y auditoría del corpus externo | Protocolo preparado, corpus pendiente | [Diseño, condiciones de admisión y auditoría](../../notebooks/modelado-experimental/validacion-externa/PROTOCOLO_CORPUS_1C1.md) |
 | Fases posteriores. Identidad, contenido, URLs y decisión | Secuencia propuesta | Evolución de analizadores, evaluación y política de decisión |
 
 ## Aprobado
@@ -24,4 +25,4 @@ El objetivo es analizar mensajes de distintos canales y combinar señales indepe
 - Versiones inmutables y recálculo tras confirmar. SQLite de aplicación para OCR canónico en un host, con reserva y publicación transaccionales. Límite provisional de 30 minutos por análisis y replay de hasta 10 minutos dentro de ese plazo. La imagen sólo permanece durante OCR.
 - Plan de aceptación con dobles, pruebas de reinicio/concurrencia, navegador, OCR real local y paridad RF-012/B3. La revisión actual fue documental.
 
-La Etapa 1B.3 está cerrada para el piloto optativo. V1 sigue siendo el modo predeterminado y la observación heredada pilot-whatsapp permanece abierta. El [diagnóstico consolidado](estado-consolidado-piloto-1b3.md) recoge resultados, límites y la propuesta de auditoría del corpus externo. La siguiente etapa requiere autorización explícita.
+La Etapa 1B.3 está cerrada para el piloto optativo. V1 sigue siendo el modo predeterminado y la observación heredada pilot-whatsapp permanece abierta. El [diagnóstico consolidado](estado-consolidado-piloto-1b3.md) recoge resultados y límites. La Etapa 1C.1 dispone de protocolo y auditoría complementaria. Faltan fuentes autorizadas y revisores independientes para admitir muestras. La evaluación pareada requiere autorización explícita.
