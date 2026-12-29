@@ -8,7 +8,8 @@ FastAPI modular bajo `backend/app`:
 - `ml/model_loader.py`: verificación SHA-256 y carga singleton del modelo configurado.
 - `services/preprocessing_service.py`: adaptador al preprocesamiento oficial auditado.
 - `services/prediction_service.py`: inferencia con clase positiva 1 y umbral 0,5.
-- `services/ocr_workflow_service.py`: archivo temporal y confirmación efímera.
+- `services/ocr_workflow_service.py`: coordina extracción OCR y confirmación.
+- `services/ocr_store.py`: persistencia SQLite y publicación transaccional del OCR canónico.
 - `services/explanation_service.py`: indicadores explícitos que no alteran la predicción.
 
 Ejecuta desde la raíz:
@@ -21,7 +22,7 @@ La documentación interactiva queda en `http://localhost:8000/docs`. Las respues
 
 ## Privacidad
 
-El OCR escribe los bytes en un temporal, invoca EasyOCR y elimina el archivo en un bloque `finally`. Sólo conserva en memoria el identificador y metadatos mínimos de una transcripción pendiente durante 30 minutos. La confirmación consume esa sesión. Reiniciar el backend elimina todas las sesiones.
+El OCR v1 usa un temporal eliminado en `finally` y una sesión en memoria que se consume tras confirmar. El OCR `normalized-v1` decodifica la imagen en memoria y conserva texto, borrador y resultado en SQLite durante 30 minutos desde el primer borrador. Se puede recuperar una confirmación durante hasta 10 minutos dentro de ese plazo. Configura `PHISLENS_OCR_DB` para cambiar la ubicación privada por defecto. Consulta la [operación del almacenamiento OCR](../docs/evolucion-arquitectura/fase-01-contrato-normalizacion/persistencia-ocr-1b2.md).
 
 ## Integridad del modelo
 
@@ -50,4 +51,4 @@ Los errores devuelven `error.code` y `error.message`: 422 para entradas inválid
 
 Las rutas de salud, estado del modelo y noticias continúan disponibles. OpenAPI es la referencia ejecutable de los contratos.
 
-Las variables del backend se leen del entorno del proceso; copiar `.env.example` a `.env` no las carga automáticamente. Usa `$env:PHISLENS_MODEL_ID="RF-012"` en PowerShell. Las sesiones OCR en memoria requieren un único worker mientras no exista un almacén compartido.
+Las variables del backend se leen del entorno del proceso; copiar `.env.example` a `.env` no las carga automáticamente. Usa `$env:PHISLENS_MODEL_ID="RF-012"` en PowerShell. Las sesiones OCR v1 requieren el mismo worker. Los workers del OCR canónico deben compartir el archivo SQLite local del mismo host.

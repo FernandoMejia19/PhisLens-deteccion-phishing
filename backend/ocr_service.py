@@ -9,6 +9,7 @@ import threading
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import phonenumbers
 from phonenumbers import carrier, geocoder
 from backend.app.services.structured_extraction_service import extract_structured_information
@@ -99,6 +100,17 @@ def public_result(result: dict[str, Any], original_name: str) -> dict[str, Any]:
                                          if item.get("source_text", "") in str(region.get("text", ""))), None)}
         for item in result["structured_extraction"].get("evidence", [])
     ]
+    return result
+
+
+def analyze_image_memory(content: bytes, original_name: str) -> dict[str, Any]:
+    """Read canonical OCR uploads without creating a second image file."""
+    pixels = OCR.cv2.imdecode(np.frombuffer(content, dtype=np.uint8), OCR.cv2.IMREAD_COLOR)
+    if pixels is None:
+        raise ValueError("No se pudo decodificar la imagen.")
+    regions = [OCR.region_from_easyocr(item) for item in get_reader().readtext(pixels, detail=1, paragraph=False)]
+    result = public_result(OCR.analyze_regions(regions, Path(original_name), pixels.shape), original_name)
+    result["image_size"] = (pixels.shape[1], pixels.shape[0])
     return result
 
 

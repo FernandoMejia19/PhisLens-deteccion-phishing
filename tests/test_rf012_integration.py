@@ -84,7 +84,7 @@ def test_real_api_matches_original_pipeline(subject, message):
     model = loading.model_loader.get()
     expected = float(model.predict_proba(frame)[0, list(model.classes_).index(1)])
     with TestClient(app) as client:
-        response = client.post("/api/v1/analyze/text", json={"subject": subject, "message": message})
+        response = client.post("/api/v1/analyze/text", json={"source_type": "email", "subject": subject, "message": message})
     assert response.status_code == 200
     result = response.json()
     assert result["prediction"]["phishing_score"] == round(expected, 6)
@@ -141,13 +141,12 @@ def test_ocr_confirmation_metadata_and_retry(monkeypatch):
     client = TestClient(app)
     extracted = client.post("/api/v1/analyze/image", files={"image": ("mail.png", image_bytes(), "image/png")}).json()
     payload = {"analysis_id": extracted["analysis_id"], "confirmed_text": "Texto corregido"}
-    from backend.app.api.v1.endpoints import analyze
-    original = analyze.analyze_text
-    def fail(*_):
-        raise PhisLensError("Temporal", status_code=503)
-    monkeypatch.setattr(analyze, "analyze_text", fail)
-    assert client.post("/api/v1/analyze/image/confirm", json=payload).status_code == 503
-    monkeypatch.setattr(analyze, "analyze_text", original)
+    from backend.app.services import multilayer_analysis_service
+    with monkeypatch.context() as patched:
+        def fail(*_):
+            raise PhisLensError("Temporal", status_code=503)
+        patched.setattr(multilayer_analysis_service, "analyze_text", fail)
+        assert client.post("/api/v1/analyze/image/confirm", json=payload).status_code == 503
     response = client.post("/api/v1/analyze/image/confirm", json=payload)
     assert response.status_code == 200
     result = response.json()
