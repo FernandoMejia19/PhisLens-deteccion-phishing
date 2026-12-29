@@ -39,6 +39,21 @@ import "../styles/global.css";
 
       <section class="analyzer shell" id="analizar">
         <div class="section-title"><p class="eyebrow">ANALIZADOR</p><h2>¿Cómo quieres revisar el contenido?</h2></div>
+        <label class="contract-control">Modo de análisis
+          <select id="analysis-contract">
+            <option value="v1">Clásico (v1)</option>
+            <option value="normalized-v1">Con revisión y recuperación OCR</option>
+          </select>
+        </label>
+        <div id="ocr-recovery" class="analyzer-panel" hidden>
+          <p class="status" id="recovery-status" role="status" aria-live="polite"></p>
+          <details class="panel analyzed-text" id="recovery-copy" hidden><summary>Copiar texto de la confirmación</summary><pre id="recovery-copy-text"></pre></details>
+          <div class="form-actions">
+            <button class="button button-primary" id="recover-confirmation" type="button">Reintentar o recuperar confirmación</button>
+            <button class="button button-secondary" id="discard-recovery" type="button">Descartar recuperación local</button>
+          </div>
+        </div>
+        <p class="status" id="ocr-storage-warning" role="status" hidden>Esta pestaña no pudo guardar el envío para recuperarlo tras recargar.</p>
         <div class="tabs" role="tablist" aria-label="Método de análisis">
           <button class="tab is-active" id="text-tab" type="button" role="tab" aria-selected="true" aria-controls="text-panel">Pegar texto</button>
           <button class="tab" id="image-tab" type="button" role="tab" aria-selected="false" aria-controls="image-panel">Subir imagen</button>
@@ -48,7 +63,7 @@ import "../styles/global.css";
           <form id="text-form" novalidate>
             <div class="form-row">
               <label>Tipo de mensaje<select id="source-type"><option value="general">Texto general</option><option value="email">Correo electrónico</option><option value="sms">SMS</option><option value="whatsapp">WhatsApp</option></select></label>
-              <label>Asunto <span>(opcional)</span><input id="subject-input" maxlength="500" placeholder="Ej. Aviso sobre tu cuenta" /></label>
+              <label id="subject-label">Asunto <span>(opcional)</span><input id="subject-input" maxlength="500" placeholder="Ej. Aviso sobre tu cuenta" /></label>
             </div>
             <label>Mensaje<textarea id="message-input" maxlength="50000" rows="9" placeholder="Pega aquí el mensaje que deseas revisar…" required></textarea></label>
             <div class="form-actions"><small>El texto se usa para esta consulta y no se almacena permanentemente.</small><button class="button button-primary" id="text-submit" type="submit">Analizar texto</button></div>
@@ -66,12 +81,27 @@ import "../styles/global.css";
           </form>
           <form class="ocr-review" id="ocr-review" hidden>
             <div class="review-heading"><div><p class="eyebrow">REVISA ANTES DE ANALIZAR</p><h3>Transcripción extraída</h3></div><span id="ocr-confidence"></span></div>
-            <label>Asunto detectado <span>(opcional)</span><input id="ocr-subject" maxlength="500" /></label>
+            <p class="helper" id="ocr-detected" hidden></p>
+            <label id="ocr-channel-label" hidden>Confirmar canal
+              <select id="ocr-channel">
+                <option value="">Selecciona el canal</option>
+                <option value="general">Texto general</option>
+                <option value="email">Correo electrónico</option>
+                <option value="sms">SMS</option>
+                <option value="whatsapp">WhatsApp</option>
+              </select>
+            </label>
+            <label id="ocr-subject-label">Asunto <span>(opcional)</span><input id="ocr-subject" maxlength="500" /></label>
+            <div id="ocr-suggestion" hidden>
+              <p>Sugerencia del OCR: <span id="ocr-suggestion-text"></span></p>
+              <button class="button button-secondary" id="ocr-accept-subject" type="button">Usar asunto sugerido</button>
+            </div>
             <label>Texto editable<textarea id="ocr-text" maxlength="50000" rows="10" required></textarea></label>
 
             <details class="panel analyzed-text"><summary>Ver texto OCR original</summary><pre id="ocr-original"></pre></details>
             <p class="status" id="ocr-warnings" role="status"></p>
             <p class="helper">Corrige letras, enlaces o números que el OCR no haya reconocido bien.</p>
+            <p class="helper" id="ocr-recovery-note" hidden>En este modo, el texto que confirmes se conserva temporalmente en esta pestaña para recuperar el resultado si recargas.</p>
             <section class="structured-review" id="structured-ocr" aria-label="Información estructurada detectada" hidden>
               <div class="structured-heading"><p class="eyebrow">EXTRACCIÓN LOCAL</p><h3>Información identificada</h3><p class="helper">Revisa estos campos junto con el texto OCR. La confirmación usa el texto editable.</p></div>
               <div class="structured-summary" id="structured-summary"></div><div class="structured-grid" id="structured-general"></div><div class="structured-grid" id="structured-data"></div><div class="structured-grid" id="structured-message"></div><div class="structured-grid" id="structured-links"></div>
@@ -94,6 +124,8 @@ import "../styles/global.css";
           <article class="panel"><p class="eyebrow">QUÉ HACER AHORA</p><ul id="recommendation-list"></ul></article>
         </div>
         <details class="panel analyzed-text"><summary>Ver texto analizado</summary><pre id="analyzed-text"></pre></details>
+        <details class="panel analyzed-text" id="result-original-panel" hidden><summary>Ver texto OCR original (histórico)</summary><pre id="result-original"></pre></details>
+        <button class="button button-secondary" id="edit-confirmation" type="button" hidden>Corregir análisis de la captura</button>
         <p class="experimental" id="experimental-notice"></p>
       </section>
       <div class="shell"><button id="reset-analysis" class="button button-secondary" type="button">Reiniciar análisis</button></div>

@@ -78,6 +78,14 @@ pnpm preview  # Previsualiza la compilación
 
 La cabecera consulta el modelo activo: RF-012 por defecto, o B3 cuando el backend se configura expresamente para comparación. RF-012 sigue siendo un candidato experimental sin validación externa completada.
 
+## Modo con revisión y recuperación OCR
+
+El selector **Modo de análisis** deja v1 como opción predeterminada. Selecciona **Con revisión y recuperación OCR** para usar `normalized-v1` en texto, carga de imagen y confirmación. Las noticias, el estado del modelo y la consulta de URLs con consentimiento usan sus rutas existentes. Una respuesta inesperada del servidor se informa como incompatibilidad. El modo elegido se conserva en la pestaña y nunca se cambia automáticamente de contrato.
+
+En ese modo puedes revisar el borrador, seleccionar el canal, corregir el texto y confirmar. En email puedes escribir un asunto, aceptar la sugerencia o dejar el campo vacío para excluirla. Los otros canales omiten el asunto. El resultado separa el contenido confirmado del OCR original, muestra la procedencia y explica por qué falta un dato. Puedes corregir una confirmación publicada mientras siga vigente su sesión; se analiza desde la versión que estás revisando.
+
+Para recuperar una respuesta tras recargar, la pestaña conserva en `sessionStorage` el envío original, incluido el texto confirmado y el identificador de sesión. Pulsa **Reintentar o recuperar confirmación** para reenviar esa misma operación. No hay reenvío automático al abrir la página. El envío se descarta al reiniciar o cambiar de modo, al pulsar **Descartar recuperación local** o al vencer el plazo. Si el servidor está procesando la solicitud o falla temporalmente, la interfaz conserva el envío y permite reintentar. Ante una sesión vencida, conserva el texto visible para que puedas copiarlo o cargar otra captura.
+
 ## Pruebas de navegador
 
 ```powershell
@@ -85,4 +93,4 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-Las pruebas inician sus propios servidores (8001 y 4322), utilizan Chromium y no simulan respuestas de análisis. Los errores de clasificación se registran separados del funcionamiento de la integración. El reporte local queda en `test-results/e2e-results.json`.
+Las pruebas inician sus propios servidores (8001 y 4322) y utilizan Chromium, FastAPI, EasyOCR y SQLite temporal. El archivo `e2e/normalized.spec.ts` cubre ambos tipos de captura, confirmación, corrección, replay y respuestas de error de la API local. Las pruebas aíslan las noticias del análisis para evitar consultas RSS y desactivan DNS y Safe Browsing. En los casos de concurrencia y vencimiento usan únicamente la base temporal. Playwright guarda sus artefactos en `test-results/`.

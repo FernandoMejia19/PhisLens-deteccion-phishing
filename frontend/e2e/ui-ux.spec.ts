@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 test('temas, preferencia y navegación por teclado', async ({ page }) => {
   await page.goto('/');
