@@ -53,3 +53,20 @@ htmlcov/
 /notebooks/modelado-experimental/validacion-externa/resultados-pareados/
 frontend/test-results/
 frontend/playwright-report/
+
+# Capturas del piloto y salidas locales que pueden incluir texto OCR privado.
+/datos_recolectados/
+/docs/evidence/
+
+# Configuración local y bases de sesiones. Las plantillas son versionables.
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
