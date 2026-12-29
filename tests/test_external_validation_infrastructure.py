@@ -363,3 +363,51 @@ def test_manifest_hashes_are_current() -> None:
         path = PROJECT_ROOT / row.path
         assert path.stat().st_size == row.bytes
         assert hashlib.sha256(path.read_bytes()).hexdigest() == row.sha256
+
+
+def test_independence_detects_partition_leakage_and_master_mismatch() -> None:
+    independence = load_module("audit_independence", ROOT / "audit_independence.py")
+    columns = ["id", "exact_group_id", "related_group_id"]
+    master = pd.DataFrame([("a", "exact-a", "family"), ("b", "exact-b", "family")], columns=columns)
+    partitions = {
+        "train": master.iloc[:1],
+        "validation": pd.DataFrame([("b", "wrong-exact", "family")], columns=columns),
+        "test": master.iloc[:1],
+    }
+
+    report = independence.audit_partitions(master, partitions)
+
+    assert report["missing_from_partitions"] == report["not_in_master"] == 0
+    assert report["group_mismatches_with_master"] == {"train": 0, "validation": 1, "test": 0}
+    assert report["overlaps"] == [
+        {"left": "train", "right": "validation", "id": 0, "exact_group_id": 0, "related_group_id": 1},
+        {"left": "train", "right": "test", "id": 1, "exact_group_id": 1, "related_group_id": 1},
+        {"left": "validation", "right": "test", "id": 0, "exact_group_id": 0, "related_group_id": 1},
+    ]
+
+
+def test_independence_reports_approximate_matches_without_exporting_text() -> None:
+    independence = load_module("audit_independence", ROOT / "audit_independence.py")
+    content = "Caso sintético. La biblioteca del barrio organiza una reunión para preparar los libros del próximo semestre."
+    edited = content.replace("barrio", "barrios")
+    assert content_hashes("", content)["related_group_id"] != content_hashes("", edited)["related_group_id"]
+    screenshot = dict(image_row("unit.png", "a" * 64), record_id="unit-image",
+                      reference_transcription=edited, text_ocr=edited)
+    external = pd.DataFrame([
+        dict(base_row(), record_id="unit-original", text_original=content),
+        screenshot,
+        dict(base_row(), record_id="unit-short", text_original="Muy breve."),
+    ])
+    normalized = validate_external_corpus(external).normalized
+    master = pd.DataFrame([{"id": "mock-train", "subject": "", "message": content}])
+
+    matches, short_variants = independence.approx_matches(normalized, master, {"mock-train": "train"})
+
+    assert short_variants == 1
+    assert set(matches.columns) == set(independence.HIT_COLUMNS)
+    assert set(matches["scope"]) == {"external", "train"}
+    assert not (matches["record_id"] == matches["match_id"]).any()
+    edits = matches.loc[matches["record_id"].eq("unit-image")]
+    assert set(edits["variant"]) == {"reference_transcription", "ocr"}
+    assert edits["jaccard"].between(independence.THRESHOLD, 1, inclusive="left").all()
+    assert content not in matches.to_csv(index=False)
